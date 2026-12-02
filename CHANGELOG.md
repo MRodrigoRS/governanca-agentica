@@ -1,7 +1,21 @@
-# Changelog — Governança Agêntica (v4.11.0)
+# Changelog — Governança Agêntica (v4.12.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.12.0] - 2026-12-02
+
+### Adicionado
+- **Guia Vivo de Skills & Documentos com Trava Bidirecional (`fatia-26-guia-skills-documentos-e-trava-cobertura`, D54):**
+  - Novo guia em fonte única [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) (mantido fora de `_skip_if_exists` no [copier.yml](copier.yml) para propagação automática via `copier update`), reunindo Cola Rápida, Fluxograma Mermaid, Catálogo das 16 skills agrupadas por fase e Mapa Completo de documentos, regras, relatórios sob demanda e artefatos efêmeros.
+  - Nova suíte [guia-skills-e-documentos.test.mjs](tests/guia-skills-e-documentos.test.mjs) aplicando trava determinística bidirecional no `npm test`, Lefthook e CI contra qualquer skill, rule ou documento órfão e contra ponteiros mortos.
+
+### Alterado
+- **Índices, CI Copier e Sincronia SemVer `v4.12.0`:**
+  - Registro do guia em [template/AGENTS.md](template/AGENTS.md) (bloco gerenciado `<= 130` linhas), [template/README.md.jinja](template/README.md.jinja), [README.md](README.md), [AGENTS.md](AGENTS.md) e verificação explícita no job Copier de [.github/workflows/ci.yml](.github/workflows/ci.yml).
+  - Sincronia `v4.12.0` em [package.json](package.json), [template/constitution.md](template/constitution.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D54`) e flexibilização SemVer em [auditoria-produto-skill.test.mjs](tests/auditoria-produto-skill.test.mjs).
 
 ---
 

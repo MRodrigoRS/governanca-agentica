@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.11.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.12.0 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Papel:** Ponto de entrada universal para agentes e assistentes de IA neste repositório.
@@ -38,7 +38,7 @@ Antes de editar código ou integrações, consulte a regra correspondente em `.a
 - **Linear MCP (Artigo 13):** Sempre `whoami` antes; bloqueie se divergir da Tríade de Âncora e proíba fallback silencioso. **Mediante confirmação humana**, mova a issue no Gate 1 (*In Progress*) e Gate 2 (*Done* + Project Update, perguntando se há novas tarefas ou edições).
 
 ## 3. Documentos Vivos, Contexto, `scripts/` e Skills
-- **Artefatos do Projeto:** `openspec/config.yaml`, `openspec/radar-oportunidades.md`, `openspec/matriz-requisitos.md`, `docs/arquitetura.md` (C4 + `erDiagram` + §5 Mapa Físico), `docs/catalogo-reuso.md` (Artigo 14), `docs/particularidades.md`, `docs/runbook.md`, `docs/aprendizados.md`, `docs/adr/`, `docs/conhecimento/INDICE.md` e `.agents/handoff.md` (efêmero, limpo no Gate 2). Crescimento de UI/escala/deploy pode disparar avisos não-bloqueantes `[AVISO MATURIDADE]`. Exceções legítimas de stack vão em `constitution.md` e `docs/particularidades.md`.
+- **Artefatos do Projeto:** `openspec/config.yaml`, `openspec/radar-oportunidades.md`, `openspec/matriz-requisitos.md`, `docs/guia-skills-e-documentos.md`, `docs/arquitetura.md` (C4 + `erDiagram` + §5 Mapa Físico), `docs/catalogo-reuso.md` (Artigo 14), `docs/particularidades.md`, `docs/runbook.md`, `docs/aprendizados.md`, `docs/adr/`, `docs/conhecimento/INDICE.md` e `.agents/handoff.md` (efêmero, limpo no Gate 2). Crescimento de UI/escala/deploy pode disparar avisos não-bloqueantes `[AVISO MATURIDADE]`. Exceções legítimas de stack vão em `constitution.md` e `docs/particularidades.md`.
 - **Hooks, MCPs e `scripts/`:** `.agents/hooks.json` aciona `scripts/hook-agente.mjs`. Apenas scripts nativos da governança (`verificar-governanca.mjs`, `validar-commit-msg.mjs`, `hook-agente.mjs`, `lib/`) são isentos; scripts próprios em `scripts/` são código de produção auditado. Delegue buscas amplas a subagentes *read-only*, use `/llms.txt` / CLI `gh`, mantenha 3–5 MCPs ativos e banco via MCP estritamente *read-only*.
 - **Skills (`.agents/skills/`):** `inicializar-stack`, `mapear-brownfield`, `planejar-proxima-fatia`, `ciclo-especificacao`, `depuracao-sistematica`, `refinar-ideia`, `explorar-produto`, `mesa-de-descoberta`, `sintetizar-conhecimento`, `revisar-fatia`, `reuso-e-modularizacao`, `vistoria-ui`, `auditoria-produto`, `auditoria-ux-analytics`, `auditoria-seguranca`, `atualizar-governanca`.
 

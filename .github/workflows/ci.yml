@@ -63,6 +63,7 @@ jobs:
           test -f /tmp/teste-governanca/openspec/roadmap.md
           test -f /tmp/teste-governanca/openspec/matriz-requisitos.md
           test -f /tmp/teste-governanca/docs/catalogo-reuso.md
+          test -f /tmp/teste-governanca/docs/guia-skills-e-documentos.md
           test -f /tmp/teste-governanca/docs/runbook.md
           test -f /tmp/teste-governanca/.github/pull_request_template.md
           test -d /tmp/teste-governanca/.agents/rules

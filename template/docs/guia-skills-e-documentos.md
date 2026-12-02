@@ -1,0 +1,148 @@
+# Guia Vivo de Skills, Regras e Documentos — Governança v4
+
+> **Para quem é este guia:** referência prática para humanos consultarem **qual comando acionar**, **o que cada skill faz** e **para que serve cada arquivo** do protocolo. Atualizado automaticamente via `copier update` (`/atualizar-governanca`).
+
+---
+
+## 1. Cola Rápida ("Quero fazer X → Qual comando usar?")
+
+| O que você quer fazer agora | Comando / Atalho | Skill acionada |
+|---|---|---|
+| Iniciar um produto do zero (ideia ainda aberta) | `/descobrir` ou `/mesa` | `mesa-de-descoberta` + `inicializar-stack` |
+| Mapear um repositório já existente antes de codar | `/mapear-projeto` | `mapear-brownfield` |
+| Transformar livros/materiais extensos em requisitos no roadmap | `/sintetizar` | `sintetizar-conhecimento` |
+| Planejar a próxima fatia cirúrgica quando a fila estiver vazia | `/fatiar` ou `/planejar-fatia` | `planejar-proxima-fatia` |
+| Encaixar uma ideia nova no meio do caminho sem bagunçar o escopo | `/refinar` ou `/linear-inbox` | `refinar-ideia` |
+| Abrir e implementar a próxima feature (`Via 2`) ou corrigir bug (`Via 1a`) | `/proxima-fatia` ou `/fix` | `ciclo-especificacao` |
+| Investigar bug persistente / 2ª falha seguida do agente | `/debug` | `depuracao-sistematica` |
+| Retomar trabalho após `/compact` ou nova sessão | `/retomar` | `.agents/handoff.md` ou `tasks.md` |
+| Auditar visual, botões, modais, copy e remover *AI slop* na tela | `/vistoria-ui` ou `/auditar-ui` | `vistoria-ui` |
+| Diagnosticar o que falta no produto, menus, fluxos e dados ociosos | `/auditar-produto` | `auditoria-produto` |
+| Configurar PostHog/Clarity e analisar uso real com foco em LGPD | `/auditar-ux` | `auditoria-ux-analytics` |
+| Gerar ideias divergentes ("efeito uau", ouro barato, refatorações V2) | `/explorar` ou `/evoluir` | `explorar-produto` |
+| Checar duplicação de código, tokens de UI e tamanho de arquivos | `/auditar-reuso` | `reuso-e-modularizacao` |
+| Auditar segurança AppSec e linguagem humana da interface | `/auditar-seguranca` | `auditoria-seguranca` |
+| Fazer auditoria forense cega de uma entrega antes do Gate 2 | `/revisar` | `revisar-fatia` |
+| Registrar bug difícil superado para a IA não repetir o erro | `/aprendizado` | `docs/aprendizados.md` |
+| Trazer melhorias da Governança matriz para este projeto | `/atualizar-governanca` | `atualizar-governanca` |
+
+---
+
+## 2. Fluxograma Visual da Esteira Completa
+
+```mermaid
+flowchart LR
+    A["Início: /descobrir ou /mapear-projeto"] --> B["/sintetizar (se houver materiais/)"]
+    B --> C["/fatiar (próxima fatia no roadmap)"]
+    C --> D["/proxima-fatia (Gate 1 → Test-First → Gate 2)"]
+    D -->|Bug / 2ª falha| E["/debug ou /fix"]
+    E --> D
+    D -->|Pré-entrega| F["/revisar + /auditar-reuso + /auditar-seguranca"]
+    F --> G["/vistoria-ui (UI ao vivo)"]
+    G --> H["/auditar-produto (Mercado, Menus, Dados Ociosos)"]
+    H --> I["/auditar-ux (Analytics real)"]
+    I --> J["/explorar (Ideação divergente)"]
+    J -->|/refinar ou radar| C
+    K["/atualizar-governanca"] -.-> A
+```
+
+---
+
+## 3. Catálogo Completo das 16 Skills (por Fase)
+
+### Fase A — Início, Descoberta e Base do Projeto
+
+| Skill & Comando | O que faz | Quando usar | Quando não usar | O que lê | O que gera |
+|---|---|---|---|---|---|
+| `mesa-de-descoberta` (`/descobrir`, `/mesa`) | Entrevista contínua multi-especialista para amadurecer ideia/regras de negócio. | Produto novo ou domínio complexo sem documentação. | Para bugs pontuais ou ajustes cosméticos. | Respostas humanas e `openspec/project.md`. | Capítulos em `docs/conhecimento/` (só se autorizado) e `docs/conhecimento/INDICE.md`. |
+| `inicializar-stack` (automática no Gate 0) | Conduz entrevista de produto/stack via Pesquisa Viva e prepara a fundação técnica. | Repositório *greenfield* antes do Gate 0. | Em projeto *brownfield* já com stack ativa. | `docs/conhecimento/INDICE.md` e referências da skill. | `openspec/project.md`, `openspec/roadmap.md`, `docs/arquitetura.md`, `docs/runbook.md`. |
+| `mapear-brownfield` (`/mapear-projeto`) | Raio-X arquitetural, dívida técnica, testes e saúde de código já existente. | Ao aplicar governança em projeto pré-existente antes de alterar código. | Em projeto começando do zero. | Código-fonte, configs, schemas e testes existentes. | `openspec/project.md`, `openspec/roadmap.md`, `docs/arquitetura.md`, `docs/particularidades.md`. |
+| `sintetizar-conhecimento` (`/sintetizar`) | Síntese *Map-Reduce* anti-alucinação de corpus extenso para requisitos rastreáveis. | Quando há `> 8` capítulos ou arquivos em `docs/conhecimento/materiais/`. | Quando há poucos requisitos já mapeados no roadmap. | `docs/conhecimento/INDICE.md` e `docs/conhecimento/materiais/`. | Requisitos em `openspec/matriz-requisitos.md` e blocos no `openspec/roadmap.md`. |
+
+### Fase B — Planejamento, Poda e Evolução
+
+| Skill & Comando | O que faz | Quando usar | Quando não usar | O que lê | O que gera |
+|---|---|---|---|---|---|
+| `planejar-proxima-fatia` (`/fatiar`, `/planejar-fatia`) | Subagente *read-only* cruza livro e código real para definir a próxima fatia cirúrgica. | Fila executável vazia no `openspec/roadmap.md` ou pós-Gate 2. | Com fatia já aberta em `openspec/changes/`. | `openspec/roadmap.md`, `openspec/matriz-requisitos.md`, `docs/conhecimento/INDICE.md`, código real. | Novo bloco `### [ ] fatia-XX` e status no Mapa Macro em `openspec/roadmap.md`. |
+| `refinar-ideia` (`/refinar`, `/linear-inbox`) | Congela código, poda escopo de ideia avulsa/Linear e decide onde encaixá-la. | Ao surgir nova ideia ou nota do Linear no meio de uma fatia. | Para corrigir bug da fatia atual (use `/fix` ou `/debug`). | `openspec/roadmap.md`, `openspec/radar-oportunidades.md`, Linear (se ativo). | Subfatia podada ou item estacionado em `openspec/radar-oportunidades.md`. |
+| `explorar-produto` (`/explorar`, `/evoluir`) | Conselho de 3 especialistas *read-only* em modo divergente: mercado, ouro barato e UX. | Sob demanda, para pensar V2 e apostas "efeito uau" sem mexer no código. | Nunca automático no ciclo; para diagnóstico exaustivo use `/auditar-produto`. | `openspec/project.md`, `openspec/radar-oportunidades.md`, código real. | Artefato `exploracao-produto-AAAA-MM-DD.md` e entradas em `openspec/radar-oportunidades.md`. |
+
+### Fase C — Execução, Depuração e Qualidade de Engenharia
+
+| Skill & Comando | O que faz | Quando usar | Quando não usar | O que lê | O que gera |
+|---|---|---|---|---|---|
+| `ciclo-especificacao` (`/proxima-fatia`, `/fix`) | Conduz `Via 1a /fix` ou `Via 2` completa (delta OpenSpec → Gate 1 → Test-First → Gate 2 → archive). | Para implementar qualquer feature ou correção com código de produção. | Durante auditorias com código congelado. | `openspec/roadmap.md`, delta ativo, `constitution.md`. | Delta em `openspec/changes/<fatia>/`, `plano-fatia-XX.md`, código/testes e `entrega-fatia-XX.md`. |
+| `depuracao-sistematica` (`/debug`) | Protocolo científico em 4 fases (reprodução, evidência, causa raiz, roteamento) com código congelado. | Sob demanda ou **obrigatório na 2ª falha consecutiva** antes da 3ª tentativa. | Como chute sem ler logs/erro real. | Logs, stack trace, testes falhando e arquivos envolvidos. | Diagnóstico de causa raiz, `.agents/handoff.md` (opcional) e entrada em `docs/aprendizados.md`. |
+| `revisar-fatia` (`/revisar`) | Inspetor Forense cego compara `git diff` contra o plano/roadmap e trava deriva ou teatralidade. | Antes do Gate 2 em entregas críticas ou quando houver suspeita de desvio. | Em ajuste cosmético mínimo de texto (`Via 1b`). | `git diff`, `openspec/roadmap.md`, `openspec/changes/<fatia>/`, `docs/arquitetura.md`. | Parecer factual de conformidade para corrigir desvios antes do commit. |
+| `reuso-e-modularizacao` (`/auditar-reuso`) | Audita duplicação de lógica/UI, tokens de movimento e teto anti-monólito (`<= 350` linhas úteis). | Quando UI/módulos crescerem ou disparar aviso de maturidade de reúso. | Em projeto vazio antes da primeira tela/módulo. | Código-fonte, `docs/catalogo-reuso.md`, `docs/arquitetura.md`. | Plano de extração de primitivos e atualização de `docs/catalogo-reuso.md`. |
+
+### Fase D — Vistoria Visual, Produto, Analytics e Segurança
+
+| Skill & Comando | O que faz | Quando usar | Quando não usar | O que lê | O que gera |
+|---|---|---|---|---|---|
+| `vistoria-ui` (`/vistoria-ui`, `/auditar-ui`) | Navega página a página no browser com Painel de 3 papéis *read-only* (Design Anti-AI-Slop, QA/Copy, Segurança UI). | Pré-release ou após mudanças grandes de interface web rodando ao vivo. | Em APIs headless sem interface visual. | App rodando no browser, prints, rotas e `docs/catalogo-reuso.md`. | Relatórios em `docs/relatorios/vistoria-ui/<AAAA-MM-DD>/` (com `prints/` no `.gitignore`). |
+| `auditoria-produto` (`/auditar-produto`) | Painel de 4 papéis *read-only* cruza telas, schemas e concorrentes (Tier 1/2, navegação, fluxos, 3 eixos de dados ociosos). | Para descobrir o que falta no produto, menus mal posicionados e métricas desperdiçadas. | Para consertar botão quebrado ou CSS (use `/vistoria-ui`). | Dossiê de `docs/relatorios/vistoria-ui/`, schemas/models e pesquisa web viva. | 6 relatórios em `docs/relatorios/auditoria-produto/<AAAA-MM-DD>/` roteados para radar/roadmap. |
+| `auditoria-ux-analytics` (`/auditar-ux`) | Configura PostHog ou Clarity sob demanda (LGPD/CSP) e analisa funis/heatmaps reais. | Quando precisar medir comportamento real ou instrumentar o plano de eventos. | No Gate 0 sem pedido explícito (evita bloat e rastreamento prematuro). | Plano de eventos, código de tracking, métricas PostHog/Clarity. | Integração LGPD/CSP e achados quantitativos de funil/fricção. |
+| `auditoria-seguranca` (`/auditar-seguranca`) | Audita 27+ controles AppSec (Auth, IDOR, XSS, CSRF, segredos, logs, CVEs) e linguagem humana na UI. | Antes de deploy/produção ou após mexer em auth, pagamentos, uploads e APIs. | Para ajustes visuais puros sem lógica ou dados. | Rotas, middlewares, `.env.example`, schemas, configs e textos de UI. | Lista priorizada de vulnerabilidades e correções roteadas por severidade. |
+
+### Fase E — Manutenção do Protocolo
+
+| Skill & Comando | O que faz | Quando usar | Quando não usar | O que lê | O que gera |
+|---|---|---|---|---|---|
+| `atualizar-governanca` (`/atualizar-governanca`) | Guia a atualização segura via `copier update` preservando arquivos protegidos do projeto. | Quando sair nova versão da governança e quiser atualizar este repositório. | Com working tree sujo (commite ou faça stash antes). | `.copier-answers.yml` e histórico Git local. | Regras, scripts, skills e este guia atualizados via merge 3-way. |
+
+---
+
+## 4. Mapa Completo de Documentos, Regras e Artefatos
+
+### 4.1. Núcleo Constitucional, Configurações e Regras Modulares
+
+| Caminho | Para que serve | Quem atualiza | Quando você lê | Vai pro Git? |
+|---|---|---|---|---|
+| `AGENTS.md` | Ponto de entrada universal para qualquer IA: invariantes `P0`, gates e tabela de comandos `/`. | Governança (`copier update`) + humano na seção do projeto | Ao configurar comandos locais ou revisar regras. | Sim |
+| `constitution.md` | Lei suprema do repositório em 3 Faixas de severidade (14 Artigos auditados por scripts e hooks). | Governança (`copier update`) + exceções explícitas da stack | Quando precisar entender por que uma trava bloqueou um commit. | Sim |
+| `CHANGELOG.md` | Histórico cronológico de versões e entregas (Keep a Changelog / SemVer). | Agente no Gate 2 / humano em releases | Para conferir o que entrou em cada release. | Sim |
+| `.agents/hooks.json` | Lifecycle hooks que bloqueiam leitura de `.env*` e injetam handoff/matriz no `SessionStart`. | Governança (`copier update`) | Raramente; apenas ao depurar hooks do agente. | Sim |
+| `.mcp.json` | Lista enxuta de servidores MCP configurados para o projeto (ex.: Linear, Playwright). | Humano / agente sob demanda | Ao ativar ou trocar integrações MCP. | Sim |
+| `.agents/rules/web-ui-pwa.md` | Regras de UI responsiva 320px+, PWA, estados assíncronos, contratos e linguagem humana. | Governança (`copier update`) | Quando revisar padrões de frontend. | Sim |
+| `.agents/rules/backend-seguranca-dados.md` | Zero-Trust, anti-IDOR, ACID, anti-mock de banco, *expand-and-contract* e observabilidade. | Governança (`copier update`) | Quando revisar APIs, banco e segurança. | Sim |
+| `.agents/rules/jogos-engines.md` | Regras de desacoplamento lógica/renderização e testes headless para jogos (quando perfil `jogo` ativo). | Governança (`copier update`) | Apenas em projetos de jogos. | Sim |
+| `.agents/rules/linear-mcp.md` | Handshake `whoami` e isolamento na Tríade de Âncora do Linear (quando perfil Linear ativo). | Governança (`copier update`) | Ao usar integração com Linear. | Sim |
+
+### 4.2. OpenSpec — Planejamento e Especificações (`openspec/`)
+
+| Caminho | Para que serve | Quem atualiza | Quando você lê | Vai pro Git? |
+|---|---|---|---|---|
+| `openspec/config.yaml` | Schema spec-driven que define regras e estrutura mínima dos deltas. | Governança (`copier update`) | Apenas se precisar ajustar o workflow OpenSpec. | Sim |
+| `openspec/project.md` | Visão polida do produto, fora de escopo, stack e âncora Linear. | Humano + agente no Gate 0 / `/mapear-projeto` | Sempre que alinhar visão de produto ou onboarding. | Sim |
+| `openspec/roadmap.md` | Invariantes Globais, Mapa Macro de Capacidades e fila cirúrgica (*Rolling Wave*). | Gate 0, `/fatiar` e Gate 2 (`[x]`) | Para ver o que já foi entregue e o que vem a seguir. | Sim |
+| `openspec/matriz-requisitos.md` | Rastreabilidade ponta-a-ponta (`REQ-01..NN`) ligando conhecimento a provas em código/teste. | `/sintetizar`, `/fatiar` e Gate 2 | Em projetos médios/grandes para auditar cobertura real. | Sim |
+| `openspec/radar-oportunidades.md` | Estacionamento de ideias V2, concorrentes e refatorações sem poluir o roadmap ativo. | `/explorar`, `/refinar`, `/auditar-produto` | Ao decidir futuras evoluções pós-MVP. | Sim |
+| `openspec/specs/` | Especificações vivas consolidadas automaticamente após cada fatia concluída. | Automático via `openspec archive` no Gate 2 | Quando quiser consultar o comportamento oficial entregue. | Sim |
+| `openspec/changes/` | Pasta do delta ativo em desenvolvimento (e histórico arquivado em `archive/`). | `/proxima-fatia` e `openspec archive` | Durante o Gate 1 e Gate 2 da fatia atual. | Sim |
+
+### 4.3. Documentação Viva do Projeto (`docs/`)
+
+| Caminho | Para que serve | Quem atualiza | Quando você lê | Vai pro Git? |
+|---|---|---|---|---|
+| `docs/guia-skills-e-documentos.md` | Este guia de referência humana cobrindo comandos, skills, regras e documentos. | Governança (`copier update` automático) | Sempre que tiver dúvida de qual comando ou arquivo usar. | Sim |
+| `docs/arquitetura.md` | Diagramas C4, `erDiagram`, Glossário e **§5 Mapa Físico de Módulos**. | Gate 0, `/mapear-projeto` e mudanças estruturais/banco | Ao entender a arquitetura ou revisar módulos. | Sim |
+| `docs/catalogo-reuso.md` | Inventário de tokens visuais/movimento e componentes reutilizáveis (anti-duplicação). | Agente após Fatia 01 / `/auditar-reuso` | Ao revisar uniformidade de UI e utilitários. | Sim |
+| `docs/particularidades.md` | Portas locais, limites de provedores/planos, webhooks e regras de domínio não-óbvias. | Humano + agente ao descobrir restrições reais | Ao configurar ambiente ou revisar integrações externas. | Sim |
+| `docs/runbook.md` | Deploy, *smoke check* pós-deploy, migrations/rollback e checklist de Go-Live. | Gate 0, Onboarding e fatias de infra/deploy | Antes de publicar em produção ou agir em incidente. | Sim |
+| `docs/aprendizados.md` | Diário de cicatrizes empíricas e armadilhas superadas para o agente não repetir erros. | Agente/humano via `/aprendizado` ou após `/debug` | Periodicamente ou quando um erro recorrente surgir. | Sim |
+| `docs/adr/0000-usar-madr.md` | ADR fundacional explicando o padrão MADR adotado para decisões arquiteturais. | Governança (inicial) | Na primeira consulta sobre como registrar ADRs. | Sim |
+| `docs/adr/template.md` | Modelo padrão MADR para criar novos Registros de Decisão de Arquitetura. | Agente/humano ao criar novo ADR | Como base ao formalizar decisão estrutural no Gate 1. | Sim |
+| `docs/conhecimento/INDICE.md` | Índice mestre do livro vivo de domínio criado nas mesas de descoberta. | `/descobrir` (`/mesa`) quando autorizado | Para navegar regras de negócio consolidadas. | Sim |
+| `docs/conhecimento/materiais/` | Pasta onde você deposita livros, PDFs ou anotações brutas para síntese. | Humano | Ao preparar entrada para rodar `/sintetizar`. | Sim |
+
+### 4.4. Relatórios Sob Demanda e Artefatos Efêmeros
+
+| Artefato / Pasta | Para que serve | Quem atualiza | Quando você lê | Vai pro Git? |
+|---|---|---|---|---|
+| `docs/relatorios/vistoria-ui/` | Dossiê visual/funcional página a página e resumo com nota Design vs. AI Slop. | `/vistoria-ui` (`/auditar-ui`) | Após auditoria de UI (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |
+| `docs/relatorios/auditoria-produto/` | Diagnóstico de mercado, navegação `De → Para → Por quê`, fluxos e dados ociosos. | `/auditar-produto` | Para decidir próximas fatias (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |
+| `.agents/handoff.md` | Continuidade efêmera de sessão quando não há delta ativo em `openspec/changes/`. | Agente / `/debug` (limpo no Gate 2) | Raramente; lido automaticamente via `/retomar`. | Não (`.gitignore`) |
+| `plano-fatia-XX.md` | Artefato da conversa apresentado no **Gate 1** com escopo, arquivos e plano de testes. | Agente no Gate 1 | Para aprovar ou ajustar o plano antes de o agente codar. | Não (artefato de chat) |
+| `entrega-fatia-XX.md` | Artefato da conversa apresentado no **Gate 2** com evidências, roteiro humano e válvulas. | Agente no Gate 2 | Para testar na prática e autorizar o commit final. | Não (artefato de chat) |
+| `exploracao-produto-AAAA-MM-DD.md` | Síntese em 4 quadrantes gerada ao final de uma sessão divergente. | `/explorar` (`/evoluir`) | Para escolher ideias que vão ao radar ou ao `/fatiar`. | Não (artefato de chat) |

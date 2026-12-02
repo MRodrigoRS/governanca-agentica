@@ -70,6 +70,7 @@ As skills oficiais residem exclusivamente em `template/.agents/skills/` (sem dup
 ## Documentação Viva e Estado do Repositório
 
 - **Constituição Canônica:** `template/constitution.md`
+- **Guia Humano de Skills & Documentos (Fonte Única):** `template/docs/guia-skills-e-documentos.md` (atualizado automaticamente via Copier, protegido por trava bidirecional em `tests/guia-skills-e-documentos.test.mjs`)
 - **Arquitetura e Mapa Físico da Matriz:** `docs/arquitetura.md` (C4, fluxo de arquivos e **Seção 5: Mapa Físico de Módulos** com sensor anti-apodrecimento ativo)
 - **Particularidades de Ambiente e Regras:** `docs/particularidades.md`
 - **Runbook de Testes, Copier e Releases:** `docs/runbook.md` (ritual SemVer complementando `CONTRIBUTING.md`)
