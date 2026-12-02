@@ -56,5 +56,6 @@ Thumbs.db
 # Handoff efêmero de sessão fora do OpenSpec (lido por scripts/hook-agente.mjs)
 .agents/handoff.md
 
-# Prints locais de vistoria visual (não versionar binários no Git)
+# Prints locais de vistoria visual e auditoria de produto (não versionar binários no Git)
 docs/relatorios/vistoria-ui/**/prints/
+docs/relatorios/auditoria-produto/**/prints/

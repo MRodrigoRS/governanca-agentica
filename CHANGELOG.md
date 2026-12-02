@@ -1,7 +1,24 @@
-# Changelog — Governança Agêntica (v4.10.0)
+# Changelog — Governança Agêntica (v4.11.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.11.0] - 2026-12-02
+
+### Adicionado
+- **Skill Universal de Auditoria de Produto com Viés de Mercado (`fatia-25-auditoria-produto-vies-mercado`, D53):**
+  - Nova skill [auditoria-produto/SKILL.md](template/.agents/skills/auditoria-produto/SKILL.md) (`/auditar-produto`) com congelamento estrito de código, **Fase 0** de alinhamento de negócio/maturidade (**MVP inicial** vs. **produto em escala**) e 2–5 concorrentes completados por pesquisa web viva.
+  - **Fase 1** reaproveitando o dossiê mais recente de `docs/relatorios/vistoria-ui/` (ou navegação leve com `docs/relatorios/auditoria-produto/**/prints/` ignorado em [template/.gitignore](template/.gitignore)) + schemas/models físicos.
+  - **Painel Paralelo de 4 Papéis *read-only*** (com fallback sequencial em CLIs): `Estrategista de Mercado & Benchmark` (`02-benchmark-mercado.md`), `Arquiteto de Informação & Navegação` (`01-mapa-de-navegacao.md` com Mermaid, tabela `De → Para → Por quê`, separação Operacional vs. Configuracional vs. Analítico e clareza de Dia 1/mobile), `Analista de Fluxos & Relatórios` (`03-fluxos-e-relatorios.md`) e `Analista de Dados & Instrumentação` (**Inventário de Dados em 3 Eixos** em `04-inventario-de-dados.md` e plano de eventos encadeado com `/auditar-ux` em `05-plano-de-eventos.md`, respeitando LGPD e autorização para banco real).
+  - Síntese `00-resumo-executivo.md` com **Placar de Maturidade (`0–10`)**, resolução de tensões entre papéis e até 10 propostas em 3 faixas (`Ouro Barato`, `Lacunas Críticas`, `Apostas V2`) roteadas para `openspec/radar-oportunidades.md`, `/refinar` ou `/fatiar`, mais nova suíte [auditoria-produto-skill.test.mjs](tests/auditoria-produto-skill.test.mjs).
+
+### Alterado
+- **Encadeamento da Esteira de Produto, Índices e Sincronia SemVer `v4.11.0`:**
+  - Ponteiros de encadeamento em [vistoria-ui/SKILL.md](template/.agents/skills/vistoria-ui/SKILL.md) e [explorar-produto/SKILL.md](template/.agents/skills/explorar-produto/SKILL.md) consolidando `/vistoria-ui` → `/auditar-produto` → `/auditar-ux` → `/explorar` → `/fatiar`.
+  - Registro da skill e comando em [template/AGENTS.md](template/AGENTS.md) (bloco gerenciado `<= 130` linhas), [AGENTS.md](AGENTS.md), [template/README.md.jinja](template/README.md.jinja) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
+  - Sincronia `v4.11.0` em [package.json](package.json), [template/constitution.md](template/constitution.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D53`), [README.md](README.md) e flexibilização SemVer em [vistoria-ui-skill.test.mjs](tests/vistoria-ui-skill.test.mjs).
 
 ---
 

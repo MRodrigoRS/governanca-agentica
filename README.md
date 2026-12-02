@@ -4,7 +4,7 @@
 > Baseado em padrões abertos e oficiais da indústria: Padrão Universal (`AGENTS.md` + `.agents/`), OpenSpec, Copier, Lefthook, Gitleaks, MADR e Agent Skills. Zero servidores locais, zero wrappers proprietários redundantes.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status: Produção](https://img.shields.io/badge/Status-Governança%20v4.10.0-success.svg)](00_INDICE_E_DECISOES.md)
+[![Status: Produção](https://img.shields.io/badge/Status-Governança%20v4.11.0-success.svg)](00_INDICE_E_DECISOES.md)
 
 ---
 
@@ -125,6 +125,7 @@ seu-projeto/
 │       ├── revisar-fatia/            # Auditoria cega forense e conferência pré-Gate 2
 │       ├── reuso-e-modularizacao/    # Auditoria de componentes, tokens e anti-monólito
 │       ├── vistoria-ui/              # Vistoria visual, interativa, copy, segurança e anti-AI-slop
+│       ├── auditoria-produto/        # Diagnóstico de produto com viés de mercado e dados ociosos
 │       └── atualizar-governanca/     # Guia de atualização contínua via Copier
 ├── openspec/                         # Motor de especificações oficial (OpenSpec)
 │   ├── config.yaml                   # Schema spec-driven e regras de artefatos
@@ -152,7 +153,7 @@ seu-projeto/
 
 Todas as decisões arquiteturais e metodológicas da Governança foram debatidas e formalizadas:
 
-* [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) — Índice geral e as 52 Decisões Fechadas (`D1` a `D52`).
+* [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) — Índice geral e as 53 Decisões Fechadas (`D1` a `D53`).
 * [docs/historico/](docs/historico/) — Documentação histórica da transição e pivots arquiteturais (v1 → v2 → v3 → v4).
 * [CHANGELOG.md](CHANGELOG.md) — Histórico detalhado de lançamentos e evolução por versão.
 

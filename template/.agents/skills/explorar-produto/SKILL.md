@@ -10,6 +10,7 @@ Esta skill coloca o agente em **Modo Divergente Sob Demanda** (`/explorar` ou `/
 > **CONGELAMENTO ESTRITO & EXECUÇÃO SOB DEMANDA:**
 > 1. Durante `/explorar` ou `/evoluir`, é **terminantemente proibido** editar código em `src/`, testes, schemas ou abrir delta em `openspec/changes/`.
 > 2. Esta skill roda **exclusivamente sob demanda** do humano — `/fatiar` (`planejar-proxima-fatia`), `ciclo-especificacao` e `Gate 2` **nunca** disparam `/explorar` automaticamente.
+> 3. **Fronteira na Esteira de Produto (`/vistoria-ui` → `/auditar-produto` → `/explorar` → `/fatiar`):** use `/auditar-produto` quando quiser diagnóstico exaustivo com evidências (navegação, concorrentes, fluxos e dados ociosos); use `/explorar` para ideação divergente e apostas "efeito uau".
 
 ---
 
