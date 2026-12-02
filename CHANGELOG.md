@@ -15,6 +15,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - Síntese `00-resumo-executivo.md` com **Placar de Maturidade (`0–10`)**, resolução de tensões entre papéis e até 10 propostas em 3 faixas (`Ouro Barato`, `Lacunas Críticas`, `Apostas V2`) roteadas para `openspec/radar-oportunidades.md`, `/refinar` ou `/fatiar`, mais nova suíte [auditoria-produto-skill.test.mjs](tests/auditoria-produto-skill.test.mjs).
 
 ### Alterado
+- **Refinamento de Benchmark e Eventos em `auditoria-produto`:** incorporação da separação **Tier 1 (diretos) vs. Tier 2 (adjacentes)** + *white space* no benchmark e da regra **"Medir para Decidir, não por Vaidade"** no plano de eventos em [auditoria-produto/SKILL.md](template/.agents/skills/auditoria-produto/SKILL.md) e [auditoria-produto-skill.test.mjs](tests/auditoria-produto-skill.test.mjs).
 - **Encadeamento da Esteira de Produto, Índices e Sincronia SemVer `v4.11.0`:**
   - Ponteiros de encadeamento em [vistoria-ui/SKILL.md](template/.agents/skills/vistoria-ui/SKILL.md) e [explorar-produto/SKILL.md](template/.agents/skills/explorar-produto/SKILL.md) consolidando `/vistoria-ui` → `/auditar-produto` → `/auditar-ux` → `/explorar` → `/fatiar`.
   - Registro da skill e comando em [template/AGENTS.md](template/AGENTS.md) (bloco gerenciado `<= 130` linhas), [AGENTS.md](AGENTS.md), [template/README.md.jinja](template/README.md.jinja) e [.github/workflows/ci.yml](.github/workflows/ci.yml).

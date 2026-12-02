@@ -32,10 +32,10 @@ Submeta o mesmo dossiê em paralelo aos 4 papéis abaixo (em CLIs sem subagentes
 
 | Papel (`read-only`) | Foco Exclusivo & Regras | Saída em Disco |
 |---|---|---|
-| **1. Estrategista de Mercado & Benchmark** | Pesquisa web viva dos 2–5 concorrentes + referências; matriz de lacunas, diferenciais defensáveis e monetização/retenção calibrados à maturidade da Fase 0 (URLs obrigatórias). | `02-benchmark-mercado.md` |
+| **1. Estrategista de Mercado & Benchmark** | Pesquisa web viva dos 2–5 concorrentes separados em **Tier 1 (diretos)** vs. **Tier 2 (adjacentes)**; matriz de lacunas, **espaços vazios de mercado (*white space*)**, diferenciais defensáveis e monetização/retenção calibrados à maturidade da Fase 0 (URLs obrigatórias). | `02-benchmark-mercado.md` |
 | **2. Arquiteto de Informação & Navegação** | Árvore atual vs. proposta em **Mermaid**; tabela obrigatória **`De → Para → Por quê`**; separação **Operacional vs. Configuracional vs. Analítico**; cliques redundantes; **clareza de Dia 1** (*Aha! Moment*) e adequação **mobile**. | `01-mapa-de-navegacao.md` |
 | **3. Analista de Fluxos & Relatórios** | Jornadas incompletas (criar sem acompanhar/histórico/exportar), telas sem próximo passo claro, relatórios operacionais/gerenciais ausentes e automações de fechamento de ciclo. | `03-fluxos-e-relatorios.md` |
-| **4. Analista de Dados & Instrumentação** | **Inventário de Dados em 3 Eixos** (abaixo) + **Plano de Eventos** respeitando LGPD e pronto para instrumentação via `/auditar-ux`. | `04-inventario-de-dados.md` e `05-plano-de-eventos.md` |
+| **4. Analista de Dados & Instrumentação** | **Inventário de Dados em 3 Eixos** (abaixo) + **Plano de Eventos** sob a regra **"Medir para Decidir, não por Vaidade"** (cada evento declara qual decisão de negócio destrava, cortando métricas de vaidade), respeitando LGPD e pronto para `/auditar-ux`. | `04-inventario-de-dados.md` e `05-plano-de-eventos.md` |
 
 #### Formato Obrigatório do Inventário de Dados em 3 Eixos (`04-inventario-de-dados.md`)
 - **Eixo A — Dados Gravados e Ociosos:** campos/valores já persistidos que nunca aparecem em telas, filtros, contagens ou KPIs, no formato `entidade → campo → onde aparece → métrica possível`.

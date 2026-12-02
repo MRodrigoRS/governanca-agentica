@@ -37,9 +37,14 @@ describe('Fatia 25: Skill Universal auditoria-produto com Viés de Mercado (v4.1
 
     assert.match(conteudo, /read-only/i, 'Painel de especialistas deve atuar em modo read-only');
     assert.match(conteudo, /Estrategista de Mercado & Benchmark/i, 'Deve incluir papel Estrategista de Mercado & Benchmark');
+    assert.match(conteudo, /Tier 1/i, 'Benchmark deve distinguir concorrentes diretos (Tier 1)');
+    assert.match(conteudo, /Tier 2/i, 'Benchmark deve distinguir concorrentes adjacentes (Tier 2)');
+    assert.match(conteudo, /white space|espaços vazios/i, 'Benchmark deve apontar white space / espaços vazios de mercado');
     assert.match(conteudo, /Arquiteto de Informação & Navegação/i, 'Deve incluir papel Arquiteto de Informação & Navegação');
     assert.match(conteudo, /Analista de Fluxos & Relatórios/i, 'Deve incluir papel Analista de Fluxos & Relatórios');
     assert.match(conteudo, /Analista de Dados & Instrumentação/i, 'Deve incluir papel Analista de Dados & Instrumentação');
+    assert.match(conteudo, /Medir para Decidir/i, 'Plano de eventos deve aplicar regra Medir para Decidir, não por Vaidade');
+    assert.match(conteudo, /vaidade/i, 'Plano de eventos deve cortar métricas de vaidade');
     assert.match(conteudo, /fallback/i, 'Deve prever fallback sequencial para CLIs sem subagentes');
 
     assert.match(conteudo, /mermaid/i, 'Navegação deve incluir diagrama Mermaid atual vs. proposta');
