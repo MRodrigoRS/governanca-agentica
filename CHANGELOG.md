@@ -1,7 +1,23 @@
-# Changelog — Governança Agêntica (v4.9.0)
+# Changelog — Governança Agêntica (v4.10.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.10.0] - 2026-12-02
+
+### Adicionado
+- **Skill Universal de Vistoria Visual, Interativa e Anti-AI-Slop (`fatia-24-vistoria-ui-visual-e-anti-slop`, D52):**
+  - Nova skill [vistoria-ui/SKILL.md](template/.agents/skills/vistoria-ui/SKILL.md) (`/vistoria-ui` e `/auditar-ui`) com congelamento estrito de código durante a vistoria e driver agnóstico de navegador (ferramenta/subagente nativo → Playwright MCP → Playwright/CLI).
+  - Fluxo em 3 Fases com checkpoint incremental em `docs/relatorios/vistoria-ui/AAAA-MM-DD/` (`01-mapa-de-rotas.md`, `paginas/NN-slug.md` e `00-resumo-executivo.md`), **Coleta Única** sequencial no navegador + **Painel Paralelo de 3 Papéis Especialistas *read-only*** (`Diretor de Design & Anti-AI-Slop / Distill`, `Auditor de QA Funcional & Copy/UX`, `Auditor de Segurança de UI & Acessibilidade`), fallback sequencial para CLIs, regra **"Abrir sim, confirmar destrutivo não"**, placar `Qualidade & Clareza` vs. `AI Slop` e plano roteado (`Via 1a`, `Via 1b`, `Via 1.5`, `Via 2`).
+  - Blindagem de capturas visuais em [template/.gitignore](template/.gitignore) (`docs/relatorios/vistoria-ui/**/prints/`) e nova suíte [vistoria-ui-skill.test.mjs](tests/vistoria-ui-skill.test.mjs).
+
+### Modificado
+- **Sincronia SemVer `v4.10.0`, Índices e Suíte de Testes:**
+  - Registro da skill e comandos em [template/AGENTS.md](template/AGENTS.md), [AGENTS.md](AGENTS.md), [template/README.md.jinja](template/README.md.jinja) e [.github/workflows/ci.yml](.github/workflows/ci.yml), mantendo o bloco gerenciado de `template/AGENTS.md` com `<= 130` linhas.
+  - Sincronia `v4.10.0` em [package.json](package.json), [template/constitution.md](template/constitution.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D52`) e [README.md](README.md).
+  - Ajuste em [template-docs.test.mjs](tests/template-docs.test.mjs) (`docs/relatorios/`) e flexibilização de regex de versão (`4.10.0+`) em [hierarquia-e-maturidade.test.mjs](tests/hierarquia-e-maturidade.test.mjs), [hardening-producao.test.mjs](tests/hardening-producao.test.mjs) e [calibracao-empirica.test.mjs](tests/calibracao-empirica.test.mjs).
 
 ---
 

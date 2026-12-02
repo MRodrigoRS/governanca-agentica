@@ -1,0 +1,100 @@
+---
+name: vistoria-ui
+description: Conduz vistoria visual, interativa, de copy, uniformidade, segurança de UI e anti-AI-slop página a página ao vivo no navegador, combinando coleta única com painel paralelo de 3 papéis especialistas read-only e relatórios incrementais em Markdown.
+---
+
+# Skill: Vistoria Visual, Interativa e Anti-AI-Slop (`vistoria-ui`)
+
+Esta skill conduz auditorias completas de interface ao vivo em sistemas web/SaaS via `/vistoria-ui` ou `/auditar-ui`, percorrendo cada rota, aba, botão e modal para melhorar **design, segurança visível, uniformidade e clareza**, eliminando estética genérica (*AI slop*) e controles redundantes.
+
+---
+
+## 1. Quando Acionar e Regras Inegociáveis
+
+- **Gatilhos:** comando manual `/vistoria-ui` ou `/auditar-ui`, ou solicitação humana de revisão visual/funcional completa antes de release ou após grandes mudanças de UI.
+- **Congelamento Estrito de Código:** é **proibido** editar arquivos de código-fonte durante a vistoria. Primeiro audite, documente e entregue o plano; correções só ocorrem depois mediante aprovação humana pela via proporcional.
+- **Ambiente Seguro & Regra Anti-Destrutivo:** execute exclusivamente em ambiente local ou de homologação com dados de teste. Aplique a regra **"Abrir sim, confirmar destrutivo não"**: abra todo modal, drawer ou menu de ação crítica (excluir, cancelar assinatura, cobrar, publicar) para inspecionar visual, texto e fechamento por `Escape`, teste validações com campos vazios/inválidos, mas **nunca confirme** mutações destrutivas irreversíveis.
+- **Autenticação por Perfil:** utilize sessão logada manualmente pelo humano no navegador ou credenciais de teste locais lidas de `.env.local` (jamais grave senhas, tokens ou cookies nos relatórios).
+
+---
+
+## 2. Driver de Navegação Agnóstico (Padrão Universal)
+
+Use o primeiro driver disponível no ambiente sem acoplar a skill a um único fornecedor:
+1. **Subagente ou ferramenta nativa de navegador do harness** (preferencial quando disponível);
+2. **Playwright MCP** (servidor MCP configurado sob demanda no projeto);
+3. **Playwright / CLI local** (`npx playwright`) ou, caso o ambiente impeça execução de navegador, declare o bloqueio com Honestidade Radical e emita roteiro guiado passo a passo para coleta assistida.
+
+---
+
+## 3. Estrutura da Pasta de Relatórios (Anti-Context-Rot)
+
+Grave os achados incrementalmente no disco para que sessões longas possam ser pausadas, compactadas (`/compact`) e retomadas (`/retomar`) sem perda:
+
+```text
+docs/relatorios/vistoria-ui/AAAA-MM-DD/
+├── 00-resumo-executivo.md      # Síntese transversal, placar e plano roteado (Fase 3)
+├── 01-mapa-de-rotas.md         # Inventário com checklist [ ] / [x] por rota e perfil (Fase 1)
+├── paginas/
+│   └── NN-slug.md              # Parecer consolidado imediatamente após cada página (Fase 2)
+└── prints/                     # Ignorado no Git via .gitignore (evidência visual local)
+```
+
+> **Critério de Captura de Prints:** salve em `prints/` apenas **1 print desktop (`1280px+`)**, **1 print mobile (`320px`/`375px`)** por rota e prints extras **somente de modais ou estados com defeito**.
+
+---
+
+## 4. Fluxo em 3 Fases (Coleta Única + Painel de 3 Papéis)
+
+### Fase 1 — Inventário de Rotas (`01-mapa-de-rotas.md`)
+- Um subagente `research` (*read-only*, ou leitura direta em CLIs) mapeia rotas no código-fonte, abas internas, modais globais e perfis de acesso, cruzando com os menus visíveis no navegador.
+- Gera `01-mapa-de-rotas.md` com checklist `[ ]` numerado (`01-login`, `02-dashboard`, etc.) e aguarda confirmação rápida de URL base e perfil inicial caso não tenham sido informados.
+
+### Fase 2 — Vistoria Página a Página (Coleta Única → Painel Paralelo → Checkpoint)
+
+Execute **sequencialmente uma página por vez** (para não corromper sessão autenticada nem estado compartilhado):
+
+1. **Etapa 2.1 — Coleta Única no Navegador (1 passagem por rota):**
+   - Inspecione a tela em desktop (`1280x800`+) e mobile (`320x640` / `375x812`).
+   - Clique em cada botão não destrutivo, aba, menu, dropdown, drawer e modal (validando fechamento por `Escape`); teste envio vazio/inválido em formulários.
+   - Capture todos os textos visíveis (labels, empty states, toasts, erros), eventos de console (`pageerror`/warnings), falhas de rede (`4xx`/`5xx`), arquivos de origem da rota e os prints seletivos em `prints/`.
+2. **Etapa 2.2 — Painel Paralelo de 3 Papéis Especialistas (`read-only`):**
+   Submeta exatamente o **mesmo dossiê coletado** (prints + log de interações + código da rota + `docs/catalogo-reuso.md`) em paralelo aos 3 papéis abaixo (ou **modo enxuto / fallback sequencial** em telas estáticas triviais ou CLIs sem subagentes, aplicando as 3 lentes em sequência):
+   - **Papel 1 — Diretor de Design & Anti-AI-Slop (`Distill`):** avalia hierarquia visual, densidade e poluição, clichês genéricos de IA (cards aninhados sem função, gradientes/glows gratuitos, badges decorativos, tipografia sem contraste de peso), uniformidade de espaçamento/primitivos e emite obrigatoriamente a lista **"O que cortar / simplificar (`Distill`)"**.
+   - **Papel 2 — Auditor de QA Funcional & Copy/UX:** verifica botões mortos ou sem função real, modais/abas quebrados, estados vazios/loading/erro ausentes, controles redundantes, falhas de console/rede, textos vagos de IA e violações de linguagem humana (jargão técnico, `null`, `undefined`, `SNAKE_CASE`, `registro`, `payload`).
+   - **Papel 3 — Auditor de Segurança de UI & Acessibilidade:** verifica dados sensíveis ou stack traces expostos na tela, ações destrutivas sem modal de confirmação, botões/rotas visíveis indevidamente para o perfil atual, validação client-side vs. borda, overflow horizontal (`320px+`), foco visível, `Escape` em modais e contraste.
+3. **Etapa 2.3 — Fusão & Checkpoint Imediato:**
+   - O Orquestrador deduplica achados repetidos, resolve tensões entre papéis (ex.: *Design quer simplificar aviso vs. Segurança exige confirmação explícita*), grava imediatamente `paginas/NN-slug.md` e marca `[x]` em `01-mapa-de-rotas.md` antes de avançar para a próxima rota.
+
+### Fase 3 — Síntese Transversal (`00-resumo-executivo.md`)
+
+Após fechar todas as páginas, dispare um subagente *read-only* (ou execute em modo síntese) lendo **apenas** `01-mapa-de-rotas.md` e `paginas/*.md` (sem recarregar prints):
+1. **Inconsistências Entre Páginas:** divergências de nomenclatura, botões, tabelas, modais, espaçamento e padrões de erro/vazio entre rotas.
+2. **Padrões Sistêmicos de AI Slop & Lista Mestra de Corte (`Distill`):** componentes-raiz que, corrigidos uma vez, limpam várias telas, mais lista consolidada de elementos sem função para remover.
+3. **Placar Comparável (Antes × Depois):** tabela por página e média geral com **Qualidade & Clareza (`0–10`, maior é melhor)** e **Índice de AI Slop (`0–10`, menor é melhor)**, além da contagem por severidade (`Crítico`, `Alto`, `Médio`, `Baixo`).
+4. **Plano de Correção Roteado (aguardando aprovação humana):**
+   - **Via 1b (`style`):** ajustes puros de copy/estilo em até 3 arquivos (sem lógica nova);
+   - **Via 1a (`/fix`):** correção de botão morto, modal ou validação em até 3 arquivos com teste;
+   - **Via 1.5 (`refactor`):** padronização visual/limpeza de componente compartilhado em > 3 arquivos sem alterar contratos;
+   - **Via 2 (nova fatia em `openspec/roadmap.md`):** mudanças estruturais de fluxo, permissão ou segurança.
+
+---
+
+## 5. Formato Padrão de `paginas/NN-slug.md`
+
+```markdown
+# NN — Nome da Página (`/rota`)
+- **Perfil testado:** ... | **Arquivos:** `src/...`
+- **Placar:** Qualidade & Clareza `X/10` | Índice de AI Slop `Y/10`
+- **Prints:** `../prints/NN-desktop.png`, `../prints/NN-mobile.png`
+
+## Achados por Severidade
+| Sev | Papel | Elemento / Local | Evidência | Proposta Objetiva |
+|---|---|---|---|---|
+
+## O que Cortar / Simplificar (Distill)
+- ...
+
+## Botões, Abas e Modais Testados
+- [x] ...
+```

@@ -406,7 +406,7 @@ describe('Fatia 17: Matriz de Rastreabilidade End-to-End (v4.3.0)', () => {
 
       // Alinhamento normativo v4.3.0+ (Constituição Artigo 12.6, AGENTS.md, 6 skills, D45, SemVer)
       const pkg = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8'));
-      assert.match(pkg.version, /^4\.[3-9]\.\d+$/, 'package.json deve estar em 4.3.0+');
+      assert.match(pkg.version, /^4\.(?:[3-9]|[1-9]\d+)\.\d+$/, 'package.json deve estar em 4.3.0+');
 
       const constituicao = readFileSync(join(raiz, 'template', 'constitution.md'), 'utf8');
       assert.ok(constituicao.includes(`governanca:inicio v${pkg.version}`));

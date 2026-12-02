@@ -207,7 +207,7 @@ describe('Fatia 23: Calibração Empírica e Anti-Diluição (v4.9.0 / D51)', ()
 
   test('3_regras_fullstack_mvp_e2e_runtime_contratos_e_observabilidade_calibradas', () => {
     const constituicao = readFileSync(join(dirTemplate, 'constitution.md'), 'utf8');
-    assert.match(constituicao, /governanca:inicio v4\.9\.0/, 'constitution.md deve ter cabeçalho v4.9.0');
+    assert.match(constituicao, /governanca:inicio v4\.(?:9|[1-9]\d+)\.\d+/, 'constitution.md deve ter cabeçalho v4.9.0+');
 
     const blocoArtigo1 = constituicao.split('## Artigo 2')[0] || '';
     assert.match(blocoArtigo1, /mon[óo]litos fullstack tipados/i, 'Artigo 1.2 deve permitir consumo interno tipado em monólitos fullstack');
@@ -240,9 +240,10 @@ describe('Fatia 23: Calibração Empírica e Anti-Diluição (v4.9.0 / D51)', ()
 
   test('4_agents_md_enxuto_ate_130_linhas_bloco_gerenciado_foco_p0_sem_perder_comandos', () => {
     const templateAgents = readFileSync(join(dirTemplate, 'AGENTS.md'), 'utf8');
-    assert.ok(
-      templateAgents.includes('governanca:inicio v4.9.0'),
-      'template/AGENTS.md deve ter cabeçalho v4.9.0'
+    assert.match(
+      templateAgents,
+      /governanca:inicio v4\.(?:9|[1-9]\d+)\.\d+/,
+      'template/AGENTS.md deve ter cabeçalho v4.9.0+'
     );
 
     const matchBloco = templateAgents.match(/<!-- governanca:inicio[\s\S]*?<!-- governanca:fim -->/);
@@ -361,27 +362,27 @@ describe('Fatia 23: Calibração Empírica e Anti-Diluição (v4.9.0 / D51)', ()
     assert.ok(ciRaiz.includes('.gitattributes'), '.github/workflows/ci.yml deve verificar .gitattributes no job Copier');
 
     const pkg = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '4.9.0', 'package.json deve estar em 4.9.0');
+    assert.match(pkg.version, /^4\.(?:9|[1-9]\d+)\.\d+$/, 'package.json deve estar em 4.9.0+');
 
     const projectJinja = readFileSync(join(dirTemplate, 'openspec', 'project.md.jinja'), 'utf8');
-    assert.ok(projectJinja.includes('Governança v4.9.0'));
+    assert.match(projectJinja, /Governança v4\.(?:9|[1-9]\d+)\.\d+/, 'project.md.jinja deve estar em v4.9.0+');
 
     const catalogoStacks = readFileSync(
       join(dirTemplate, '.agents', 'skills', 'inicializar-stack', 'references', 'catalogo-stacks.md'),
       'utf8'
     );
-    assert.ok(catalogoStacks.includes('Governança v4.9.0'));
+    assert.match(catalogoStacks, /Governança v4\.(?:9|[1-9]\d+)\.\d+/, 'catalogo-stacks.md deve estar em v4.9.0+');
 
     const decisoes = readFileSync(join(raiz, '00_INDICE_E_DECISOES.md'), 'utf8');
     assert.match(decisoes, /\|\s*D51\s*\|/);
     assert.ok(decisoes.includes('v4.9.0'));
 
     const readme = readFileSync(join(raiz, 'README.md'), 'utf8');
-    assert.ok(readme.includes('4.9.0'));
-    assert.ok(readme.includes('D51'));
+    assert.match(readme, /4\.(?:9|[1-9]\d+)\.\d+/, 'README.md deve refletir versão 4.9.0+');
+    assert.match(readme, /D(5[1-9]|[6-9]\d)/, 'README.md deve referenciar D51+');
 
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
-    assert.ok(changelog.includes('(v4.9.0)'));
+    assert.match(changelog, /\(v4\.(?:9|[1-9]\d+)\.\d+\)/, 'CHANGELOG.md deve ter cabeçalho v4.9.0+');
     assert.match(changelog, /## \[4\.9\.0\]/);
 
     for (const mod of ['sensores-indices.mjs', 'sensores-maturidade.mjs', 'auditar-openspec.mjs']) {

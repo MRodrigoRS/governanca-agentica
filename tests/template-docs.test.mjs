@@ -159,7 +159,8 @@ describe('template: documentos de particularidades e aprendizados', () => {
           ref.includes('<') ||
           ref.includes('*') ||
           ref.startsWith('openspec/changes/') ||
-          ref.startsWith('openspec/roadmap/')
+          ref.startsWith('openspec/roadmap/') ||
+          ref.startsWith('docs/relatorios/')
         ) {
           continue;
         }

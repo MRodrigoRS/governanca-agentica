@@ -327,7 +327,7 @@ describe('Fatia 16: Fatiamento Cirúrgico Just-in-Time (Subagente Arquiteto-Fati
 
   test('5_sincronia_semver_4_2_0_e_decisao_d44', () => {
     const pkg = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8'));
-    assert.match(pkg.version, /^4\.[2-9]\.\d+$/, 'package.json deve estar em 4.2.0+');
+    assert.match(pkg.version, /^4\.(?:[2-9]|[1-9]\d+)\.\d+$/, 'package.json deve estar em 4.2.0+');
 
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
     assert.match(changelog, /4\.2\.0/);
