@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.12.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.13.0 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Papel:** Ponto de entrada universal para agentes e assistentes de IA neste repositório.
@@ -6,7 +6,7 @@
 
 ### Cartão de Invariantes Críticos (`P0` — Precedência Máxima)
 > Foco abaixo nos invariantes críticos de **[Faixa 1 — Crítico]**; consulte `constitution.md` para todas as cláusulas detalhadas de **[Faixa 1 — Crítico]**, **[Faixa 2 — Engenharia]** e **[Faixa 3 — Processo]**.
-1. **[Faixa 1 — Crítico] Test-First & Testing Trophy (Artigo 2):** Proibido código de produção sem teste que falhou antes (Vermelho → Verde → Refatorar). Proibido mockar/espiar banco próprio (`prisma`, `drizzle`, `db`, `session`) — use SQLite in-memory, PGlite ou banco real; obrigatória **Prova de Runtime Pré-Gate 2** por perfil (suíte E2E real já satisfaz `web-ui` nas rotas cobertas).
+1. **[Faixa 1 — Crítico] Test-First & Testing Trophy (Artigo 2):** Proibido código de produção sem teste que falhou antes (Vermelho → Verde → Refatorar). Proibido mockar/espiar banco próprio (`prisma`, `drizzle`, `db`, `session`) — use SQLite in-memory, PGlite ou banco real; obrigatória **Prova de Runtime Pré-Gate 2** por perfil (em `web-ui`, inclui inspeção visual anti-AI-slop + exercício interativo no escopo da fatia).
 2. **[Faixa 1 — Crítico] Zero Segredos & Hardening Backend (Artigos 4 e 7):** Nunca exponha segredos, chaves em `NEXT_PUBLIC_`/`VITE_` ou PII em logs; valide entradas na borda, aplique `usuarioId`/`tenantId` no servidor, transações ACID, `/health` (ou `/api/saude`) e migrações *expand-and-contract*.
 3. **[Faixa 1 — Crítico] Commits Cadenciados (Artigo 11):** Proibido commit avulso; autorizado exclusivamente no Marco 1 (Gate 0) e Marco 2 (Gate 2) após validação verde e aprovação humana.
 4. **[Faixa 1 — Crítico] Isolamento Linear (Artigo 13):** Obrigatório `whoami` antes de consultar/editar o Linear, restrito à Tríade de Âncora (`openspec/project.md`).

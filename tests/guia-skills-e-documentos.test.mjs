@@ -157,34 +157,34 @@ describe('Fatia 26: Guia Vivo de Skills & Documentos com Trava Bidirecional (v4.
 
   test('4_sincronia_semver_4_12_0_e_d54', () => {
     const pkg = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '4.12.0', 'package.json deve estar em 4.12.0');
+    assert.match(pkg.version, /^4\.(1[2-9]|[2-9]\d)\.\d+$/, 'package.json deve estar em 4.12.0+');
 
     const constituicao = readFileSync(join(dirTemplate, 'constitution.md'), 'utf8');
-    assert.match(constituicao, /governanca:inicio v4\.12\.0/, 'template/constitution.md deve ter cabeçalho v4.12.0');
+    assert.match(constituicao, /governanca:inicio v4\.(1[2-9]|[2-9]\d)\.\d+/, 'template/constitution.md deve ter cabeçalho v4.12.0+');
 
     const templateAgents = readFileSync(join(dirTemplate, 'AGENTS.md'), 'utf8');
-    assert.match(templateAgents, /governanca:inicio v4\.12\.0/, 'template/AGENTS.md deve ter cabeçalho v4.12.0');
+    assert.match(templateAgents, /governanca:inicio v4\.(1[2-9]|[2-9]\d)\.\d+/, 'template/AGENTS.md deve ter cabeçalho v4.12.0+');
 
     const projectJinja = readFileSync(join(dirTemplate, 'openspec', 'project.md.jinja'), 'utf8');
-    assert.ok(projectJinja.includes('Governança v4.12.0'), 'template/openspec/project.md.jinja deve citar Governança v4.12.0');
+    assert.match(projectJinja, /Governança v4\.(1[2-9]|[2-9]\d)\.\d+/, 'template/openspec/project.md.jinja deve citar Governança v4.12.0+');
 
     const catalogoStacks = readFileSync(
       join(dirTemplate, '.agents', 'skills', 'inicializar-stack', 'references', 'catalogo-stacks.md'),
       'utf8'
     );
-    assert.ok(catalogoStacks.includes('Governança v4.12.0'), 'catalogo-stacks.md deve citar Governança v4.12.0');
+    assert.match(catalogoStacks, /Governança v4\.(1[2-9]|[2-9]\d)\.\d+/, 'catalogo-stacks.md deve citar Governança v4.12.0+');
 
     const decisoes = readFileSync(join(raiz, '00_INDICE_E_DECISOES.md'), 'utf8');
     assert.match(decisoes, /\|\s*D54\s*\|/, '00_INDICE_E_DECISOES.md deve registrar D54');
     assert.ok(decisoes.includes('v4.12.0'), '00_INDICE_E_DECISOES.md deve citar v4.12.0');
 
     const readme = readFileSync(join(raiz, 'README.md'), 'utf8');
-    assert.ok(readme.includes('4.12.0'), 'README.md deve refletir 4.12.0');
+    assert.match(readme, /4\.(1[2-9]|[2-9]\d)\.\d+/, 'README.md deve refletir 4.12.0+');
     assert.ok(readme.includes('guia-skills-e-documentos.md'), 'README.md deve citar guia-skills-e-documentos.md');
-    assert.ok(readme.includes('D54'), 'README.md deve citar D54');
+    assert.match(readme, /D(?:5[4-9]|[6-9]\d)/, 'README.md deve citar D54+');
 
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
-    assert.ok(changelog.includes('(v4.12.0)'), 'CHANGELOG.md deve ter cabeçalho (v4.12.0)');
+    assert.match(changelog, /\(v4\.(1[2-9]|[2-9]\d)\.\d+\)/, 'CHANGELOG.md deve ter cabeçalho (v4.12.0+)');
     assert.match(changelog, /## \[4\.12\.0\]/, 'CHANGELOG.md deve conter seção ## [4.12.0]');
   });
 });

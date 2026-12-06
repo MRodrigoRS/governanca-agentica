@@ -1,7 +1,21 @@
-# Changelog — Governança Agêntica (v4.12.0)
+# Changelog — Governança Agêntica (v4.13.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.13.0] - 2026-12-05
+
+### Adicionado
+- **Validação Visual e Interativa Preventiva na Fatia (`fatia-27-validacao-visual-e-interativa-na-fatia`, D55):**
+  - **Intenção Visual no Gate 1:** [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) passa a exigir declaração de **Intenção Visual** (hierarquia da tela, tokens/componentes e anti-AI-slop) em `design.md` quando a fatia criar ou alterar UI.
+  - **Prova de Runtime Visual + Interativa Pré-Gate 2:** [template/constitution.md](template/constitution.md) (Artigo 2 §7), [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) (§1 e §6) e [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) (§8) passam a exigir inspeção visual real (desktop `1280px+` e mobile `320px/375px`, anti-AI-slop) **e** exercício interativo de botões, formulários (vazio/inválido), modais (`Escape`), toasts e estados assíncronos apenas nas rotas/componentes alterados pela fatia, priorizando **Chrome/Chromium local** (Playwright MCP/CLI) → driver nativo do harness → Honestidade Radical pedindo configuração ao usuário.
+  - Nova suíte [validacao-visual-na-fatia.test.mjs](tests/validacao-visual-na-fatia.test.mjs).
+
+### Alterado
+- **Paridade no Inspetor Forense, Guia Vivo e Sincronia `v4.13.0`:**
+  - Atualização de [revisar-fatia/SKILL.md](template/.agents/skills/revisar-fatia/SKILL.md), [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md), [template/AGENTS.md](template/AGENTS.md), [package.json](package.json), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D55`), [README.md](README.md) e flexibilização SemVer em [guia-skills-e-documentos.test.mjs](tests/guia-skills-e-documentos.test.mjs).
 
 ---
 

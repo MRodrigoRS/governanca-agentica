@@ -59,11 +59,15 @@ Toda rota ou componente que carrega dados de forma assíncrona DEVE implementar 
 
 ---
 
-## 8. Contrato Oficial de Smoke Test Web Real (Playwright + Axe)
+## 8. Contrato Oficial de Smoke Test Web Real e Prova Visual + Interativa Pré-Gate 2
 - Todo projeto web com Playwright DEVE manter ao menos 1 Smoke Test cobrindo as rotas principais:
   - **Acessibilidade Automatizada:** Varredura com `@axe-core/playwright` sem violações críticas ou sérias (`critical` / `serious`).
   - **Higiene de Console:** Monitoramento via `page.on('pageerror')`, falhando se houver exceções JavaScript não tratadas durante o carregamento da página.
   - **Zero Overflow:** Verificação nos viewports `320x640` (mobile) e `1280x800` (desktop) assegurando ausência de barra de rolagem horizontal (`scrollWidth <= innerWidth`).
+- **Inspeção Visual + Interativa Pré-Gate 2 (Escopo Cirúrgico da Fatia):** Antes de apresentar qualquer fatia `web-ui` ou `/fix` com UI no Gate 2, o agente DEVE abrir apenas as rotas/componentes alterados (priorizando **Chrome/Chromium local** via Playwright MCP/CLI quando disponível, ou driver/subagente nativo do harness) e validar:
+  1. **Visual (anti-AI-slop):** inspecionar renderização/screenshots em desktop (`1280px+`) e mobile (`320px`/`375px`), corrigindo hierarquia, contraste, alinhamento ou estética genérica antes do humano testar;
+  2. **Interatividade real:** clicar nos botões alterados, testar envio vazio/inválido em formulários, abrir/fechar modais (`Escape`), conferir toasts e os 4 estados assíncronos.
+  3. **Bloqueio de navegador:** se não conseguir abrir o navegador, declarar com Honestidade Radical e pedir ao usuário para configurar o acesso/MCP ou validar pelo roteiro guiado.
 
 ---
 
