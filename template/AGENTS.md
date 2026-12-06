@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.15.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.16.0 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Papel:** Ponto de entrada universal para agentes e assistentes de IA neste repositório.
@@ -86,3 +86,4 @@ Execute os comandos da stack instalada conforme necessário:
 - **Lint e Formatação:** `npm run lint`
 - **Build de Produção:** `npm run build`
 - **Migrações de Banco:** `npx prisma migrate dev` (ou comando equivalente da stack)
+- **Painel Git Local (Métricas & Tokens):** `node scripts/painel-projeto.mjs` (ou dois cliques em `abrir-painel.bat` no Windows)

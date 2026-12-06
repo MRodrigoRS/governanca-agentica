@@ -35,6 +35,7 @@ Antes de editar arquivos na matriz, consulte a regra correspondente em `.agents/
 Comandos validados no ambiente da matriz (Node.js ESM + Copier + OpenSpec CLI):
 
 - **Executar Toda a Suíte de Testes:** `npm test`
+- **Abrir Painel Web Local (Métricas Git & Tokens):** `npm run painel` (ou dois cliques em `abrir-painel.bat` no Windows)
 - **Executar Arquivo Único de Teste:** `node --test tests/<arquivo>.test.mjs`
 - **Auditar Governança (Staged Local):** `node template/scripts/verificar-governanca.mjs`
 - **Auditar Governança (Modo CI / Último Commit):** `node template/scripts/verificar-governanca.mjs --ci`

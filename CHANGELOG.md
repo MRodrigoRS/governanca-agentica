@@ -1,7 +1,20 @@
-# Changelog — Governança Agêntica (v4.15.0)
+# Changelog — Governança Agêntica (v4.16.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.16.0] - 2026-12-06
+
+### Adicionado
+- **Painel Web Local de Métricas Git e Tokens (`fatia-30-painel-local-metricas-git`, D58):**
+  - Motor zero-dependências [metricas-git.mjs](template/scripts/lib/metricas-git.mjs) e renderizador [painel-html.mjs](template/scripts/lib/painel-html.mjs) servidos por [painel-projeto.mjs](template/scripts/painel-projeto.mjs) em `127.0.0.1` com atualização ao vivo (F5 / `GET /api/metricas`), flag `--json` e encerramento gracioso (`POST /api/encerrar`).
+  - Atalhos Windows [template/abrir-painel.bat](template/abrir-painel.bat) e [abrir-painel.bat](abrir-painel.bat) + comando `npm run painel`, além da suíte [painel-projeto.test.mjs](tests/painel-projeto.test.mjs).
+
+### Alterado
+- **Classificador, Documentação Viva e Sincronia `v4.16.0` (`D58`):**
+  - Inclusão de `scripts/painel-projeto.mjs` em [classificar-arquivos.mjs](template/scripts/lib/classificar-arquivos.mjs), registro em [docs/arquitetura.md](docs/arquitetura.md) (§5) e [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) (§4.4), sincronia SemVer para `4.16.0` e flexibilização `4.15+` em [feedback-governanca.test.mjs](tests/feedback-governanca.test.mjs).
 
 ---
 

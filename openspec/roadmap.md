@@ -357,5 +357,19 @@
   3. **Guia Vivo, SemVer `v4.15.0` (`D57`) e Suíte Test-First:** Registro de `docs/relatorios/feedback-governanca/` em `template/docs/guia-skills-e-documentos.md`, sincronia `4.15.0` (`D57`), flexibilização `4.14+` em `tests/revisar-conhecimento-skill.test.mjs` e criação de `tests/feedback-governanca.test.mjs`.
 - **O que FICA DE FORA:** Envio automático de PR/issue para o GitHub da governança, coleta em fatias normais sem atrito, ou novos sensores em `template/scripts/verificar-governanca.mjs`.
 
+---
+
+### [x] fatia-30-painel-local-metricas-git
+- **Depende de:** `fatia-29-feedback-empirico-governanca`
+- **Objetivo de Valor:** Fornecer um painel web local sob demanda alimentado diretamente pelo Git (commits, adições/remoções de linhas, saldo líquido, estimativa de tokens, divisão Produção/Testes/Docs, hotspots de churn e alertas > 350 linhas úteis), empacotado nativamente na governança em Node.js ESM zero-dependências com comando CLI e atalho `.bat` para abertura com dois cliques em qualquer projeto governado e na própria matriz (`v4.16.0` / `D58`).
+- **Entidades/Contratos Tocados:** `template/scripts/painel-projeto.mjs`, `template/scripts/lib/metricas-git.mjs`, `template/scripts/lib/painel-html.mjs`, `template/abrir-painel.bat`, `abrir-painel.bat`, `template/scripts/lib/classificar-arquivos.mjs`, `template/.gitattributes`, `template/docs/guia-skills-e-documentos.md`, `template/AGENTS.md`, `AGENTS.md`, `template/README.md.jinja`, `docs/arquitetura.md`, `.github/workflows/ci.yml`, `package.json`, `CHANGELOG.md`, `00_INDICE_E_DECISOES.md` (`D58`), `README.md`, `tests/painel-projeto.test.mjs`, `tests/feedback-governanca.test.mjs`.
+- **O que ENTRA:**
+  1. **Motor de Métricas Git Zero-Dependências (`template/scripts/lib/metricas-git.mjs`):** Coleta via `git rev-parse --show-toplevel`, `git log --numstat` e `git ls-files` (ignorando `node_modules`, `.git`, lockfiles, `dist`/`build` e binários); calcula resumo geral (commits, autores, branch, arquivos, linhas úteis, estimativa de tokens `~4 chars/token`), série temporal (`+`/`-`/saldo), top arquivos por tokens/linhas úteis (sinalizando `> 350` linhas do Artigo 14), distribuição Produção vs. Testes vs. Docs/OpenSpec e hotspots de churn.
+  2. **Servidor Local Efêmero + Interface de Diagnóstico (`template/scripts/painel-projeto.mjs` + `template/scripts/lib/painel-html.mjs`):** Servidor `node:http` em `127.0.0.1` com porta livre automática, endpoints `GET /` (UI responsiva com estados loading/empty/error/success e gráficos SVG nativos), `GET /api/metricas` (leitura fresca do Git a cada F5/atualização) e `POST /api/encerrar`, flags CLI (`--no-open`, `--port`, `--json`) e abertura automática do navegador.
+  3. **Atalho Windows `.bat` & Script NPM (`template/abrir-painel.bat`, `abrir-painel.bat`, `package.json`):** Launcher `.bat` com CRLF via `.gitattributes` para clique duplo na pasta do projeto e comando `npm run painel`.
+  4. **Integração Governança, Documentação Viva, SemVer `v4.16.0` (`D58`) e Suíte Test-First:** Inclusão de `scripts/painel-projeto.mjs` em `classificar-arquivos.mjs`, registro em `docs/arquitetura.md §5`, `guia-skills-e-documentos.md`, `AGENTS.md`, `README.md`, job Copier no CI, `CHANGELOG.md`, `D58` e testes em `tests/painel-projeto.test.mjs`.
+- **O que FICA DE FORA:** Dependências externas (`tiktoken`, `express`, frameworks frontend), persistência em banco de dados, servidor daemon permanente, análise AST pesada ou alteração nos hooks bloqueantes de `verificar-governanca.mjs`.
+
+
 
 

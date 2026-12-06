@@ -1,0 +1,110 @@
+/**
+ * ==============================================================================
+ * Painel Web Local de Métricas Git e Tokens — painel-projeto.mjs
+ * ==============================================================================
+ * Uso:
+ *   node scripts/painel-projeto.mjs [--no-open] [--port=0] [--json] [--cwd=.]
+ * ==============================================================================
+ */
+
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+import { coletarMetricasProjeto } from './lib/metricas-git.mjs';
+import { renderizarHtmlPainel } from './lib/painel-html.mjs';
+
+function parseArgs(argv) {
+  const opcoes = { abrir: true, porta: 0, json: false, cwd: process.cwd() };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--no-open') opcoes.abrir = false;
+    else if (arg === '--json') opcoes.json = true;
+    else if (arg.startsWith('--port=')) opcoes.porta = Number.parseInt(arg.slice(7), 10) || 0;
+    else if (arg === '--port' && argv[i + 1]) {
+      opcoes.porta = Number.parseInt(argv[i + 1], 10) || 0;
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) opcoes.cwd = arg.slice(6) || process.cwd();
+    else if (arg === '--cwd' && argv[i + 1]) {
+      opcoes.cwd = argv[i + 1] || process.cwd();
+      i += 1;
+    }
+  }
+  return opcoes;
+}
+
+function abrirNavegador(url) {
+  try {
+    if (process.platform === 'win32') {
+      spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
+    } else if (process.platform === 'darwin') {
+      spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
+    } else {
+      spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
+    }
+  } catch {
+    // Fallback silencioso: usuário pode abrir a URL impressa no terminal
+  }
+}
+
+function responderJson(res, status, dados) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  res.end(JSON.stringify(dados));
+}
+
+export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = true } = {}) {
+  const html = renderizarHtmlPainel();
+
+  const servidor = http.createServer((req, res) => {
+    const url = (req.url || '/').split('?')[0];
+
+    if (req.method === 'GET' && url === '/') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(html);
+      return;
+    }
+
+    if (req.method === 'GET' && url === '/api/metricas') {
+      try {
+        const metricas = coletarMetricasProjeto(cwd);
+        responderJson(res, 200, metricas);
+      } catch (erro) {
+        responderJson(res, 500, { erro: erro.message || 'Falha ao ler repositório Git.' });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && url === '/api/encerrar') {
+      responderJson(res, 200, { encerrando: true });
+      setTimeout(() => servidor.close(() => process.exit(0)), 50);
+      return;
+    }
+
+    responderJson(res, 404, { erro: 'Rota não encontrada.' });
+  });
+
+  servidor.listen(porta, '127.0.0.1', () => {
+    const endereco = servidor.address();
+    const portaReal = typeof endereco === 'object' && endereco ? endereco.port : porta;
+    const urlLocal = `http://127.0.0.1:${portaReal}`;
+    console.log(`[governanca] Painel do projeto ativo em ${urlLocal}`);
+    console.log('[governanca] Pressione Ctrl+C ou use o botão "Encerrar servidor" na página para sair.');
+    if (abrir) abrirNavegador(urlLocal);
+  });
+
+  return servidor;
+}
+
+const opcoes = parseArgs(process.argv.slice(2));
+if (opcoes.json) {
+  try {
+    const metricas = coletarMetricasProjeto(opcoes.cwd);
+    console.log(JSON.stringify(metricas, null, 2));
+  } catch (erro) {
+    console.error(`[governanca] Erro: ${erro.message}`);
+    process.exit(1);
+  }
+} else {
+  iniciarServidorPainel(opcoes);
+}

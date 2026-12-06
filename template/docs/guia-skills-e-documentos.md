@@ -151,3 +151,5 @@ flowchart LR
 | `plano-fatia-XX.md` | Artefato da conversa apresentado no **Gate 1** com escopo, arquivos e plano de testes. | Agente no Gate 1 | Para aprovar ou ajustar o plano antes de o agente codar. | Não (artefato de chat) |
 | `entrega-fatia-XX.md` | Artefato da conversa apresentado no **Gate 2** com evidências, roteiro humano e válvulas. | Agente no Gate 2 | Para testar na prática e autorizar o commit final. | Não (artefato de chat) |
 | `exploracao-produto-AAAA-MM-DD.md` | Síntese em 4 quadrantes gerada ao final de uma sessão divergente. | `/explorar` (`/evoluir`) | Para escolher ideias que vão ao radar ou ao `/fatiar`. | Não (artefato de chat) |
+| `scripts/painel-projeto.mjs` / `abrir-painel.bat` | Painel web local ao vivo alimentado pelo Git (commits, `+`/`-` linhas, tokens e alertas `> 350`). | Governança (`copier update`) | Sob demanda via `node scripts/painel-projeto.mjs` ou dois cliques em `abrir-painel.bat`. | Sim |
+
