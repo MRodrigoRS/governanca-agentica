@@ -52,19 +52,23 @@ Quando o harness suportar subagentes, lance **3 subagentes *read-only* em parale
 
 ---
 
-## Fase 2 — Parecer Consolidado em Disco (`00-parecer-consolidado.md`)
+## Fase 2 — Persistência dos Pareceres Individuais e Consolidação em Disco
 
-Consolide os 3 pareceres em `docs/relatorios/revisao-conhecimento/AAAA-MM-DD/00-parecer-consolidado.md` contendo:
-1. **Veredito Honesto de Viabilidade ("Tem Futuro?"):** nota de maturidade, riscos principais e o que precisa mudar na proposta de valor para competir de verdade.
-2. **Matriz de Concorrência Real:** concorrentes encontrados na pesquisa viva, pontos fortes deles e lacunas/oportunidades para o projeto.
-3. **Contradições, Buracos e Vícios Leigos (Priorizados):** separados por severidade (`Crítico`, `Importante`, `Refinamento`), sempre citando `[fonte: <arquivo>.md]`.
-4. **Propostas Cirúrgicas por Capítulo:** tabela clara `Capítulo → O que corrigir/melhorar → Por quê` (sem aplicar nada ainda).
-5. **Impacto no Código Existente & Consertos Emergentes (quando já houver código):** lista priorizada do que precisa ser ajustado no código já entregue para respeitar o livro revisado, já roteado pela via correta:
-   - Refatoração interna sem mudar comportamento → `Via 1.5` (`refactor`);
-   - Correção pontual (≤ 3 arquivos) → `Via 1a` (`/fix`);
-   - Mudança de schema, segurança ou regra já entregue → fatia/subfatia de saneamento via `/refinar` ou `/fatiar` (com migração *expand-and-contract*) **antes** das próximas features.
+Grave **todos** os pareceres de forma persistente (sem teto de linhas e sem perder o conteúdo completo devolvido pelos subagentes) na pasta `docs/relatorios/revisao-conhecimento/AAAA-MM-DD/`:
+- `01-parecer-mercado-concorrencia.md` — relatório integral do **Estrategista de Mercado & Concorrência** (pesquisa viva, concorrentes e análise de futuro);
+- `02-parecer-arquiteto-critico.md` — relatório integral do **Arquiteto Crítico** (vícios leigos, lacunas técnicas, cruzamento com código/schemas e consertos emergentes);
+- `03-parecer-coerencia-contradicoes.md` — relatório integral do **Auditor de Coerência & Contradições** (conflitos literais e buracos entre capítulos/materiais);
+- `00-parecer-consolidado.md` — síntese executiva consolidando os 3 pareceres acima com:
+  1. **Veredito Honesto de Viabilidade ("Tem Futuro?"):** nota de maturidade, riscos principais e o que precisa mudar na proposta de valor para competir de verdade.
+  2. **Matriz de Concorrência Real:** concorrentes encontrados na pesquisa viva, pontos fortes deles e lacunas/oportunidades para o projeto.
+  3. **Contradições, Buracos e Vícios Leigos (Priorizados):** separados por severidade (`Crítico`, `Importante`, `Refinamento`), sempre citando `[fonte: <arquivo>.md]`.
+  4. **Propostas Cirúrgicas por Capítulo:** tabela clara `Capítulo → O que corrigir/melhorar → Por quê` (sem aplicar nada ainda).
+  5. **Impacto no Código Existente & Consertos Emergentes (quando já houver código):** lista priorizada do que precisa ser ajustado no código já entregue para respeitar o livro revisado, já roteado pela via correta:
+     - Refatoração interna sem mudar comportamento → `Via 1.5` (`refactor`);
+     - Correção pontual (≤ 3 arquivos) → `Via 1a` (`/fix`);
+     - Mudança de schema, segurança ou regra já entregue → fatia/subfatia de saneamento via `/refinar` ou `/fatiar` (com migração *expand-and-contract*) **antes** das próximas features.
 
-Apresente ao usuário um resumo executivo (≤ 20 linhas) apontando o arquivo gerado e perguntando quais melhorias ele autoriza aplicar no livro.
+Apresente ao usuário um resumo executivo (≤ 20 linhas) apontando a pasta com os 4 arquivos gravados e perguntando quais melhorias ele autoriza aplicar no livro.
 
 ---
 

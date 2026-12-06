@@ -15,6 +15,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 ### Alterado
 - **Sincronia `v4.15.0` (`D57`):**
   - Atualização de [package.json](package.json), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D57`), [README.md](README.md) e flexibilização `4.14+` em [revisar-conhecimento-skill.test.mjs](tests/revisar-conhecimento-skill.test.mjs).
+  - Persistência integral dos 3 pareceres individuais dos subagentes (`01-parecer-mercado-concorrencia.md`, `02-parecer-arquiteto-critico.md`, `03-parecer-coerencia-contradicoes.md`) junto ao `00-parecer-consolidado.md` em [revisar-conhecimento/SKILL.md](template/.agents/skills/revisar-conhecimento/SKILL.md).
 
 ---
 

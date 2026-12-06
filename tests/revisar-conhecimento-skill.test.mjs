@@ -32,6 +32,9 @@ describe('Fatia 28: Skill Universal revisar-conhecimento (v4.14.0 / D56)', () =>
     assert.match(conteudo, /Map/i, 'Skill deve prever particionamento Map para corpus extenso');
     assert.match(conteudo, /sequencial/i, 'Skill deve prever fallback sequencial para CLIs');
     assert.match(conteudo, /docs\/relatorios\/revisao-conhecimento\//, 'Skill deve gravar parecer em docs/relatorios/revisao-conhecimento/');
+    assert.match(conteudo, /01-parecer-mercado-concorrencia\.md/, 'Skill deve persistir parecer do Estrategista de Mercado');
+    assert.match(conteudo, /02-parecer-arquiteto-critico\.md/, 'Skill deve persistir parecer do Arquiteto Crítico');
+    assert.match(conteudo, /03-parecer-coerencia-contradicoes\.md/, 'Skill deve persistir parecer do Auditor de Coerência');
     assert.match(conteudo, /permissão humana|aprovação/i, 'Aplicação no livro exige permissão humana');
     assert.match(conteudo, /docs\/arquitetura\.md/i, 'Fase 0 deve ler docs/arquitetura.md e schemas/código quando o projeto já tiver começado');
     assert.match(conteudo, /Consertos Emergentes/i, 'Parecer deve incluir seção de Impacto no Código Existente & Consertos Emergentes');
