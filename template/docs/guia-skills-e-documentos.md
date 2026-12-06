@@ -10,6 +10,7 @@
 |---|---|---|
 | Iniciar um produto do zero (ideia ainda aberta) | `/descobrir` ou `/mesa` | `mesa-de-descoberta` + `inicializar-stack` |
 | Mapear um repositório já existente antes de codar | `/mapear-projeto` | `mapear-brownfield` |
+| Auditar livro/materiais com modelo capaz (vícios leigos, viabilidade e concorrência) | `/revisar-conhecimento` | `revisar-conhecimento` |
 | Transformar livros/materiais extensos em requisitos no roadmap | `/sintetizar` | `sintetizar-conhecimento` |
 | Planejar a próxima fatia cirúrgica quando a fila estiver vazia | `/fatiar` ou `/planejar-fatia` | `planejar-proxima-fatia` |
 | Encaixar uma ideia nova no meio do caminho sem bagunçar o escopo | `/refinar` ou `/linear-inbox` | `refinar-ideia` |
@@ -32,7 +33,8 @@
 
 ```mermaid
 flowchart LR
-    A["Início: /descobrir ou /mapear-projeto"] --> B["/sintetizar (se houver materiais/)"]
+    A["Início: /descobrir ou /mapear-projeto"] --> R["/revisar-conhecimento (auditoria crítica)"]
+    R --> B["/sintetizar (se houver materiais/)"]
     B --> C["/fatiar (próxima fatia no roadmap)"]
     C --> D["/proxima-fatia (Gate 1 → Test-First → Gate 2)"]
     D -->|Bug / 2ª falha| E["/debug ou /fix"]
@@ -48,7 +50,7 @@ flowchart LR
 
 ---
 
-## 3. Catálogo Completo das 16 Skills (por Fase)
+## 3. Catálogo Completo das 17 Skills (por Fase)
 
 ### Fase A — Início, Descoberta e Base do Projeto
 
@@ -57,6 +59,7 @@ flowchart LR
 | `mesa-de-descoberta` (`/descobrir`, `/mesa`) | Entrevista contínua multi-especialista para amadurecer ideia/regras de negócio. | Produto novo ou domínio complexo sem documentação. | Para bugs pontuais ou ajustes cosméticos. | Respostas humanas e `openspec/project.md`. | Capítulos em `docs/conhecimento/` (só se autorizado) e `docs/conhecimento/INDICE.md`. |
 | `inicializar-stack` (automática no Gate 0) | Conduz entrevista de produto/stack via Pesquisa Viva e prepara a fundação técnica. | Repositório *greenfield* antes do Gate 0. | Em projeto *brownfield* já com stack ativa. | `docs/conhecimento/INDICE.md` e referências da skill. | `openspec/project.md`, `openspec/roadmap.md`, `docs/arquitetura.md`, `docs/runbook.md`. |
 | `mapear-brownfield` (`/mapear-projeto`) | Raio-X arquitetural, dívida técnica, testes e saúde de código já existente. | Ao aplicar governança em projeto pré-existente antes de alterar código. | Em projeto começando do zero. | Código-fonte, configs, schemas e testes existentes. | `openspec/project.md`, `openspec/roadmap.md`, `docs/arquitetura.md`, `docs/particularidades.md`. |
+| `revisar-conhecimento` (`/revisar-conhecimento`, `/auditar-conhecimento`) | Painel de 3 especialistas *read-only* (modelo `pro`) audita vícios leigos, contradições, viabilidade e concorrência. | Quando o livro foi rascunhado por modelo simples ou antes/durante o projeto para elevar qualidade. | Para corrigir código/UI já existente (use `/vistoria-ui` ou `/auditar-produto`). | `docs/conhecimento/INDICE.md`, capítulos, `materiais/`, `openspec/roadmap.md`. | Parecer em `docs/relatorios/revisao-conhecimento/` e edições no livro só com aprovação. |
 | `sintetizar-conhecimento` (`/sintetizar`) | Síntese *Map-Reduce* anti-alucinação de corpus extenso para requisitos rastreáveis. | Quando há `> 8` capítulos ou arquivos em `docs/conhecimento/materiais/`. | Quando há poucos requisitos já mapeados no roadmap. | `docs/conhecimento/INDICE.md` e `docs/conhecimento/materiais/`. | Requisitos em `openspec/matriz-requisitos.md` e blocos no `openspec/roadmap.md`. |
 
 ### Fase B — Planejamento, Poda e Evolução
@@ -140,6 +143,7 @@ flowchart LR
 
 | Artefato / Pasta | Para que serve | Quem atualiza | Quando você lê | Vai pro Git? |
 |---|---|---|---|---|
+| `docs/relatorios/revisao-conhecimento/` | Parecer crítico do livro (viabilidade, concorrência, contradições e vícios leigos). | `/revisar-conhecimento` | Antes de `/sintetizar` ou ao revisar premissas do livro. | Opcional |
 | `docs/relatorios/vistoria-ui/` | Dossiê visual/funcional página a página e resumo com nota Design vs. AI Slop. | `/vistoria-ui` (`/auditar-ui`) | Após auditoria de UI (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |
 | `docs/relatorios/auditoria-produto/` | Diagnóstico de mercado, navegação `De → Para → Por quê`, fluxos e dados ociosos. | `/auditar-produto` | Para decidir próximas fatias (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |
 | `.agents/handoff.md` | Continuidade efêmera de sessão quando não há delta ativo em `openspec/changes/`. | Agente / `/debug` (limpo no Gate 2) | Raramente; lido automaticamente via `/retomar`. | Não (`.gitignore`) |

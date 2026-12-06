@@ -1,0 +1,70 @@
+---
+name: revisar-conhecimento
+description: Audita e eleva criticamente o livro vivo em docs/conhecimento/ e materiais externos em docs/conhecimento/materiais/ usando painel de 3 subagentes especialistas read-only (preferencialmente modelo pro / frontier) para eliminar vícios leigos, contradições e lacunas, avaliar viabilidade e concorrência real e propor melhorias aplicadas somente com permissão humana.
+---
+
+# Skill: Revisão Crítica do Livro de Conhecimento e Viabilidade (`revisar-conhecimento`)
+
+Esta skill atua sobre a base de conhecimento do projeto (`docs/conhecimento/` e `docs/conhecimento/materiais/`) para **elevar o nível técnico e estratégico** de documentos rascunhados inicialmente com modelos menos capazes ou visão leiga — **antes** de virarem código ou durante um projeto já iniciado.
+
+> **AVISO DE CAPACIDADE DE MODELO (RECOMENDAÇÃO OBRIGATÓRIA):**
+> Esta auditoria exige raciocínio profundo, pensamento crítico e visão de mercado. Recomende explicitamente ao usuário executar esta sessão com o **modelo de maior capacidade / raciocínio profundo disponível** no harness (tier `pro` / frontier) — e, ao invocar os subagentes na Fase 1, passe `Model: "pro"` sempre que o harness suportar.
+> **Profundidade Integral (Zero Abreviamento):** O parecer em `00-parecer-consolidado.md` e as edições em `docs/conhecimento/` **não possuem teto de linhas**. É terminantemente proibido abreviar, resumir regras com `"etc."` ou cortar detalhes técnicos para economizar tokens (apenas o resumo no chat respeita `≤ 20` linhas).
+
+> **CONGELAMENTO ESTRITO DURANTE A AUDITORIA:**
+> Nas Fases 0, 1 e 2 é **terminantemente proibido** editar capítulos em `docs/conhecimento/`, `openspec/roadmap.md` ou código de produção. Primeiro audite, entregue o parecer consolidado e aguarde aprovação humana explícita na Fase 3.
+
+---
+
+## Quando Acionar
+
+- **Comandos:** `/revisar-conhecimento` ou `/auditar-conhecimento`.
+- **Cenários ideais:**
+  1. Quando o livro vivo (`docs/conhecimento/`) ou materiais em `docs/conhecimento/materiais/` foram rascunhados por um modelo mais simples ou em fase inicial leiga;
+  2. Antes de rodar `/sintetizar` ou iniciar a implementação, para validar se a proposta tem futuro e se a concorrência já resolve diferente;
+  3. Em projetos já em andamento, para revisar se os capítulos restantes têm buracos, contradições ou decisões que colidem com o que já foi construído.
+
+---
+
+## Fase 0 — Inventário e Contexto Atual
+
+1. Leia `docs/conhecimento/INDICE.md` e liste todos os arquivos em `docs/conhecimento/` e `docs/conhecimento/materiais/`.
+2. **Se o projeto já tiver começado:** leia também `openspec/project.md` e `openspec/roadmap.md` para conhecer os Invariantes Globais, o Mapa Macro e as fatias já entregues (`[x]`), evitando propor revisões no escuro que quebrem decisões já consolidadas sem alerta explícito.
+3. Aplique a régua de volume:
+   - **Corpus enxuto (`≤ 8` arquivos):** cada especialista lê os arquivos diretamente.
+   - **Corpus grande (`> 8` arquivos):** aplique particionamento **Map** em lotes temáticos de 4–5 arquivos antes da consolidação, evitando estouro de contexto.
+
+---
+
+## Fase 1 — Painel Paralelo de 3 Subagentes Especialistas *Read-Only*
+
+Quando o harness suportar subagentes, lance **3 subagentes *read-only* em paralelo** (preferencialmente `Model: "pro"`). Em CLIs sem suporte a subagentes paralelos, execute os mesmos **3 papéis em modo sequencial**:
+
+1. **Estrategista de Mercado & Concorrência (Honestidade Radical):**
+   - Execute **pesquisa web viva** sobre concorrentes diretos e indiretos do produto descrito no livro.
+   - Responda com honestidade radical: **a proposta tem futuro real?**, onde ela é apenas *commodity* facilmente copiável, qual o diferencial defensável, quais riscos de monetização/adoção existem e o que concorrentes consolidados fazem melhor.
+2. **Arquiteto Crítico de Domínio & Engenharia (Anti-Vícios Leigos):**
+   - Cace **vícios leigos**, soluções amadoras, regras tecnicamente inviáveis, fluxos sem tratamento de erro/borda, lacunas de modelagem de dados, segurança/LGPD e dependências subestimadas.
+   - Se já houver código/roadmap (`openspec/roadmap.md`), aponte exatamente onde o livro colide com o que já foi entregue ou onde o que falta construir exige ajuste estrutural.
+3. **Auditor de Coerência & Contradições do Corpus:**
+   - Cruze todos os capítulos e `docs/conhecimento/materiais/` entre si.
+   - Liste **contradições literais** (`[fonte: A.md]` vs. `[fonte: B.md]`), termos de domínio usados com sentidos diferentes, regras duplicadas e **buracos** (decisões necessárias para implementar que ninguém respondeu).
+
+---
+
+## Fase 2 — Parecer Consolidado em Disco (`00-parecer-consolidado.md`)
+
+Consolide os 3 pareceres em `docs/relatorios/revisao-conhecimento/AAAA-MM-DD/00-parecer-consolidado.md` contendo:
+1. **Veredito Honesto de Viabilidade ("Tem Futuro?"):** nota de maturidade, riscos principais e o que precisa mudar na proposta de valor para competir de verdade.
+2. **Matriz de Concorrência Real:** concorrentes encontrados na pesquisa viva, pontos fortes deles e lacunas/oportunidades para o projeto.
+3. **Contradições, Buracos e Vícios Leigos (Priorizados):** separados por severidade (`Crítico`, `Importante`, `Refinamento`), sempre citando `[fonte: <arquivo>.md]`.
+4. **Propostas Cirúrgicas por Capítulo:** tabela clara `Capítulo → O que corrigir/melhorar → Por quê` (sem aplicar nada ainda).
+
+Apresente ao usuário um resumo executivo (≤ 20 linhas) apontando o arquivo gerado e perguntando quais melhorias ele autoriza aplicar no livro.
+
+---
+
+## Fase 3 — Aplicação Somente com Permissão Humana
+
+1. Somente após a **permissão humana explícita**, edite os capítulos aprovados em `docs/conhecimento/` (ou crie capítulos faltantes se autorizado) e atualize `docs/conhecimento/INDICE.md`.
+2. **Se o projeto já tiver roadmap/código:** caso alguma melhoria aprovada altere escopo ou regras futuras já mapeadas, recomende acionar `/refinar` (para encaixar no roadmap) ou `/sintetizar` (para atualizar a `openspec/matriz-requisitos.md`).

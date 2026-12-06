@@ -7,6 +7,9 @@ description: Sintetiza o livro vivo em docs/conhecimento/ e materiais externos d
 
 Esta skill atua na fase **Convergente em Escala**. Seu objetivo é digerir todo o conhecimento acumulado em `docs/conhecimento/` (capítulos cristalizados via `mesa-de-descoberta` e materiais externos adicionados em `docs/conhecimento/materiais/`, como exportações do NotebookLM, atas, diagramas textuais e especificações brutas) e transformá-lo em **Invariantes Globais** e blocos estruturados em `openspec/roadmap.md` — **sem estourar a janela de contexto e sem alucinar regras inexistentes**.
 
+> **AVISO DE CAPACIDADE DE MODELO (RECOMENDAÇÃO):**
+> Como esta etapa define os **Invariantes Globais** e o **Mapa Macro de Capacidades**, recomenda-se executar a consolidação (Camadas 1 e 2) com o **modelo de maior capacidade / raciocínio profundo disponível** (`pro` / fronteira), liberando modelos mais leves e baratos para a execução das fatias depois que o plano estiver fechado.
+
 > **CONGELAMENTO ESTRITO DE CÓDIGO (REGRA DE OURO):**
 > Enquanto esta skill estiver ativa, é **terminantemente proibido** criar ou editar código de produção, alterar schemas de banco ou abrir pastas em `openspec/changes/`. O trabalho é 100% leitura auditável, triagem, detecção de conflitos e planejamento em `openspec/roadmap.md` / `openspec/project.md`.
 
@@ -16,6 +19,7 @@ Esta skill atua na fase **Convergente em Escala**. Seu objetivo é digerir todo 
 
 1. **Gatilho Manual (`/sintetizar`):** Acionada diretamente pelo usuário quando quiser consolidar todo o livro e materiais em um plano executável ou atualizar fatias a partir de novos documentos.
 2. **Gatilho Automático (Escala de Contexto):** Acionada automaticamente pelo Passo 3 de `.agents/skills/mesa-de-descoberta/SKILL.md` ou pelo Passo 2 de `.agents/skills/inicializar-stack/SKILL.md` sempre que o corpus somar **`> 8` arquivos** ou contiver documentos externos em `docs/conhecimento/materiais/`.
+   - *Dica de Qualidade:* Se durante a triagem você notar que o livro foi rascunhado de forma rasa, leiga ou com muitas contradições, recomende ao usuário rodar primeiro `.agents/skills/revisar-conhecimento/SKILL.md` (`/revisar-conhecimento`) antes de gerar requisitos.
 
 ---
 
@@ -33,7 +37,7 @@ Esta skill atua na fase **Convergente em Escala**. Seu objetivo é digerir todo 
 
 1. **Agrupamento por Domínio (*Map*):** Particione os arquivos do corpus em lotes enxutos de 4 a 5 arquivos por afinidade temática (guiado pelo `INDICE.md` e pelo grafo de relações).
 2. **Delegação em Paralelo:** Lance **subagentes *read-only* em paralelo**, um para cada lote de arquivos, para que o contexto principal nunca seja poluído por dezenas de páginas de prosa.
-3. **Contrato da Ficha Factual (*Reduce*):** Cada subagente deve ler fisicamente apenas o seu lote e devolver uma ficha enxuta com **citação literal do arquivo de origem** em cada item:
+3. **Contrato da Ficha Factual (*Reduce* — Profundidade Integral):** Cada subagente deve ler fisicamente apenas o seu lote e devolver uma **ficha completa e fiel** (sem teto de linhas e **proibida de abreviar regras, fórmulas ou casos de borda com `"etc."`**) com **citação literal do arquivo de origem** em cada item:
    - **Regras e Invariantes:** comportamentos obrigatórios, limites, fórmulas e permissões (`[fonte: <arquivo>.md]`).
    - **Entidades e Fluxos:** atores, objetos de domínio e eventos citados (`[fonte: <arquivo>.md]`).
    - **Dependências:** pré-requisitos e integrações entre temas (`[fonte: <arquivo>.md]`).

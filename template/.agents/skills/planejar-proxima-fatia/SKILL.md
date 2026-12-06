@@ -7,6 +7,10 @@ description: Aciona o Subagente Fatiador Cirúrgico (read-only) para analisar si
 
 Esta skill substitui o fatiamento antecipado no escuro pelo modelo híbrido **Mapa Macro de Capacidades + Fatiamento Cirúrgico Just-in-Time**. Enquanto o **Gate 0** define apenas os **Invariantes Globais**, o **Mapa Macro de Capacidades** e a `fatia-01-fundacao`, cada fatia subsequente (`fatia-02`, `fatia-03`, ...) é descoberta **uma por vez** sobre a realidade do código já construído e da base de conhecimento acumulada.
 
+> **AVISO DE CAPACIDADE DE MODELO (RECOMENDAÇÃO):**
+> Recomenda-se executar o fatiamento (ou delegar o subagente **`Fatiador Cirúrgico`**) com o **modelo de maior capacidade / raciocínio profundo disponível** (`pro` / fronteira) para evitar miopia estrutural e erros de dependência — permitindo que modelos mais leves implementem a fatia depois com segurança.
+> **Profundidade Integral (Zero Abreviamento):** O parecer e o bloco da fatia em `openspec/roadmap.md` **não têm limite máximo de linhas** — nunca comprima regras ou contratos com `"etc."` para economizar tokens.
+
 > **CONGELAMENTO ESTRITO DE CÓDIGO (REGRA DE OURO):**
 > Enquanto esta skill estiver ativa planejando a próxima fatia, é **terminantemente proibido** criar ou editar código de produção, alterar schemas de banco ou abrir pasta em `openspec/changes/` antes da aprovação do novo bloco em `openspec/roadmap.md`.
 

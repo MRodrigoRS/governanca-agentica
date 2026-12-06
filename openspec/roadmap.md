@@ -328,3 +328,21 @@
   4. **Paridade no Inspetor Forense (`revisar-fatia/SKILL.md`), Guia Vivo, SemVer `v4.13.0` (`D55`) e Suíte Test-First:** Atualizar `revisar-fatia/SKILL.md`, `guia-skills-e-documentos.md`, sincronizar versão `4.13.0`, flexibilizar asserções literais `4.12.0` em `tests/guia-skills-e-documentos.test.mjs` e criar `tests/validacao-visual-na-fatia.test.mjs`.
 - **O que FICA DE FORA:** Novos scripts em `template/scripts/verificar-governanca.mjs`, obrigar `vistoria-ui` completo (3 papéis no app inteiro) em cada fatia, ou instalação automática de Playwright pelo Copier.
 
+---
+
+### [x] fatia-28-revisao-critica-conhecimento
+- **Depende de:** `fatia-27-validacao-visual-e-interativa-na-fatia`
+- **Objetivo de Valor:** Instituir a skill universal `revisar-conhecimento` (`/revisar-conhecimento` e `/auditar-conhecimento`) para auditar, criticar com honestidade radical, corrigir contradições/buracos/vícios leigos e avaliar viabilidade + concorrência real sobre o livro vivo (`docs/conhecimento/`) e materiais externos — mesmo antes de haver código ou em projetos já iniciados, recomendando explicitamente o uso do modelo de raciocínio mais capaz (`pro` / frontier) — elevando o protocolo para `v4.14.0` (`D56`).
+- **Entidades/Contratos Tocados:** `template/.agents/skills/revisar-conhecimento/SKILL.md`, `template/.agents/skills/sintetizar-conhecimento/SKILL.md` (ponteiro de recomendação), `template/docs/guia-skills-e-documentos.md`, `template/AGENTS.md`, `AGENTS.md`, `template/README.md.jinja`, `template/constitution.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `.github/workflows/ci.yml`, `package.json`, `CHANGELOG.md`, `00_INDICE_E_DECISOES.md` (`D56`), `README.md`, `tests/revisar-conhecimento-skill.test.mjs`, `tests/validacao-visual-na-fatia.test.mjs`.
+- **O que ENTRA:**
+  1. **Nova Skill Universal `template/.agents/skills/revisar-conhecimento/SKILL.md` (`/revisar-conhecimento` e `/auditar-conhecimento`):**
+     - **Aviso de Capacidade:** recomenda explicitamente trocar para o modelo mais capaz/raciocínio profundo (`pro` / frontier) e delegar os subagentes ao tier `pro`;
+     - **Fase 0 — Congelamento & Inventário:** proíbe editar `docs/conhecimento/`, código ou roadmap durante a auditoria; lê `INDICE.md`, capítulos e `materiais/`, e (se o projeto já tiver começado) lê `openspec/project.md` + `openspec/roadmap.md` para mapear impacto no que já foi construído;
+     - **Fase 1 — Painel Paralelo de 3 Subagentes Especialistas *Read-Only*** (com fallback sequencial em CLIs e particionamento *Map* se corpus `> 8` arquivos): (1) *Estrategista de Mercado & Concorrência* (pesquisa web viva de concorrentes + análise honesta se a proposta tem futuro), (2) *Arquiteto Crítico* (caça vícios leigos, soluções amadoras, lacunas técnicas e impacto em código/roadmap existente), e (3) *Auditor de Coerência & Contradições* (conflitos entre capítulos/`materiais/`);
+     - **Fase 2 — Relatório Consolidado (`docs/relatorios/revisao-conhecimento/AAAA-MM-DD/00-parecer-consolidado.md`):** veredito honesto de viabilidade, matriz de concorrência, lista priorizada de contradições/buracos/vícios leigos e propostas cirúrgicas de melhoria por capítulo;
+     - **Fase 3 — Aplicação Somente com Permissão Humana:** aplica nos arquivos de `docs/conhecimento/` apenas as melhorias aprovadas pelo humano (sincronizando `INDICE.md` e sinalizando eventual `/refinar` ou `/sintetizar` se houver impacto em roadmap).
+  2. **Ponteiro em `sintetizar-conhecimento/SKILL.md`:** sugere `/revisar-conhecimento` quando detectar corpus raso, leigo ou com muitas contradições.
+  3. **Índices, CI Copier, Guia Vivo e SemVer `v4.14.0` (`D56`):** Atualização de `guia-skills-e-documentos.md`, `template/AGENTS.md` (preservando `<= 130` linhas), `AGENTS.md`, `template/README.md.jinja`, job Copier em `.github/workflows/ci.yml`, `D56`, `v4.14.0` e suíte Test-First `tests/revisar-conhecimento-skill.test.mjs` (flexibilizando `4.13+` em `tests/validacao-visual-na-fatia.test.mjs`).
+- **O que FICA DE FORA:** Edição automática de código de produção/roadmap pela skill, instalação de novos MCPs pelo Copier, ou novos sensores em `template/scripts/verificar-governanca.mjs`.
+
+

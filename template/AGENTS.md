@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.13.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.14.0 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Papel:** Ponto de entrada universal para agentes e assistentes de IA neste repositório.
@@ -61,6 +61,7 @@ Antes de editar código ou integrações, consulte a regra correspondente em `.a
 | `/refinar` | `refinar-ideia` | Nova ideia no meio do caminho: congela código, poda e cria subfatia |
 | `/explorar` / `/evoluir` | `explorar-produto` | Conselho Evolutivo de 3 Subagentes (*read-only*): inovação, ouro barato e refatoração |
 | `/descobrir` / `/mesa` | `mesa-de-descoberta` | Mesa contínua multi-especialista para o livro (`docs/conhecimento/INDICE.md`) |
+| `/revisar-conhecimento` | `revisar-conhecimento` | Auditoria crítica do livro (modelo `pro`, vícios leigos, viabilidade e concorrência) |
 | `/sintetizar` | `sintetizar-conhecimento` | Síntese *Map-Reduce* do livro e `materiais/` para `openspec/roadmap.md` |
 | `/aprendizado` | `docs/aprendizados.md` | Registrar armadilha empírica, cicatriz ou lição aprendida |
 | `/atualizar-governanca` | `atualizar-governanca` | Atualizar template via `copier update` de forma segura |

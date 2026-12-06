@@ -1,7 +1,20 @@
-# Changelog — Governança Agêntica (v4.13.0)
+# Changelog — Governança Agêntica (v4.14.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.14.0] - 2026-12-05
+
+### Adicionado
+- **Skill Universal de Revisão Crítica do Livro de Conhecimento (`fatia-28-revisao-critica-conhecimento`, D56):**
+  - Nova skill [revisar-conhecimento/SKILL.md](template/.agents/skills/revisar-conhecimento/SKILL.md) (`/revisar-conhecimento` e `/auditar-conhecimento`) recomendando explicitamente o modelo mais capaz disponível (`pro` / frontier), com congelamento durante a auditoria e **Painel Paralelo de 3 Subagentes *Read-Only*** (*Estrategista de Mercado & Concorrência* com pesquisa web viva e veredito honesto se tem futuro, *Arquiteto Crítico* anti-vícios leigos + impacto em `openspec/roadmap.md`, e *Auditor de Coerência & Contradições*), consolidando em `docs/relatorios/revisao-conhecimento/AAAA-MM-DD/00-parecer-consolidado.md` e aplicando mudanças no livro somente com permissão humana.
+  - Nova suíte [revisar-conhecimento-skill.test.mjs](tests/revisar-conhecimento-skill.test.mjs).
+
+### Alterado
+- **Ponteiro, Guia Vivo, Índices, CI e Sincronia `v4.14.0`:**
+  - Ponteiro em [sintetizar-conhecimento/SKILL.md](template/.agents/skills/sintetizar-conhecimento/SKILL.md), catálogo em [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) (17 skills), [template/AGENTS.md](template/AGENTS.md), [AGENTS.md](AGENTS.md), [template/README.md.jinja](template/README.md.jinja), job Copier em [.github/workflows/ci.yml](.github/workflows/ci.yml), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D56`), [README.md](README.md) e flexibilização `4.13+` em [validacao-visual-na-fatia.test.mjs](tests/validacao-visual-na-fatia.test.mjs).
 
 ---
 
