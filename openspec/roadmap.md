@@ -345,4 +345,17 @@
   3. **Índices, CI Copier, Guia Vivo e SemVer `v4.14.0` (`D56`):** Atualização de `guia-skills-e-documentos.md`, `template/AGENTS.md` (preservando `<= 130` linhas), `AGENTS.md`, `template/README.md.jinja`, job Copier em `.github/workflows/ci.yml`, `D56`, `v4.14.0` e suíte Test-First `tests/revisar-conhecimento-skill.test.mjs` (flexibilizando `4.13+` em `tests/validacao-visual-na-fatia.test.mjs`).
 - **O que FICA DE FORA:** Edição automática de código de produção/roadmap pela skill, instalação de novos MCPs pelo Copier, ou novos sensores em `template/scripts/verificar-governanca.mjs`.
 
+---
+
+### [x] fatia-29-feedback-empirico-governanca
+- **Depende de:** `fatia-28-revisao-critica-conhecimento`
+- **Objetivo de Valor:** Instituir o ciclo de retroalimentação empírica sem atrito: quando a própria governança causar erro, falso positivo ou ambiguidade durante uma tarefa, o agente resolve/contorna localmente sem interromper o fluxo e gera ao final (no Gate 2) um artefato estruturado pronto para ser levado ao repositório `governanca-agentica` (`v4.15.0` / `D57`).
+- **Entidades/Contratos Tocados:** `template/.agents/skills/ciclo-especificacao/SKILL.md` (§6 Gate 2), `template/constitution.md` (Artigo 8 §6 e cabeçalho `v4.15.0`), `template/docs/guia-skills-e-documentos.md` (seção 4.4 `docs/relatorios/feedback-governanca/`), `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `package.json`, `CHANGELOG.md`, `00_INDICE_E_DECISOES.md` (`D57`), `README.md`, `tests/feedback-governanca.test.mjs`, `tests/revisar-conhecimento-skill.test.mjs`.
+- **O que ENTRA:**
+  1. **Regra de Feedback Empírico Sem Interrupção (`ciclo-especificacao/SKILL.md` §6 e `constitution.md` Artigo 8 §6):** Somente quando houver erro, falso positivo ou ambiguidade causada pela própria governança (regras, skills, OpenSpec ou `scripts/`), o agente resolve localmente sem travar a entrega e, no Gate 2, gera o relatório `docs/relatorios/feedback-governanca/AAAA-MM-DD-<slug>.md` (e artefato de conversa quando suportado), citando-o em 1 linha no `entrega-fatia-XX.md`.
+  2. **Estrutura do Artefato de Feedback:** Versão da governança + perfil do projeto; descrição literal do erro/falso positivo/ambiguidade (arquivo/regra/script); como foi contornado/corrigido localmente; e sugestão objetiva de correção definitiva na matriz `governanca-agentica`.
+  3. **Guia Vivo, SemVer `v4.15.0` (`D57`) e Suíte Test-First:** Registro de `docs/relatorios/feedback-governanca/` em `template/docs/guia-skills-e-documentos.md`, sincronia `4.15.0` (`D57`), flexibilização `4.14+` em `tests/revisar-conhecimento-skill.test.mjs` e criação de `tests/feedback-governanca.test.mjs`.
+- **O que FICA DE FORA:** Envio automático de PR/issue para o GitHub da governança, coleta em fatias normais sem atrito, ou novos sensores em `template/scripts/verificar-governanca.mjs`.
+
+
 

@@ -143,6 +143,7 @@ flowchart LR
 
 | Artefato / Pasta | Para que serve | Quem atualiza | Quando você lê | Vai pro Git? |
 |---|---|---|---|---|
+| `docs/relatorios/feedback-governanca/` | Registro de atritos, falsos positivos ou ambiguidades da própria governança para correção na matriz. | Agente no Gate 2 (só se houve atrito) | Para levar melhorias empíricas ao repositório `governanca-agentica`. | Opcional |
 | `docs/relatorios/revisao-conhecimento/` | Parecer crítico do livro (viabilidade, concorrência, contradições e vícios leigos). | `/revisar-conhecimento` | Antes de `/sintetizar` ou ao revisar premissas do livro. | Opcional |
 | `docs/relatorios/vistoria-ui/` | Dossiê visual/funcional página a página e resumo com nota Design vs. AI Slop. | `/vistoria-ui` (`/auditar-ui`) | Após auditoria de UI (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |
 | `docs/relatorios/auditoria-produto/` | Diagnóstico de mercado, navegação `De → Para → Por quê`, fluxos e dados ociosos. | `/auditar-produto` | Para decidir próximas fatias (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |

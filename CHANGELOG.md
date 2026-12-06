@@ -1,7 +1,20 @@
-# Changelog — Governança Agêntica (v4.14.0)
+# Changelog — Governança Agêntica (v4.15.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.15.0] - 2026-12-06
+
+### Adicionado
+- **Feedback Empírico Automático para a Governança (`fatia-29-feedback-empirico-governanca`, D57):**
+  - Regra condicional no Gate 2 ([ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) §6 e [template/constitution.md](template/constitution.md) Artigo 8 §6): quando a própria governança causar erro, falso positivo ou ambiguidade, o agente resolve localmente sem interromper a tarefa e gera `docs/relatorios/feedback-governanca/AAAA-MM-DD-<slug>.md` (com versão/perfil, problema literal, contorno e sugestão para a matriz).
+  - Registro em [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) (§4.4) e nova suíte [feedback-governanca.test.mjs](tests/feedback-governanca.test.mjs).
+
+### Alterado
+- **Sincronia `v4.15.0` (`D57`):**
+  - Atualização de [package.json](package.json), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D57`), [README.md](README.md) e flexibilização `4.14+` em [revisar-conhecimento-skill.test.mjs](tests/revisar-conhecimento-skill.test.mjs).
 
 ---
 
