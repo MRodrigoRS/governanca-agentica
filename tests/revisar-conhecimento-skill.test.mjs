@@ -33,6 +33,8 @@ describe('Fatia 28: Skill Universal revisar-conhecimento (v4.14.0 / D56)', () =>
     assert.match(conteudo, /sequencial/i, 'Skill deve prever fallback sequencial para CLIs');
     assert.match(conteudo, /docs\/relatorios\/revisao-conhecimento\//, 'Skill deve gravar parecer em docs/relatorios/revisao-conhecimento/');
     assert.match(conteudo, /permissão humana|aprovação/i, 'Aplicação no livro exige permissão humana');
+    assert.match(conteudo, /docs\/arquitetura\.md/i, 'Fase 0 deve ler docs/arquitetura.md e schemas/código quando o projeto já tiver começado');
+    assert.match(conteudo, /Consertos Emergentes/i, 'Parecer deve incluir seção de Impacto no Código Existente & Consertos Emergentes');
   });
 
   test('3_ponteiro_sintetizar_guia_indices_e_ci_copier', () => {

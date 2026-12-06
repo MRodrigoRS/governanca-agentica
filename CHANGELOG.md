@@ -15,6 +15,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 ### Alterado
 - **Ponteiro, Guia Vivo, Índices, CI e Sincronia `v4.14.0`:**
   - Ponteiro em [sintetizar-conhecimento/SKILL.md](template/.agents/skills/sintetizar-conhecimento/SKILL.md), catálogo em [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) (17 skills), [template/AGENTS.md](template/AGENTS.md), [AGENTS.md](AGENTS.md), [template/README.md.jinja](template/README.md.jinja), job Copier em [.github/workflows/ci.yml](.github/workflows/ci.yml), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D56`), [README.md](README.md) e flexibilização `4.13+` em [validacao-visual-na-fatia.test.mjs](tests/validacao-visual-na-fatia.test.mjs).
+  - Refinamento em [revisar-conhecimento/SKILL.md](template/.agents/skills/revisar-conhecimento/SKILL.md) para cruzar também `docs/arquitetura.md`, schemas e rotas reais em projetos já iniciados, gerando a seção **Impacto no Código Existente & Consertos Emergentes** no parecer consolidado.
 
 ---
 

@@ -29,7 +29,7 @@ Esta skill atua sobre a base de conhecimento do projeto (`docs/conhecimento/` e 
 ## Fase 0 — Inventário e Contexto Atual
 
 1. Leia `docs/conhecimento/INDICE.md` e liste todos os arquivos em `docs/conhecimento/` e `docs/conhecimento/materiais/`.
-2. **Se o projeto já tiver começado:** leia também `openspec/project.md` e `openspec/roadmap.md` para conhecer os Invariantes Globais, o Mapa Macro e as fatias já entregues (`[x]`), evitando propor revisões no escuro que quebrem decisões já consolidadas sem alerta explícito.
+2. **Se o projeto já tiver começado:** leia também `openspec/project.md`, `openspec/roadmap.md`, `docs/arquitetura.md` (C4, `erDiagram` e §5 Mapa Físico), os **schemas/models de banco** e a **estrutura real de rotas/módulos** (`src/`, `app/`, etc.) para conhecer tanto o que foi planejado quanto o estado real já construído.
 3. Aplique a régua de volume:
    - **Corpus enxuto (`≤ 8` arquivos):** cada especialista lê os arquivos diretamente.
    - **Corpus grande (`> 8` arquivos):** aplique particionamento **Map** em lotes temáticos de 4–5 arquivos antes da consolidação, evitando estouro de contexto.
@@ -45,7 +45,7 @@ Quando o harness suportar subagentes, lance **3 subagentes *read-only* em parale
    - Responda com honestidade radical: **a proposta tem futuro real?**, onde ela é apenas *commodity* facilmente copiável, qual o diferencial defensável, quais riscos de monetização/adoção existem e o que concorrentes consolidados fazem melhor.
 2. **Arquiteto Crítico de Domínio & Engenharia (Anti-Vícios Leigos):**
    - Cace **vícios leigos**, soluções amadoras, regras tecnicamente inviáveis, fluxos sem tratamento de erro/borda, lacunas de modelagem de dados, segurança/LGPD e dependências subestimadas.
-   - Se já houver código/roadmap (`openspec/roadmap.md`), aponte exatamente onde o livro colide com o que já foi entregue ou onde o que falta construir exige ajuste estrutural.
+   - Se já houver código/roadmap, cruze o livro com o **código e os schemas reais** para apontar exatamente onde a implementação atual colide com o livro revisado ou possui fragilidades estruturais emergentes.
 3. **Auditor de Coerência & Contradições do Corpus:**
    - Cruze todos os capítulos e `docs/conhecimento/materiais/` entre si.
    - Liste **contradições literais** (`[fonte: A.md]` vs. `[fonte: B.md]`), termos de domínio usados com sentidos diferentes, regras duplicadas e **buracos** (decisões necessárias para implementar que ninguém respondeu).
@@ -59,6 +59,10 @@ Consolide os 3 pareceres em `docs/relatorios/revisao-conhecimento/AAAA-MM-DD/00-
 2. **Matriz de Concorrência Real:** concorrentes encontrados na pesquisa viva, pontos fortes deles e lacunas/oportunidades para o projeto.
 3. **Contradições, Buracos e Vícios Leigos (Priorizados):** separados por severidade (`Crítico`, `Importante`, `Refinamento`), sempre citando `[fonte: <arquivo>.md]`.
 4. **Propostas Cirúrgicas por Capítulo:** tabela clara `Capítulo → O que corrigir/melhorar → Por quê` (sem aplicar nada ainda).
+5. **Impacto no Código Existente & Consertos Emergentes (quando já houver código):** lista priorizada do que precisa ser ajustado no código já entregue para respeitar o livro revisado, já roteado pela via correta:
+   - Refatoração interna sem mudar comportamento → `Via 1.5` (`refactor`);
+   - Correção pontual (≤ 3 arquivos) → `Via 1a` (`/fix`);
+   - Mudança de schema, segurança ou regra já entregue → fatia/subfatia de saneamento via `/refinar` ou `/fatiar` (com migração *expand-and-contract*) **antes** das próximas features.
 
 Apresente ao usuário um resumo executivo (≤ 20 linhas) apontando o arquivo gerado e perguntando quais melhorias ele autoriza aplicar no livro.
 
@@ -67,4 +71,4 @@ Apresente ao usuário um resumo executivo (≤ 20 linhas) apontando o arquivo ge
 ## Fase 3 — Aplicação Somente com Permissão Humana
 
 1. Somente após a **permissão humana explícita**, edite os capítulos aprovados em `docs/conhecimento/` (ou crie capítulos faltantes se autorizado) e atualize `docs/conhecimento/INDICE.md`.
-2. **Se o projeto já tiver roadmap/código:** caso alguma melhoria aprovada altere escopo ou regras futuras já mapeadas, recomende acionar `/refinar` (para encaixar no roadmap) ou `/sintetizar` (para atualizar a `openspec/matriz-requisitos.md`).
+2. **Se o projeto já tiver roadmap/código:** para os consertos emergentes aprovados pelo humano, encaminhe via `/refinar`, `/fatiar`, `Via 1.5` ou `/fix` (e `/sintetizar` para atualizar `openspec/matriz-requisitos.md`) antes de retomar novas entregas.
