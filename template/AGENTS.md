@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.16.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.17.0 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Papel:** Ponto de entrada universal para agentes e assistentes de IA neste repositório.
@@ -40,7 +40,7 @@ Antes de editar código ou integrações, consulte a regra correspondente em `.a
 ## 3. Documentos Vivos, Contexto, `scripts/` e Skills
 - **Artefatos do Projeto:** `openspec/config.yaml`, `openspec/radar-oportunidades.md`, `openspec/matriz-requisitos.md`, `docs/guia-skills-e-documentos.md`, `docs/arquitetura.md` (C4 + `erDiagram` + §5 Mapa Físico), `docs/catalogo-reuso.md` (Artigo 14), `docs/particularidades.md`, `docs/runbook.md`, `docs/aprendizados.md`, `docs/adr/`, `docs/conhecimento/INDICE.md` e `.agents/handoff.md` (efêmero, limpo no Gate 2). Crescimento de UI/escala/deploy pode disparar avisos não-bloqueantes `[AVISO MATURIDADE]`. Exceções legítimas de stack vão em `constitution.md` e `docs/particularidades.md`.
 - **Hooks, MCPs e `scripts/`:** `.agents/hooks.json` aciona `scripts/hook-agente.mjs`. Apenas scripts nativos da governança (`verificar-governanca.mjs`, `validar-commit-msg.mjs`, `hook-agente.mjs`, `lib/`) são isentos; scripts próprios em `scripts/` são código de produção auditado. Delegue buscas amplas a subagentes *read-only*, use `/llms.txt` / CLI `gh`, mantenha 3–5 MCPs ativos e banco via MCP estritamente *read-only*.
-- **Skills (`.agents/skills/`):** `inicializar-stack`, `mapear-brownfield`, `planejar-proxima-fatia`, `ciclo-especificacao`, `depuracao-sistematica`, `refinar-ideia`, `explorar-produto`, `mesa-de-descoberta`, `sintetizar-conhecimento`, `revisar-fatia`, `reuso-e-modularizacao`, `vistoria-ui`, `auditoria-produto`, `auditoria-ux-analytics`, `auditoria-seguranca`, `atualizar-governanca`.
+- **Skills (`.agents/skills/`):** `inicializar-stack`, `mapear-brownfield`, `planejar-proxima-fatia`, `planejar-auditoria`, `ciclo-especificacao`, `depuracao-sistematica`, `refinar-ideia`, `explorar-produto`, `mesa-de-descoberta`, `revisar-conhecimento`, `sintetizar-conhecimento`, `revisar-fatia`, `reuso-e-modularizacao`, `vistoria-ui`, `auditoria-produto`, `auditoria-ux-analytics`, `auditoria-seguranca`, `atualizar-governanca`.
 
 ### Comandos de Atalho Rápidos (Padrão Universal `AGENTS.md` + `.agents/skills/`)
 | Comando | Skill / Artefato | Quando utilizar |
@@ -49,6 +49,7 @@ Antes de editar código ou integrações, consulte a regra correspondente em `.a
 | `/debug` | `depuracao-sistematica` | Investigação científica de causa raiz (manual ou 2ª falha do Circuit Breaker) |
 | `/mapear-projeto` | `mapear-brownfield` | Onboarding obrigatório de repositório existente antes de alterar código |
 | `/fatiar` / `/planejar-fatia` | `planejar-proxima-fatia` | Inspeciona livro + código real e propõe Just-in-Time a próxima fatia |
+| `/planejar-auditoria` / `/absorver-auditoria` | `planejar-auditoria` | Converte relatórios de `docs/relatorios/vistoria-ui/` e `docs/relatorios/auditoria-produto/` em lote e fatias |
 | `/proxima-fatia` | `ciclo-especificacao` §2 (Via 2) | Lê `roadmap.md` (ou aciona `/fatiar`), abre delta OpenSpec e prepara Gate 1 |
 | `/retomar` | Handoff (`tasks.md` ou `.agents/handoff.md`) | Retoma fatia OpenSpec ou trabalho avulso após `/compact` ou nova sessão |
 | `/revisar` | `revisar-fatia` | Auditoria sob demanda com Inspetor Forense cego e Duelo de Conformidade |

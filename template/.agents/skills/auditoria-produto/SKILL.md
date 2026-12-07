@@ -55,4 +55,4 @@ Consolide todos os relatórios gerados contendo:
    - `/refinar` (precisa podar escopo antes de entrar na fila);
    - `/fatiar` (pronto para virar a próxima fatia no roadmap).
 
-> **Esteira recomendada:** `/vistoria-ui` (como a UI está) → `/auditar-produto` (o que falta e dados ociosos) → `/auditar-ux` (medir eventos reais) → `/explorar` (ideação divergente) → `/fatiar`.
+> **Esteira recomendada:** `/vistoria-ui` (como a UI está) → `/auditar-produto` (o que falta e dados ociosos) → `/planejar-auditoria` (converter relatórios em lote de correções e fatias) → `/auditar-ux` (medir eventos reais) → `/explorar` (ideação divergente) → `/fatiar`.

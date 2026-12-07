@@ -55,7 +55,7 @@ describe('Fatia 29: Feedback Empírico Automático para a Governança (v4.15.0 /
 
     const readme = readFileSync(join(raiz, 'README.md'), 'utf8');
     assert.match(readme, /4\.(1[5-9]|[2-9]\d)\.\d+/, 'README.md deve refletir 4.15.0+');
-    assert.ok(readme.includes('D57') || readme.includes('D58'), 'README.md deve citar D57+');
+    assert.match(readme, /D(?:5[7-9]|[6-9]\d)/, 'README.md deve citar D57+');
 
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
     assert.match(changelog, /\(v4\.(1[5-9]|[2-9]\d)\.\d+\)/, 'CHANGELOG.md deve ter cabeçalho (v4.15.0+)');

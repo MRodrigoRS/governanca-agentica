@@ -19,6 +19,7 @@
 | Retomar trabalho após `/compact` ou nova sessão | `/retomar` | `.agents/handoff.md` ou `tasks.md` |
 | Auditar visual, botões, modais, copy e remover *AI slop* na tela | `/vistoria-ui` ou `/auditar-ui` | `vistoria-ui` |
 | Diagnosticar o que falta no produto, menus, fluxos e dados ociosos | `/auditar-produto` | `auditoria-produto` |
+| Converter relatórios de auditoria em lote de correções e próximas fatias | `/planejar-auditoria` ou `/absorver-auditoria` | `planejar-auditoria` |
 | Configurar PostHog/Clarity e analisar uso real com foco em LGPD | `/auditar-ux` | `auditoria-ux-analytics` |
 | Gerar ideias divergentes ("efeito uau", ouro barato, refatorações V2) | `/explorar` ou `/evoluir` | `explorar-produto` |
 | Checar duplicação de código, tokens de UI e tamanho de arquivos | `/auditar-reuso` | `reuso-e-modularizacao` |
@@ -42,7 +43,8 @@ flowchart LR
     D -->|Pré-entrega| F["/revisar + /auditar-reuso + /auditar-seguranca"]
     F --> G["/vistoria-ui (UI ao vivo)"]
     G --> H["/auditar-produto (Mercado, Menus, Dados Ociosos)"]
-    H --> I["/auditar-ux (Analytics real)"]
+    H --> P["/planejar-auditoria (Lote + Mapa Macro)"]
+    P --> I["/auditar-ux (Analytics real)"]
     I --> J["/explorar (Ideação divergente)"]
     J -->|/refinar ou radar| C
     K["/atualizar-governanca"] -.-> A
@@ -50,7 +52,7 @@ flowchart LR
 
 ---
 
-## 3. Catálogo Completo das 17 Skills (por Fase)
+## 3. Catálogo Completo das 18 Skills (por Fase)
 
 ### Fase A — Início, Descoberta e Base do Projeto
 
@@ -67,6 +69,7 @@ flowchart LR
 | Skill & Comando | O que faz | Quando usar | Quando não usar | O que lê | O que gera |
 |---|---|---|---|---|---|
 | `planejar-proxima-fatia` (`/fatiar`, `/planejar-fatia`) | Subagente *read-only* cruza livro e código real para definir a próxima fatia cirúrgica. | Fila executável vazia no `openspec/roadmap.md` ou pós-Gate 2. | Com fatia já aberta em `openspec/changes/`. | `openspec/roadmap.md`, `openspec/matriz-requisitos.md`, `docs/conhecimento/INDICE.md`, código real. | Novo bloco `### [ ] fatia-XX` e status no Mapa Macro em `openspec/roadmap.md`. |
+| `planejar-auditoria` (`/planejar-auditoria`, `/absorver-auditoria`) | Subagente *read-only* ingere relatórios de auditoria e agrupa em Trilho Rápido (`Via 1b`/`/fix`/`Via 1.5`) e Trilho Evolutivo (`Via 2`). | Após rodar `/vistoria-ui`, `/auditar-produto`, `/auditar-seguranca` ou `/auditar-ux` para transformar achados em plano. | Antes de existir qualquer relatório gerado por auditoria. | `docs/relatorios/vistoria-ui/`, `docs/relatorios/auditoria-produto/` (`00-resumo-executivo.md`), `openspec/roadmap.md`, `openspec/matriz-requisitos.md`, código real. | Lote ordenado em `.agents/handoff.md`, atualizações em `openspec/roadmap.md` (Mapa Macro + 1 fatia imediata) e `openspec/radar-oportunidades.md`. |
 | `refinar-ideia` (`/refinar`, `/linear-inbox`) | Congela código, poda escopo de ideia avulsa/Linear e decide onde encaixá-la. | Ao surgir nova ideia ou nota do Linear no meio de uma fatia. | Para corrigir bug da fatia atual (use `/fix` ou `/debug`). | `openspec/roadmap.md`, `openspec/radar-oportunidades.md`, Linear (se ativo). | Subfatia podada ou item estacionado em `openspec/radar-oportunidades.md`. |
 | `explorar-produto` (`/explorar`, `/evoluir`) | Conselho de 3 especialistas *read-only* em modo divergente: mercado, ouro barato e UX. | Sob demanda, para pensar V2 e apostas "efeito uau" sem mexer no código. | Nunca automático no ciclo; para diagnóstico exaustivo use `/auditar-produto`. | `openspec/project.md`, `openspec/radar-oportunidades.md`, código real. | Artefato `exploracao-produto-AAAA-MM-DD.md` e entradas em `openspec/radar-oportunidades.md`. |
 

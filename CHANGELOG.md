@@ -1,7 +1,20 @@
-# Changelog — Governança Agêntica (v4.16.0)
+# Changelog — Governança Agêntica (v4.17.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.17.0] - 2026-12-07
+
+### Adicionado
+- **Skill Universal de Planejamento Pós-Auditoria (`fatia-31-planejamento-pos-auditoria`, D59):**
+  - Nova skill [planejar-auditoria/SKILL.md](template/.agents/skills/planejar-auditoria/SKILL.md) (`/planejar-auditoria` e `/absorver-auditoria`) para ingerir relatórios em `docs/relatorios/` (`vistoria-ui`, `auditoria-produto`, `auditoria-seguranca`, `auditoria-ux`) sob congelamento de código, com leitura em 2 camadas e subagente *read-only* (`Planejador Pós-Auditoria`) agrupando achados aprovados em **Trilho Rápido** (`Via 1b`/`Via 1a /fix`/`Via 1.5`) e **Trilho Evolutivo** (`Via 2` no Mapa Macro + no máximo 1 fatia imediata ou subfatia, sem pré-fabricação no escuro).
+  - Nova suíte [planejar-auditoria-skill.test.mjs](tests/planejar-auditoria-skill.test.mjs).
+
+### Alterado
+- **Encadeamento, Guia Vivo, CI Copier e Sincronia `v4.17.0` (`D59`):**
+  - Ponteiros em [vistoria-ui/SKILL.md](template/.agents/skills/vistoria-ui/SKILL.md) e [auditoria-produto/SKILL.md](template/.agents/skills/auditoria-produto/SKILL.md); atualização de [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) (18 skills), [template/AGENTS.md](template/AGENTS.md), [AGENTS.md](AGENTS.md), [template/README.md.jinja](template/README.md.jinja), job Copier em [.github/workflows/ci.yml](.github/workflows/ci.yml), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D59`), [README.md](README.md) e flexibilização `4.16.0+` em [painel-projeto.test.mjs](tests/painel-projeto.test.mjs).
 
 ---
 

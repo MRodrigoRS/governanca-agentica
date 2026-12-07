@@ -151,7 +151,7 @@ describe('Fatia 30: Painel Web Local de Métricas Git e Tokens (v4.16.0 / D58)',
     assert.match(gitattrs, /\*\.bat\s+text eol=crlf/, 'template/.gitattributes deve garantir CRLF para .bat');
 
     const pkg = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '4.16.0', 'package.json deve estar em 4.16.0');
+    assert.match(pkg.version, /^4\.(?:1[6-9]|[2-9]\d)\.\d+/, 'package.json deve estar em 4.16.0 ou superior');
     assert.ok(pkg.scripts?.painel, 'package.json deve expor script painel');
 
     const guia = readFileSync(join(dirTemplate, 'docs', 'guia-skills-e-documentos.md'), 'utf8');

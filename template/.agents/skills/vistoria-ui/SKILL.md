@@ -77,7 +77,7 @@ Após fechar todas as páginas, dispare um subagente *read-only* (ou execute em 
    - **Via 1a (`/fix`):** correção de botão morto, modal ou validação em até 3 arquivos com teste;
    - **Via 1.5 (`refactor`):** padronização visual/limpeza de componente compartilhado em > 3 arquivos sem alterar contratos;
    - **Via 2 (nova fatia em `openspec/roadmap.md`):** mudanças estruturais de fluxo, permissão ou segurança.
-5. **Próximo Passo Opcional na Esteira de Produto:** para diagnosticar lacunas de mercado, navegação, relatórios e dados ociosos reaproveitando este dossiê (rotas e prints), acione `/auditar-produto` (`auditoria-produto`).
+5. **Próximo Passo Opcional na Esteira de Produto:** para diagnosticar lacunas de mercado, navegação, relatórios e dados ociosos reaproveitando este dossiê (rotas e prints), acione `/auditar-produto` (`auditoria-produto`); ou, para transformar os relatórios já gerados em lote de correções e próximas fatias, acione `/planejar-auditoria` (`planejar-auditoria`).
 
 ---
 
