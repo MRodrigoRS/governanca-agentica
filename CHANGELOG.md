@@ -5,6 +5,14 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ---
 
+## [Não Lançado]
+
+### Alterado
+- **Redesign Visual do Painel Local (`painel-html.mjs`):**
+  - Aplicação do layout *Compact Console* em [painel-html.mjs](template/scripts/lib/painel-html.mjs) (`#0B141C`, `#57F1DB`, `#45DFA4`, `#CEBDFF`, `Space Grotesk`/`Geist`/`Space Mono`, `tabular-nums` e `.tabela-wrap` responsivo), validado visualmente em desktop (`1280x800`) e mobile (`375x812`).
+
+---
+
 ## [4.21.0] - 2026-12-07
 
 ### Adicionado
