@@ -1,7 +1,16 @@
-# Changelog — Governança Agêntica (v4.18.0)
+# Changelog — Governança Agêntica (v4.19.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.19.0] - 2026-12-07
+
+### Alterado
+- **Granularidade Atômica de Tarefas no Gate 1 (`fatia-33-tarefas-atomicas-no-gate1`, D61):**
+  - Padronizado em [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) (§2) e [template/constitution.md](template/constitution.md) (Artigo 8 §3) que o `tasks.md` de cada fatia seja estruturado em **4 a 8 tarefas atômicas** no formato **onde + o quê + como provar**, aumentando a fidelidade de execução por modelos menores com economia de cota.
+  - Sincronia SemVer para `4.19.0` em [package.json](package.json), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D61`), [README.md](README.md) e nova suíte [tarefas-atomicas-gate1.test.mjs](tests/tarefas-atomicas-gate1.test.mjs).
 
 ---
 

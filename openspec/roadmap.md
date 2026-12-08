@@ -399,3 +399,15 @@
   4. **Sincronia SemVer `v4.18.0` (`D60`), CI Copier, `docs/arquitetura.md §5` e Suíte Test-First:** Atualizar `package.json`, cabeçalhos `v4.18.0`, `CHANGELOG.md`, `00_INDICE_E_DECISOES.md` (`D60`), `README.md`, `.github/workflows/ci.yml` (`node --check template/scripts/lib/auditar-entregas.mjs` e verificação Copier), flexibilizar `4.17.0` em `tests/planejar-auditoria-skill.test.mjs` e criar `tests/documento-entregas.test.mjs`.
 - **O que FICA DE FORA:** Bloqueio determinístico em `Via 1b` (`style`), `Via 1.5` (`refactor`) ou `Via 1a` (`/fix`, onde o resumo em `docs/entregas/AAAA-MM-DD-fix-<slug>.md` é opcional), ou geração automática de PDFs/HTMLs.
 
+---
+
+### [x] fatia-33-tarefas-atomicas-no-gate1
+- **Depende de:** `fatia-32-documento-persistente-entregas`
+- **Objetivo de Valor:** Padronizar no Gate 1 que o `tasks.md` seja quebrado em **4 a 8 tarefas atômicas** (1 comportamento/cenário por tarefa, cada linha informando **onde + o quê + como provar**), maximizando a fidelidade de execução por modelos menores sem desperdício de cota, elevando o protocolo para `v4.19.0` (`D61`).
+- **Entidades/Contratos Tocados:** `template/.agents/skills/ciclo-especificacao/SKILL.md` (§2 `tasks.md` e §3 Gate 1), `template/constitution.md` (Artigo 8 §3), `template/AGENTS.md` (cabeçalho `v4.19.0`), `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `package.json`, `CHANGELOG.md`, `00_INDICE_E_DECISOES.md` (`D61`), `README.md`, `tests/tarefas-atomicas-gate1.test.mjs`, `tests/documento-entregas.test.mjs`.
+- **O que ENTRA:**
+  1. **Regra de Granularidade Atômica no Gate 1 (`ciclo-especificacao/SKILL.md` §2/§3 e `template/constitution.md` Artigo 8 §3):** Exigir no `tasks.md` entre **4 e 8 tarefas atômicas** por fatia (evitando tanto tarefas genéricas quanto micro-fragmentação excessiva), mapeadas aos `Scenario:`/`REQ-XX` e estruturadas no formato **onde (arquivo/módulo) + o quê (comportamento) + como provar (asserção/teste real)**.
+  2. **Sincronia SemVer `v4.19.0` (`D61`) e Suíte Test-First:** Atualizar `package.json`, cabeçalhos `v4.19.0`, `00_INDICE_E_DECISOES.md` (`D61`), `CHANGELOG.md`, `README.md`, flexibilizar `4.18.0` em `tests/documento-entregas.test.mjs` (se necessário) e criar `tests/tarefas-atomicas-gate1.test.mjs`.
+- **O que FICA DE FORA:** Novos scripts ou contadores rígidos de linhas em `template/scripts/verificar-governanca.mjs`, obrigatoriedade de `pro` no `/revisar`, ou escrita de testes pelo modelo planejador antes da aprovação do Gate 1.
+
+
