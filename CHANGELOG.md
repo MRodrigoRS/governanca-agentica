@@ -1,11 +1,11 @@
-# Changelog — Governança Agêntica (v4.21.0)
+# Changelog — Governança Agêntica (v4.21.1)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
 
-## [Não Lançado]
+## [4.21.1] - 2026-12-07
 
 ### Alterado
 - **Redesign Visual do Painel Local (`painel-html.mjs`):**

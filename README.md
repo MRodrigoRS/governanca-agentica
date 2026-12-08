@@ -4,7 +4,7 @@
 > Baseado em padrões abertos e oficiais da indústria: Padrão Universal (`AGENTS.md` + `.agents/`), OpenSpec, Copier, Lefthook, Gitleaks, MADR e Agent Skills. Zero servidores locais, zero wrappers proprietários redundantes.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status: Produção](https://img.shields.io/badge/Status-Governança%20v4.21.0-success.svg)](00_INDICE_E_DECISOES.md)
+[![Status: Produção](https://img.shields.io/badge/Status-Governança%20v4.21.1-success.svg)](00_INDICE_E_DECISOES.md)
 
 ---
 

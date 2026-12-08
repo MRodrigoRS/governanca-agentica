@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.21.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.21.1 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Papel:** Ponto de entrada universal para agentes e assistentes de IA neste repositório.
