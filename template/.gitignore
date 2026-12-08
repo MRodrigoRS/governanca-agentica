@@ -56,6 +56,9 @@ Thumbs.db
 # Handoff efêmero de sessão fora do OpenSpec (lido por scripts/hook-agente.mjs)
 .agents/handoff.md
 
+# Prompts temporários de redesign UI (gerados por scripts/gerar-prompt-ui.mjs)
+.agents/prompts-ui/
+
 # Prints locais de vistoria visual e auditoria de produto (não versionar binários no Git)
 docs/relatorios/vistoria-ui/**/prints/
 docs/relatorios/auditoria-produto/**/prints/

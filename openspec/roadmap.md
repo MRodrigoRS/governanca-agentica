@@ -425,5 +425,19 @@
   2. **Índices da Matriz, SemVer `v4.20.0` (`D62`) e Suíte Test-First (`tests/auditar-governanca-matriz.test.mjs`):** Registrar em `AGENTS.md` (raiz), `docs/arquitetura.md` (§5), sincronizar `v4.20.0` e validar ausência em `template/.agents/skills/`.
 - **O que FICA DE FORA:** Distribuir a skill dentro de `template/.agents/skills/`, edição automática de código/constituição durante a auditoria, ou novos sensores em `template/scripts/verificar-governanca.mjs`.
 
+---
+
+### [x] fatia-35-gerador-prompt-ui-zero-tokens
+- **Depende de:** `fatia-34-skill-autodesenvolvimento-matriz`
+- **Objetivo de Valor:** Instituir a skill universal dedicada `preparar-prompt-ui` (`/preparar-prompt-ui` / `/prompt-stitch`) e o utilitário CLI zero-dependências `template/scripts/gerar-prompt-ui.mjs`, salvando prompts em `.agents/prompts-ui/<slug>.txt` (ignorado no `.gitignore`) com **0 tokens copiando código**, integrados também como passo automático na `vistoria-ui` e com propagação visual uniforme em branch dedicada no retorno (`v4.21.0` / `D63`).
+- **Entidades/Contratos Tocados:** `template/.agents/skills/preparar-prompt-ui/SKILL.md`, `template/.agents/skills/vistoria-ui/SKILL.md`, `template/scripts/gerar-prompt-ui.mjs`, `template/scripts/lib/classificar-arquivos.mjs`, `template/.gitignore`, `.gitignore`, `template/docs/guia-skills-e-documentos.md`, `template/AGENTS.md`, `AGENTS.md` (raiz), `template/README.md.jinja`, `docs/arquitetura.md` (§5), `.github/workflows/ci.yml`, `lefthook.yml`, `package.json`, `template/constitution.md`, `template/openspec/project.md.jinja`, `catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D63`), `README.md`, `CHANGELOG.md`, `tests/gerar-prompt-ui.test.mjs`.
+- **O que ENTRA:**
+  1. **Skill Dedicada `template/.agents/skills/preparar-prompt-ui/SKILL.md` (`/preparar-prompt-ui` e `/prompt-stitch`):** Obriga o agente a: (a) localizar os arquivos reais da tela, (b) redigir instruções orientativas específicas, (c) rodar `node scripts/gerar-prompt-ui.mjs` salvando em `.agents/prompts-ui/<slug>.txt` sem colar código no chat, e (d) no retorno, criar branch isolada (`ui/redesign-<escopo>`), atualizar primeiro tokens/primitivos de `docs/catalogo-reuso.md` (`Via 1.5`) e alinhar telas irmãs uniformemente.
+  2. **Utilitário CLI `template/scripts/gerar-prompt-ui.mjs` (≤ 150 linhas, ESM zero-deps):** Aceita `--instrucao "..."`, `--saida` (padrão `.agents/prompts-ui/prompt-ui.txt`), `--cwd` e 1+ arquivos; lê byte a byte bloqueando `.env*` e path traversal.
+  3. **Gancho na `vistoria-ui/SKILL.md` (Etapa 2.3):** Ao concluir cada página, gera `.agents/prompts-ui/NN-slug.txt` via `gerar-prompt-ui.mjs` no mesmo diretório físico.
+  4. **Classificador, `.gitignore`, Guia Vivo (19 skills), Índices, CI Copier, Lefthook, `docs/arquitetura.md §5`, SemVer `v4.21.0` (`D63`) e Suíte Test-First (`tests/gerar-prompt-ui.test.mjs`).**
+- **O que FICA DE FORA:** Dependências npm externas, chamadas de rede/API do Google Stitch, ou novos sensores em `template/scripts/verificar-governanca.mjs`.
+
+
 
 

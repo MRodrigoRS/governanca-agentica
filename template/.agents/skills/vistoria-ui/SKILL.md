@@ -64,7 +64,7 @@ Execute **sequencialmente uma página por vez** (para não corromper sessão aut
    - **Papel 2 — Auditor de QA Funcional & Copy/UX:** verifica botões mortos ou sem função real, modais/abas quebrados, estados vazios/loading/erro ausentes, controles redundantes, falhas de console/rede, textos vagos de IA e violações de linguagem humana (jargão técnico, `null`, `undefined`, `SNAKE_CASE`, `registro`, `payload`).
    - **Papel 3 — Auditor de Segurança de UI & Acessibilidade:** verifica dados sensíveis ou stack traces expostos na tela, ações destrutivas sem modal de confirmação, botões/rotas visíveis indevidamente para o perfil atual, validação client-side vs. borda, overflow horizontal (`320px+`), foco visível, `Escape` em modais e contraste.
 3. **Etapa 2.3 — Fusão & Checkpoint Imediato:**
-   - O Orquestrador deduplica achados repetidos, resolve tensões entre papéis (ex.: *Design quer simplificar aviso vs. Segurança exige confirmação explícita*), grava imediatamente `paginas/NN-slug.md` e marca `[x]` em `01-mapa-de-rotas.md` antes de avançar para a próxima rota.
+   - O Orquestrador deduplica achados repetidos, resolve tensões entre papéis (ex.: *Design quer simplificar aviso vs. Segurança exige confirmação explícita*), grava imediatamente `paginas/NN-slug.md`, gera o pacote de redesign pronto da rota via `node scripts/gerar-prompt-ui.mjs --saida .agents/prompts-ui/NN-slug.txt ...` (com orientação da rota + arquivos reais) e marca `[x]` em `01-mapa-de-rotas.md` antes de avançar para a próxima rota.
 
 ### Fase 3 — Síntese Transversal (`00-resumo-executivo.md`)
 

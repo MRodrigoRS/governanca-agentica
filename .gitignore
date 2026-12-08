@@ -32,3 +32,6 @@ Thumbs.db
 
 # Handoff efêmero da governança
 .agents/handoff.md
+
+# Prompts temporários de redesign UI
+.agents/prompts-ui/

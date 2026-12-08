@@ -18,6 +18,7 @@
 | Investigar bug persistente / 2ª falha seguida do agente | `/debug` | `depuracao-sistematica` |
 | Retomar trabalho após `/compact` ou nova sessão | `/retomar` | `.agents/handoff.md` ou `tasks.md` |
 | Auditar visual, botões, modais, copy e remover *AI slop* na tela | `/vistoria-ui` ou `/auditar-ui` | `vistoria-ui` |
+| Preparar prompt pronto com código literal da tela para Google Stitch | `/preparar-prompt-ui` ou `/prompt-stitch` | `preparar-prompt-ui` |
 | Diagnosticar o que falta no produto, menus, fluxos e dados ociosos | `/auditar-produto` | `auditoria-produto` |
 | Converter relatórios de auditoria em lote de correções e próximas fatias | `/planejar-auditoria` ou `/absorver-auditoria` | `planejar-auditoria` |
 | Configurar PostHog/Clarity e analisar uso real com foco em LGPD | `/auditar-ux` | `auditoria-ux-analytics` |
@@ -52,7 +53,7 @@ flowchart LR
 
 ---
 
-## 3. Catálogo Completo das 18 Skills (por Fase)
+## 3. Catálogo Completo das 19 Skills (por Fase)
 
 ### Fase A — Início, Descoberta e Base do Projeto
 
@@ -86,7 +87,8 @@ flowchart LR
 
 | Skill & Comando | O que faz | Quando usar | Quando não usar | O que lê | O que gera |
 |---|---|---|---|---|---|
-| `vistoria-ui` (`/vistoria-ui`, `/auditar-ui`) | Navega página a página no browser com Painel de 3 papéis *read-only* (Design Anti-AI-Slop, QA/Copy, Segurança UI). | Pré-release ou após mudanças grandes em todo o app (a checagem cirúrgica da fatia já ocorre antes do Gate 2). | Em APIs headless sem interface visual. | App rodando no browser, prints, rotas e `docs/catalogo-reuso.md`. | Relatórios em `docs/relatorios/vistoria-ui/<AAAA-MM-DD>/` (com `prints/` no `.gitignore`). |
+| `vistoria-ui` (`/vistoria-ui`, `/auditar-ui`) | Navega página a página no browser com Painel de 3 papéis *read-only* (Design Anti-AI-Slop, QA/Copy, Segurança UI) e gera prompts de redesign por rota. | Pré-release ou após mudanças grandes em todo o app (a checagem cirúrgica da fatia já ocorre antes do Gate 2). | Em APIs headless sem interface visual. | App rodando no browser, prints, rotas e `docs/catalogo-reuso.md`. | Relatórios em `docs/relatorios/vistoria-ui/<AAAA-MM-DD>/` (com `prints/` no `.gitignore`) e `.agents/prompts-ui/NN-slug.txt`. |
+| `preparar-prompt-ui` (`/preparar-prompt-ui`, `/prompt-stitch`) | Localiza arquivos da tela, redige orientações precisas e empacota o código literal em `.agents/prompts-ui/` com 0 tokens no chat. | Ao querer redesenhar uma tela no Google Stitch e propagar o estilo pelo sistema em branch isolada. | Quando a tela ainda não existe em código. | Arquivos da rota, componentes e `docs/catalogo-reuso.md`. | Pacote pronto em `.agents/prompts-ui/<slug>.txt` (via `scripts/gerar-prompt-ui.mjs`). |
 | `auditoria-produto` (`/auditar-produto`) | Painel de 4 papéis *read-only* cruza telas, schemas e concorrentes (Tier 1/2, navegação, fluxos, 3 eixos de dados ociosos). | Para descobrir o que falta no produto, menus mal posicionados e métricas desperdiçadas. | Para consertar botão quebrado ou CSS (use `/vistoria-ui`). | Dossiê de `docs/relatorios/vistoria-ui/`, schemas/models e pesquisa web viva. | 6 relatórios em `docs/relatorios/auditoria-produto/<AAAA-MM-DD>/` roteados para radar/roadmap. |
 | `auditoria-ux-analytics` (`/auditar-ux`) | Configura PostHog ou Clarity sob demanda (LGPD/CSP) e analisa funis/heatmaps reais. | Quando precisar medir comportamento real ou instrumentar o plano de eventos. | No Gate 0 sem pedido explícito (evita bloat e rastreamento prematuro). | Plano de eventos, código de tracking, métricas PostHog/Clarity. | Integração LGPD/CSP e achados quantitativos de funil/fricção. |
 | `auditoria-seguranca` (`/auditar-seguranca`) | Audita 27+ controles AppSec (Auth, IDOR, XSS, CSRF, segredos, logs, CVEs) e linguagem humana na UI. | Antes de deploy/produção ou após mexer em auth, pagamentos, uploads e APIs. | Para ajustes visuais puros sem lógica ou dados. | Rotas, middlewares, `.env.example`, schemas, configs e textos de UI. | Lista priorizada de vulnerabilidades e correções roteadas por severidade. |
@@ -152,6 +154,7 @@ flowchart LR
 | `docs/relatorios/vistoria-ui/` | Dossiê visual/funcional página a página e resumo com nota Design vs. AI Slop. | `/vistoria-ui` (`/auditar-ui`) | Após auditoria de UI (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |
 | `docs/relatorios/auditoria-produto/` | Diagnóstico de mercado, navegação `De → Para → Por quê`, fluxos e dados ociosos. | `/auditar-produto` | Para decidir próximas fatias (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |
 | `.agents/handoff.md` | Continuidade efêmera de sessão quando não há delta ativo em `openspec/changes/`. | Agente / `/debug` (limpo no Gate 2) | Raramente; lido automaticamente via `/retomar`. | Não (`.gitignore`) |
+| `.agents/prompts-ui/` | Pacotes prontos (`<slug>.txt` ou `NN-slug.txt`) com orientação + código literal para Google Stitch. | `/preparar-prompt-ui` e `/vistoria-ui` (via `scripts/gerar-prompt-ui.mjs`) | Para abrir, copiar (`Ctrl+A` → `Ctrl+C`) e colar no Stitch sem gastar tokens no chat. | Não (`.gitignore`) |
 | `plano-fatia-XX.md` | Artefato da conversa apresentado no **Gate 1** com escopo, arquivos e plano de testes. | Agente no Gate 1 | Para aprovar ou ajustar o plano antes de o agente codar. | Não (artefato de chat) |
 | `entrega-fatia-XX.md` | Artefato da conversa apresentado no **Gate 2** com evidências, roteiro humano e válvulas. | Agente no Gate 2 | Para testar na prática e autorizar o commit final. | Não (artefato de chat) |
 | `exploracao-produto-AAAA-MM-DD.md` | Síntese em 4 quadrantes gerada ao final de uma sessão divergente. | `/explorar` (`/evoluir`) | Para escolher ideias que vão ao radar ou ao `/fatiar`. | Não (artefato de chat) |

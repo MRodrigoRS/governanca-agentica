@@ -29,6 +29,7 @@ jobs:
           node --check template/scripts/verificar-governanca.mjs
           node --check template/scripts/validar-commit-msg.mjs
           node --check template/scripts/hook-agente.mjs
+          node --check template/scripts/gerar-prompt-ui.mjs
           node --check template/scripts/lib/classificar-arquivos.mjs
           node --check template/scripts/lib/classificar-cerimonia.mjs
           node --check template/scripts/lib/lefthook-runner.mjs
@@ -76,6 +77,7 @@ jobs:
           test -f /tmp/teste-governanca/.agents/skills/auditoria-seguranca/SKILL.md
           test -f /tmp/teste-governanca/.agents/skills/depuracao-sistematica/SKILL.md
           test -f /tmp/teste-governanca/.agents/skills/vistoria-ui/SKILL.md
+          test -f /tmp/teste-governanca/.agents/skills/preparar-prompt-ui/SKILL.md
           test -f /tmp/teste-governanca/.agents/skills/auditoria-produto/SKILL.md
           test -f /tmp/teste-governanca/.agents/skills/auditoria-ux-analytics/SKILL.md
           test -f /tmp/teste-governanca/.agents/skills/mesa-de-descoberta/SKILL.md

@@ -1,7 +1,20 @@
-# Changelog — Governança Agêntica (v4.20.0)
+# Changelog — Governança Agêntica (v4.21.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.21.0] - 2026-12-07
+
+### Adicionado
+- **Skill `preparar-prompt-ui` & Gerador Zero-Tokens (`fatia-35-gerador-prompt-ui-zero-tokens`, D63):**
+  - Nova skill universal [preparar-prompt-ui/SKILL.md](template/.agents/skills/preparar-prompt-ui/SKILL.md) (`/preparar-prompt-ui` e `/prompt-stitch`) e utilitário CLI ESM zero-dependências [gerar-prompt-ui.mjs](template/scripts/gerar-prompt-ui.mjs) empacotando orientações + código literal de arquivos em `.agents/prompts-ui/<slug>.txt` (ignorado em [template/.gitignore](template/.gitignore) e [.gitignore](.gitignore)) com 0 tokens de saída copiando código e bloqueio de `.env*`.
+  - Nova suíte [gerar-prompt-ui.test.mjs](tests/gerar-prompt-ui.test.mjs).
+
+### Alterado
+- **Gancho na `vistoria-ui`, Classificador, Guia Vivo, CI e Sincronia `v4.21.0` (`D63`):**
+  - Geração automática de `.agents/prompts-ui/NN-slug.txt` na Etapa 2.3 de [vistoria-ui/SKILL.md](template/.agents/skills/vistoria-ui/SKILL.md); isenção de `scripts/gerar-prompt-ui.mjs` em [classificar-arquivos.mjs](template/scripts/lib/classificar-arquivos.mjs); atualização de [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) (19 skills e §4.4), [template/AGENTS.md](template/AGENTS.md), [AGENTS.md](AGENTS.md), [template/README.md.jinja](template/README.md.jinja), [docs/arquitetura.md](docs/arquitetura.md) (§5), [.github/workflows/ci.yml](.github/workflows/ci.yml), [lefthook.yml](lefthook.yml), [package.json](package.json), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D63`) e [README.md](README.md).
 
 ---
 

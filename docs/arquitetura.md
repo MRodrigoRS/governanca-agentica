@@ -109,6 +109,7 @@ Este repositório matriz é *stateless* e não opera banco relacional ou `erDiag
 | **Runtime de Hooks de Agente** | `template/scripts/hook-agente.mjs` | Proteção `PreToolUse` (`--no-verify`, env protegido, `force_ask`) e resumo `SessionStart` | `tests/hook-agente.test.mjs` |
 | **Docs Modelo do Template** | `template/docs/` | Modelos vivos copiados aos consumidores (arquitetura, reúso, particularidades, runbook, aprendizados, entregas) | `tests/template-docs.test.mjs` |
 | **Auto-Specs e Roadmap da Matriz** | `openspec/` | Rolling Wave em `openspec/roadmap.md`, specs consolidadas e deltas da própria governança | `openspec/roadmap.md` |
-| **Decisões Históricas da Matriz** | `00_INDICE_E_DECISOES.md` | Registro canônico de decisões (`D1`–`D60`), sem pasta separada de ADRs na matriz | `tests/` |
+| **Decisões Históricas da Matriz** | `00_INDICE_E_DECISOES.md` | Registro canônico de decisões (`D1`–`D63`), sem pasta separada de ADRs na matriz | `tests/` |
 | **Painel Web Local de Métricas Git** | `template/scripts/painel-projeto.mjs` | Servidor HTTP efêmero local, CLI JSON e atalho Windows `abrir-painel.bat` | `tests/painel-projeto.test.mjs` |
 | **Motor de Métricas & HTML do Painel** | `template/scripts/lib/metricas-git.mjs` | Coleta git log e ls-files, estimativa de tokens e renderizador `template/scripts/lib/painel-html.mjs` | `tests/painel-projeto.test.mjs` |
+| **Gerador de Prompt UI Zero-Tokens** | `template/scripts/gerar-prompt-ui.mjs` | Empacota instruções + código literal de arquivos em `.agents/prompts-ui/<slug>.txt` | `tests/gerar-prompt-ui.test.mjs` |
