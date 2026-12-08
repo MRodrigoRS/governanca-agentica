@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   ehArquivoDeProducao,
@@ -44,7 +44,6 @@ describe('Auto-Governança da Matriz (Dogfooding em Fonte Única — Fatia 13)',
       '.cursor',
       'CLAUDE.md',
       'GEMINI.md',
-      '.agents/skills',
       'docs/catalogo-reuso.md',
       'docs/adr',
     ];
@@ -54,6 +53,19 @@ describe('Auto-Governança da Matriz (Dogfooding em Fonte Única — Fatia 13)',
         false,
         `Diretório/arquivo proibido ou duplicado não deve existir na raiz: '${rel}'`
       );
+    }
+
+    // .agents/skills na raiz só pode conter skills exclusivas da matriz (nunca duplicar template/.agents/skills/)
+    const dirSkillsRaiz = join(raiz, '.agents', 'skills');
+    if (existsSync(dirSkillsRaiz)) {
+      const skillsTemplate = new Set(readdirSync(join(raiz, 'template', '.agents', 'skills')));
+      for (const skillRaiz of readdirSync(dirSkillsRaiz)) {
+        assert.equal(
+          skillsTemplate.has(skillRaiz),
+          false,
+          `Skill '${skillRaiz}' não deve ser duplicada na raiz (já existe em template/.agents/skills/)`
+        );
+      }
     }
 
     const agents = readFileSync(join(raiz, 'AGENTS.md'), 'utf8');

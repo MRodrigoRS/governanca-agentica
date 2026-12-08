@@ -1,7 +1,20 @@
-# Changelog — Governança Agêntica (v4.19.0)
+# Changelog — Governança Agêntica (v4.20.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.20.0] - 2026-12-07
+
+### Adicionado
+- **Skill Exclusiva da Matriz para Auto-Desenvolvimento (`fatia-34-skill-autodesenvolvimento-matriz`, D62):**
+  - Nova skill exclusiva da raiz [.agents/skills/auditar-governanca/SKILL.md](.agents/skills/auditar-governanca/SKILL.md) (`/auditar-governanca` e `/evoluir-governanca`, fora de `template/`), recomendando modelo de fronteira (`pro`) e orquestrando 3 subagentes *read-only* (*Pesquisador de Padrões & Ecossistema* com pesquisa web viva, *Auditor de Coerência, Qualidade de Skills & Redundância* e *Auditor Motor × Regra*), consolidando em `docs/relatorios/auditoria-governanca/AAAA-MM-DD/00-parecer-evolucao.md`.
+  - Nova suíte [auditar-governanca-matriz.test.mjs](tests/auditar-governanca-matriz.test.mjs).
+
+### Alterado
+- **Índices da Matriz e Sincronia `v4.20.0` (`D62`):**
+  - Registro em [AGENTS.md](AGENTS.md) (raiz), [docs/arquitetura.md](docs/arquitetura.md) (§5), [package.json](package.json), [template/constitution.md](template/constitution.md), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D62`) e [README.md](README.md).
 
 ---
 

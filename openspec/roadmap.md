@@ -410,4 +410,20 @@
   2. **Sincronia SemVer `v4.19.0` (`D61`) e Suíte Test-First:** Atualizar `package.json`, cabeçalhos `v4.19.0`, `00_INDICE_E_DECISOES.md` (`D61`), `CHANGELOG.md`, `README.md`, flexibilizar `4.18.0` em `tests/documento-entregas.test.mjs` (se necessário) e criar `tests/tarefas-atomicas-gate1.test.mjs`.
 - **O que FICA DE FORA:** Novos scripts ou contadores rígidos de linhas em `template/scripts/verificar-governanca.mjs`, obrigatoriedade de `pro` no `/revisar`, ou escrita de testes pelo modelo planejador antes da aprovação do Gate 1.
 
+---
+
+### [x] fatia-34-skill-autodesenvolvimento-matriz
+- **Depende de:** `fatia-33-tarefas-atomicas-no-gate1`
+- **Objetivo de Valor:** Instituir uma skill exclusiva da matriz (`auditar-governanca`, comando `/auditar-governanca` e `/evoluir-governanca`, fora de `template/` para não poluir projetos consumidores) para auto-desenvolvimento da própria `governanca-agentica` por modelo de fronteira (`pro`) e painel paralelo de 3 subagentes *read-only*, cruzando pesquisa web viva, coerência interna/redundância entre regras/skills e paridade entre Markdown e scripts determinísticos (`v4.20.0` / `D62`).
+- **Entidades/Contratos Tocados:** `.agents/skills/auditar-governanca/SKILL.md` (exclusivo da raiz da matriz), `AGENTS.md` (raiz), `docs/arquitetura.md` (§5), `package.json`, `template/constitution.md`, `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D62`), `README.md`, `CHANGELOG.md`, `tests/auditar-governanca-matriz.test.mjs`.
+- **O que ENTRA:**
+  1. **Skill Exclusiva da Matriz `.agents/skills/auditar-governanca/SKILL.md` (`/auditar-governanca` e `/evoluir-governanca`):**
+     - **Isolamento Copier:** reside exclusivamente na raiz da matriz (não copiada para `template/`).
+     - **Aviso de Capacidade & Congelamento:** recomenda modelo de fronteira (`pro`) na sessão e nos subagentes, com congelamento estrito de código durante a auditoria.
+     - **Painel Paralelo de 3 Subagentes *Read-Only*** (com fallback sequencial em CLIs): (1) *Pesquisador de Padrões & Ecossistema* (pesquisa web viva de *Agent Skills*, *OpenSpec* e *harness engineering*), (2) *Auditor de Coerência & Redundância* (`constitution.md`, `AGENTS.md`, `rules/`, `skills/` e `docs/relatorios/feedback-governanca/` se existir), e (3) *Auditor Motor × Regra* (`template/scripts/*.mjs`, `tests/*.test.mjs`, `copier.yml`).
+     - **Consolidação & Roteamento (`docs/relatorios/auditoria-governanca/AAAA-MM-DD/00-parecer-evolucao.md`):** lista de cortes/simplificações, contradições, lacunas e propostas para `openspec/roadmap.md` ou `openspec/radar-oportunidades.md` somente após aprovação humana.
+  2. **Índices da Matriz, SemVer `v4.20.0` (`D62`) e Suíte Test-First (`tests/auditar-governanca-matriz.test.mjs`):** Registrar em `AGENTS.md` (raiz), `docs/arquitetura.md` (§5), sincronizar `v4.20.0` e validar ausência em `template/.agents/skills/`.
+- **O que FICA DE FORA:** Distribuir a skill dentro de `template/.agents/skills/`, edição automática de código/constituição durante a auditoria, ou novos sensores em `template/scripts/verificar-governanca.mjs`.
+
+
 

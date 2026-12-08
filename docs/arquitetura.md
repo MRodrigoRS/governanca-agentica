@@ -92,6 +92,7 @@ Este repositório matriz é *stateless* e não opera banco relacional ou `erDiag
 | **Constituição e Entrada do Template** | `template/constitution.md` | Lei Suprema e cláusulas pétreas compartilhadas pela matriz e pelos consumidores | `tests/desburocratizacao-sdd-v4.test.mjs` |
 | **Instruções e Guias Distribuídos** | `template/AGENTS.md` | Ponto de entrada e índice universal injetado nos projetos consumidores | `tests/template-docs.test.mjs` |
 | **Skills e Rules Distribuídas** | `template/.agents/skills/` | Fluxos operacionais agênticos (ciclo de fatias, revisão forense, onboarding, segurança, UX) | `tests/template-docs.test.mjs` |
+| **Skill Exclusiva da Matriz** | `.agents/skills/auditar-governanca/` | Auto-desenvolvimento e auditoria do próprio protocolo (não copiada para `template/`) | `tests/auditar-governanca-matriz.test.mjs` |
 | **Regras Condicionais do Template** | `template/.agents/rules/` | Módulos carregados por perfil/glob (`web-ui`, backend, jogos e Linear) | `tests/regras-modulares-e-docs-mercado.test.mjs` |
 | **Auditor Determinístico** | `template/scripts/verificar-governanca.mjs` | Orquestração modular ≤ 350 linhas e agregador de violações/válvulas (`--staged` e `--ci`) | `tests/blindagem-motor-e-agregador.test.mjs` |
 | **Helper Git Diff/CI** | `template/scripts/lib/git-diff-helper.mjs` | Abstração de diff/conteúdo local (`--staged`) e CI (`--ci` sobre HEAD~1 e HEAD) | `tests/blindagem-motor-e-agregador.test.mjs` |

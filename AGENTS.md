@@ -65,6 +65,7 @@ As skills oficiais residem exclusivamente em `template/.agents/skills/` (sem dup
 | `/revisar-conhecimento` | `template/.agents/skills/revisar-conhecimento/SKILL.md` | Auditoria crítica do livro vivo (modelo `pro`, 3 especialistas, viabilidade e concorrência) |
 | `/sintetizar` | `template/.agents/skills/sintetizar-conhecimento/SKILL.md` | Síntese *Map-Reduce* anti-alucinação de livros extensos e materiais externos (`template/docs/conhecimento/materiais/`) para o roadmap |
 | `/aprendizado` | `docs/aprendizados.md` | Registrar cicatriz empírica ou bug recorrente superado na matriz |
+| `/auditar-governanca` / `/evoluir-governanca` | `.agents/skills/auditar-governanca/SKILL.md` | Auto-desenvolvimento exclusivo da matriz (`pro`, 3 subagentes *read-only*, pesquisa viva e coerência) |
 | **Skills distribuídas mantidas aqui** | `template/.agents/skills/inicializar-stack/SKILL.md`, `template/.agents/skills/mapear-brownfield/SKILL.md`, `template/.agents/skills/atualizar-governanca/SKILL.md`, `template/.agents/skills/reuso-e-modularizacao/SKILL.md`, `template/.agents/skills/vistoria-ui/SKILL.md`, `template/.agents/skills/auditoria-produto/SKILL.md`, `template/.agents/skills/planejar-auditoria/SKILL.md`, `template/.agents/skills/auditoria-seguranca/SKILL.md`, `template/.agents/skills/auditoria-ux-analytics/SKILL.md` | Skills evoluídas dentro de `template/` e cobertas pelos testes em `tests/` |
 
 ---
