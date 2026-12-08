@@ -102,7 +102,7 @@ describe('Fatia 20: Depuração Sistemática (/debug) e Prova de Runtime Pré-Ga
 
     const readme = readFileSync(join(raiz, 'README.md'), 'utf8');
     assert.match(readme, /4\.(?:[6-9]|[1-9]\d+)\.\d+/, 'README.md deve refletir versão 4.6.0+');
-    assert.match(readme, /D4[89]|D5\d/, 'README.md deve referenciar D48+');
+    assert.match(readme, /D4[89]|D[5-9]\d/, 'README.md deve referenciar D48+');
 
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
     assert.match(changelog, /## \[4\.6\.0\]/, 'CHANGELOG.md deve conter seção [4.6.0]');

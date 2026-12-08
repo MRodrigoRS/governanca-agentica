@@ -16,7 +16,7 @@ Antes de iniciar, determine a via adequada conforme a Matriz de Cerimônia (D14 
 ### Via 1a — Correção Funcional Pontual (`fix`)
 * **Quando usar:** Correção de bug de lógica ou cálculo.
 * **Regra estrita:** Toca em **no máximo 3 arquivos de produção** (fora testes), **exige ao menos um arquivo de teste staged**, consulta `docs/catalogo-reuso.md` antes de tocar UI/cenas (Artigo 14) e **não altera** schemas de banco nem adiciona novos pacotes em `package.json`. Se a correção alterar comportamento/UX, contrato de dados ou parecer um remendo sobre dívida estrutural, **exponha o impacto e alinhe antes de codar** (atalho vs. correção estrutural). Quando tocar UI, exige checagem visual e interativa pontual da tela afetada antes do Gate 2.
-* **Fluxo:** Diagnóstico → Alinhamento prévio (se não trivial) → Consulta a `docs/catalogo-reuso.md` (se UI/jogo) → Teste que reproduz a falha (**Vermelho**) → Código mínimo (**Verde**) → Prova de Runtime (visual/interativa se UI) → `CHANGELOG.md` em `### Corrigido` → Gate 2.
+* **Fluxo:** Diagnóstico → Alinhamento prévio (se não trivial) → Consulta a `docs/catalogo-reuso.md` (se UI/jogo) → Teste que reproduz a falha (**Vermelho**) → Código mínimo (**Verde**) → Prova de Runtime (visual/interativa se UI) → `CHANGELOG.md` em `### Corrigido` → (opcional, se houver mudança perceptível ao usuário: `docs/entregas/AAAA-MM-DD-fix-<slug>.md`) → Gate 2.
 
 ### Via 1b — Ajuste Estético / Copy (`style`)
 * **Quando usar:** Ajuste de cores, fontes, classes CSS/Tailwind ou copy textual.
@@ -119,8 +119,9 @@ Antes de finalizar a tarefa ou commit:
    - **Em harnesses CLI:** Mantenha a resposta no chat em no máximo 20 linhas com o roteiro sintético, válvulas ativas (se houver) e solicitação de autorização.
 6. **Autorização Humana, Fechamento Atômico e Commit (Artigo 11):** Somente após a aprovação explícita humana, execute o fechamento atômico na ordem abaixo (**arquivar e atualizar status antes de comitar**, garantindo working tree limpo e disparo real das travas determinísticas de archive):
    1. Atualize os `REQ-XX` da fatia em `openspec/matriz-requisitos.md` (quando existir) para `[x] Entregue` com ao menos 1 caminho real em disco na coluna `Prova Real` (ou `[-] Descartado`);
-   2. Arquive o delta e marque `[x] Concluído` em `openspec/roadmap.md` + `Entregue` no Mapa Macro de Capacidades;
-   3. Realize o commit atômico da entrega:
+   2. Gere o **Documento Persistente de Entrega** em `docs/entregas/fatia-XX-<slug>.md` (exigido deterministicamente por `verificar-governanca.mjs` ao arquivar) em **linguagem natural e prática** (zero jargão técnico) com as 3 seções obrigatórias: `## O que mudou na prática`, `## Onde encontrar e como usar` e `## Como testar na prática` (mínimo 8 linhas úteis);
+   3. Arquive o delta e marque `[x] Concluído` em `openspec/roadmap.md` + `Entregue` no Mapa Macro de Capacidades;
+   4. Realize o commit atômico da entrega:
       ```bash
       npx --yes @fission-ai/openspec archive fatia-XX-<slug> -y
       git add .

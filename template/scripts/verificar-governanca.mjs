@@ -25,6 +25,7 @@ import {
   validarCerimoniaNoCommit,
 } from './lib/classificar-cerimonia.mjs';
 import { auditarMatrizRequisitos } from './lib/auditar-matriz-requisitos.mjs';
+import { auditarDocumentosDeEntrega } from './lib/auditar-entregas.mjs';
 import { obterArquivosModificados } from './lib/git-diff-helper.mjs';
 import {
   obterMudancasAtivasOpenSpec,
@@ -256,6 +257,12 @@ export function executarAuditoria(cwd = process.cwd()) {
         erros.push(...verificarTarefasAbertasEmDeltaArquivado(join(pastaBaseArchive, sub), sub));
       }
     }
+    erros.push(
+      ...auditarDocumentosDeEntrega({
+        cwd,
+        subpastasArchiveStaged: [...subpastasArchiveStaged],
+      })
+    );
   }
 
   auditarMatrizRequisitos({

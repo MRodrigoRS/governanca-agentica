@@ -1,7 +1,21 @@
-# Changelog — Governança Agêntica (v4.17.0)
+# Changelog — Governança Agêntica (v4.18.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.18.0] - 2026-12-07
+
+### Adicionado
+- **Documento Persistente de Entregas com Trava Determinística (`fatia-32-documento-persistente-entregas`, D60):**
+  - Pasta [template/docs/entregas/.gitkeep](template/docs/entregas/.gitkeep) protegida em `_skip_if_exists` (`docs/entregas/*.md`) no [copier.yml](copier.yml).
+  - Módulo determinístico [auditar-entregas.mjs](template/scripts/lib/auditar-entregas.mjs) integrado ao [verificar-governanca.mjs](template/scripts/verificar-governanca.mjs): bloqueia arquivamento de fatias `Via 2` (`openspec/changes/archive/...`) se faltar `docs/entregas/fatia-XX-<slug>.md` em linguagem natural e prática (`## O que mudou na prática`, `## Onde encontrar e como usar`, `## Como testar na prática`, mínimo 8 linhas úteis).
+  - Nova suíte [documento-entregas.test.mjs](tests/documento-entregas.test.mjs).
+
+### Alterado
+- **Gate 2, Auditoria Forense, Guia Vivo e Sincronia `v4.18.0` (`D60`):**
+  - Atualização de [template/constitution.md](template/constitution.md) (Artigo 8 §6), [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) (§1 `/fix` opcional e §6 Gate 2), [revisar-fatia/SKILL.md](template/.agents/skills/revisar-fatia/SKILL.md), [template/AGENTS.md](template/AGENTS.md), [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md), [template/README.md.jinja](template/README.md.jinja), [docs/arquitetura.md](docs/arquitetura.md) (§5), [.github/workflows/ci.yml](.github/workflows/ci.yml), [lefthook.yml](lefthook.yml), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D60`), [README.md](README.md) e [planejar-auditoria-skill.test.mjs](tests/planejar-auditoria-skill.test.mjs).
 
 ---
 

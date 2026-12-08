@@ -150,7 +150,7 @@ describe('Fatia 22: Hardening de Produção — Banco, Observabilidade, CI CVEs 
 
     const readme = readFileSync(join(raiz, 'README.md'), 'utf8');
     assert.match(readme, /4\.(?:[89]|[1-9]\d+)\.\d+/, 'README.md deve refletir versão 4.8.0+');
-    assert.match(readme, /D5\d/, 'README.md deve referenciar D50+');
+    assert.match(readme, /D[5-9]\d/, 'README.md deve referenciar D50+');
 
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
     assert.match(changelog, /\(v4\.(?:[89]|[1-9]\d+)\.\d+\)/, 'CHANGELOG.md deve ter cabeçalho v4.8.0+');

@@ -93,6 +93,7 @@ O Agente Principal recebe o **Relatório Factual do Inspetor**, abre os artefato
 | **Tasks / Test-First & Mutação** | *Testes automatizados cobrindo caso de borda* | *Testes cobrem mutação mental de cálculo e erro sem asserções ocas* | ✅ Atendido |
 | **Prova de Runtime Visual + Interativa** | *Execução real + inspeção visual/botões em `web-ui` (ou limitação declarada)* | *Saída de runtime, botões e renderização desktop/mobile validados sem AI slop* | ✅ Atendido |
 | **Matriz de Requisitos (`REQ-XX`)** | *Todo `REQ-XX` da fatia marcado `[x] Entregue` com prova real* | *`openspec/matriz-requisitos.md` atualizada apontando para teste/spec real no disco* | ✅ Atendido |
+| **Documento de Entrega (`docs/entregas/`)** | *Resumo prático em linguagem natural (`fatia-XX-<slug>.md`)* | *`docs/entregas/fatia-XX-<slug>.md` preenchido com o que mudou, onde usar e como testar* | ✅ Atendido |
 
 ---
 

@@ -137,6 +137,7 @@ flowchart LR
 | `docs/particularidades.md` | Portas locais, limites de provedores/planos, webhooks e regras de domínio não-óbvias. | Humano + agente ao descobrir restrições reais | Ao configurar ambiente ou revisar integrações externas. | Sim |
 | `docs/runbook.md` | Deploy, *smoke check* pós-deploy, migrations/rollback e checklist de Go-Live. | Gate 0, Onboarding e fatias de infra/deploy | Antes de publicar em produção ou agir em incidente. | Sim |
 | `docs/aprendizados.md` | Diário de cicatrizes empíricas e armadilhas superadas para o agente não repetir erros. | Agente/humano via `/aprendizado` ou após `/debug` | Periodicamente ou quando um erro recorrente surgir. | Sim |
+| `docs/entregas/` | Resumos persistentes de cada fatia (`fatia-XX-<slug>.md`) em linguagem natural e prática (o que mudou, onde usar e como testar). | Agente no Gate 2 (trava determinística no archive) | Sempre que quiser consultar o que foi entregue sem depender do histórico de chat. | Sim |
 | `docs/adr/0000-usar-madr.md` | ADR fundacional explicando o padrão MADR adotado para decisões arquiteturais. | Governança (inicial) | Na primeira consulta sobre como registrar ADRs. | Sim |
 | `docs/adr/template.md` | Modelo padrão MADR para criar novos Registros de Decisão de Arquitetura. | Agente/humano ao criar novo ADR | Como base ao formalizar decisão estrutural no Gate 1. | Sim |
 | `docs/conhecimento/INDICE.md` | Índice mestre do livro vivo de domínio criado nas mesas de descoberta. | `/descobrir` (`/mesa`) quando autorizado | Para navegar regras de negócio consolidadas. | Sim |

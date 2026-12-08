@@ -4,7 +4,7 @@
 > Baseado em padrões abertos e oficiais da indústria: Padrão Universal (`AGENTS.md` + `.agents/`), OpenSpec, Copier, Lefthook, Gitleaks, MADR e Agent Skills. Zero servidores locais, zero wrappers proprietários redundantes.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status: Produção](https://img.shields.io/badge/Status-Governança%20v4.17.0-success.svg)](00_INDICE_E_DECISOES.md)
+[![Status: Produção](https://img.shields.io/badge/Status-Governança%20v4.18.0-success.svg)](00_INDICE_E_DECISOES.md)
 
 ---
 
@@ -155,7 +155,7 @@ seu-projeto/
 
 Todas as decisões arquiteturais e metodológicas da Governança foram debatidas e formalizadas:
 
-* [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) — Índice geral e as 59 Decisões Fechadas (`D1` a `D59`).
+* [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) — Índice geral e as 60 Decisões Fechadas (`D1` a `D60`).
 * [template/docs/guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) — Guia vivo para humanos de todas as 18 skills, regras e documentos (propagado via `copier update`).
 * [docs/historico/](docs/historico/) — Documentação histórica da transição e pivots arquiteturais (v1 → v2 → v3 → v4).
 * [CHANGELOG.md](CHANGELOG.md) — Histórico detalhado de lançamentos e evolução por versão.
