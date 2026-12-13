@@ -1,7 +1,22 @@
-# Changelog — Governança Agêntica (v4.22.1)
+# Changelog — Governança Agêntica (v4.23.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.23.0] - 2026-12-13
+
+### Adicionado
+- **Ergonomia de Ações, Iconografia e Ajuda Contextual (`fatia-37-ergonomia-acoes-iconografia-e-ajuda-contextual`, D65):**
+  - Nova seção `§12` em [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) limitando ações diretas visíveis a 1–2 primárias (com grupos compactos ou menu recolhível `...` para secundárias), preferindo ícones vetoriais SVG com `aria-label` + tooltip + 44×44px no lugar de rótulos literais longos ou emojis soltos, e exigindo tooltips sob medida + botão discreto `?` com guia rápido em telas não triviais.
+  - Nova suíte [ergonomia-acoes-e-ajuda-contextual.test.mjs](tests/ergonomia-acoes-e-ajuda-contextual.test.mjs).
+
+### Alterado
+- **Vistoria UI, Intenção Visual e Sincronia `v4.23.0` (`D65`):**
+  - Atualização de [vistoria-ui/SKILL.md](template/.agents/skills/vistoria-ui/SKILL.md) (§4 Papel 1 `Distill` e Papel 2 QA/UX) para auditar botões empilhados, rótulos literais excessivos, tooltips e botão discreto `?`.
+  - Atualização de [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) (§2 `design.md`) orientando ações primárias vs. menu recolhível `...`, ícones clássicos e ajuda `?` na Intenção Visual.
+  - Sincronia SemVer para `4.23.0` em [package.json](package.json), [template/constitution.md](template/constitution.md), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D65`) e [README.md](README.md).
 
 ---
 

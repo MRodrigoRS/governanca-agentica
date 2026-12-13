@@ -451,6 +451,19 @@
   4. **Guia Vivo, Sincronia SemVer `v4.22.0` (`D64`) e Suíte Test-First (`tests/paridade-de-para-e-prova-visual.test.mjs`).**
 - **O que FICA DE FORA:** Trava determinística em `template/scripts/lib/auditar-openspec.mjs` exigindo tabela `Legado → Novo`, versionamento de arquivos binários `.png` no Git, ou execução automática de `/vistoria-ui` completa em rotas não tocadas pela fatia.
 
+---
+
+### `[x] Concluído` — `fatia-37-ergonomia-acoes-iconografia-e-ajuda-contextual`
+- **Depende de:** `fatia-36-paridade-de-para-e-prova-visual-modais`
+- **Objetivo de Valor:** Eliminar o vício de botões empilhados, rótulos literais redundantes e ausência de orientação contextual em interfaces geradas por IA, padronizando hierarquia compacta de ações (1–2 primárias + grupos/menu recolhível `...`), iconografia vetorial acessível (ícones clássicos com `aria-label` + tooltip + 44×44px) e ajuda contextual sob medida (tooltips e botão discreto `?` com guia rápido da página) (`v4.23.0` / `D65`).
+- **Entidades/Contratos Tocados:** `template/.agents/rules/web-ui-pwa.md.jinja` (§12), `template/.agents/skills/vistoria-ui/SKILL.md` (§4 Papel 1 e Papel 2), `template/.agents/skills/ciclo-especificacao/SKILL.md` (§2 `design.md`), `package.json`, `template/constitution.md` (cabeçalho), `template/AGENTS.md` (cabeçalho), `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D65`), `README.md`, `CHANGELOG.md`, `tests/ergonomia-acoes-e-ajuda-contextual.test.mjs`.
+- **O que ENTRA:**
+  1. **Regra `web-ui-pwa.md.jinja` §12 (Ergonomia de Ações, Iconografia e Ajuda Contextual):** Limitar ações visíveis diretas (1–2 primárias por linha/card/cabeçalho + grupo compacto ou menu recolhível `...` para secundárias), preferir ícones vetoriais SVG do sistema de design em ações clássicas (evitando emojis soltos; exigindo `aria-label`, tooltip e alvo mínimo 44×44px), e exigir tooltips sob medida + botão discreto `?` com guia rápido em telas com fluxos/regras não triviais.
+  2. **Vistoria UI (`vistoria-ui/SKILL.md` §4):** Incluir no Papel 1 (`Distill`) a detecção de botões empilhados e rótulos literais excessivos, e no Papel 2 (QA/UX) a verificação de tooltips em botões icônicos/métricas e botão discreto `?` em telas complexas.
+  3. **Intenção Visual no Gate 1 (`ciclo-especificacao/SKILL.md` §2):** Orientar no `design.md` a definição explícita de ações primárias vs. menu recolhível `...`, ícones clássicos e ajuda contextual `?` quando tocar UI.
+  4. **Sincronia SemVer `v4.23.0` (`D65`) e Suíte Test-First (`tests/ergonomia-acoes-e-ajuda-contextual.test.mjs`).**
+- **O que FICA DE FORA:** Novos sensores ou bloqueios em `template/scripts/verificar-governanca.mjs`, ou alteração nos artigos pétreos da Constituição além da sincronia de versão.
+
 
 
 

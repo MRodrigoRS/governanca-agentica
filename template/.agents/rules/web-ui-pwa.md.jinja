@@ -90,4 +90,11 @@ Toda rota ou componente que carrega dados de forma assíncrona DEVE implementar 
 ## 11. Cláusula Anti-Downgrade em Refatorações e Migrações de UI
 - **Proibição de Perda Silenciosa de Densidade Informacional:** Ao migrar ou refatorar tela/modal existente, é PROIBIDO omitir campos, cálculos auxiliares, badges/escalas semânticas de cores ou detalhes já disponíveis na API ou no legado sem justificativa explícita aprovada no Gate 1 (tabela `Legado → Novo` no `design.md`).
 - **Preservação de Leitura Conjunta Inline:** Controles, prévias e indicadores que no original eram lidos em conjunto na mesma linha (ex.: item + badge de status/rateio) NÃO devem ser separados em blocos distantes nem comprimidos em grades que causem *clipping*.
+
+---
+
+## 12. Ergonomia de Ações, Iconografia e Ajuda Contextual
+- **Hierarquia Compacta de Ações (Sem Botões Empilhados):** Mantenha no máximo **1–2 ações primárias visíveis** por linha, card ou cabeçalho. Agrupe ações relacionadas em *segmented controls* / grupos compactos de botões e recolha ações secundárias (exportar, duplicar, arquivar, excluir) em um **menu recolhível (`...` / dropdown)** para preservar a área útil da tela.
+- **Iconografia Vetorial Acessível em Ações Clássicas:** Para ações clássicas (editar, excluir, fechar, copiar, buscar, filtrar, baixar, expandir), prefira **ícones vetoriais SVG** consistentes do sistema de design em vez de rótulos literais longos ou emojis soltos. Todo botão apenas com ícone DEVE possuir `aria-label` descritivo, tooltip (`title`/componente) e área clicável mínima de **44×44px** em toque.
+- **Tooltips Sob Medida e Ajuda Contextual (`?`):** Forneça tooltips curtos e úteis em botões icônicos, siglas ou métricas com cálculo não óbvio. Em páginas com fluxos ou regras não triviais, inclua um **botão discreto `?`** no cabeçalho abrindo um *popover*/modal curto com guia rápido da tela ("para que serve" e "como usar"), mantendo a interface limpa no uso diário.
 {% endif %}
