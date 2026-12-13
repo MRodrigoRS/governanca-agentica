@@ -211,6 +211,21 @@ function auditarDeltaModoV4(cwd, caminhoPasta, nomeMudanca) {
     if (!okContratos || !okInterface || !okRegras) {
       erros.push(`Cabeçalhos Obrigatórios em Design (D32):\nO arquivo '${nomeMudanca}/design.md' deve conter seções de 'Contratos/Dados/Arquitetura', 'Interface/Telas/Estados' (ou 'Não se aplica: ...') e 'Regras/Validações/Segurança'.`);
     }
+
+    const caminhoProposal = join(caminhoPasta, 'proposal.md');
+    const conteudoProposalEscopo = existsSync(caminhoProposal)
+      ? readFileSync(caminhoProposal, 'utf8').split(/^##+\s+.*(?:Fica de Fora|Fora de Escopo|Out of Scope|Non-Goals)/im)[0]
+      : '';
+    const regexMigracaoUi = /(?:Migra[çc][ãa]o|Refatora[çc][ãa]o|Substitui[çc][ãa]o)\s+de\s+(?:UI|Tela|Modal|Frontend)|Paridade\s+de\s+UI/i;
+    const declaraMigracaoUi = regexMigracaoUi.test(conteudoProposalEscopo) || regexMigracaoUi.test(cDesign);
+    const possuiTabelaDePara = /Legado\s*(?:→|->)\s*Novo|\|\s*Legado\s*\|\s*Novo\s*\|/i.test(cDesign);
+    if (declaraMigracaoUi && !possuiTabelaDePara) {
+      erros.push(
+        `Paridade De-Para Obrigatória em Migração/Refatoração de UI (Artigo 6.9):\n` +
+        `A mudança '${nomeMudanca}' declara migração ou refatoração de UI, mas '${nomeMudanca}/design.md' não contém a tabela 'Legado → Novo' (ou '| Legado | Novo |').\n\n` +
+        `-> Solução: Adicione a tabela 'Legado → Novo' dentro de '## Interface e Estados Assíncronos' listando blocos, campos, cálculos auxiliares, escalas de cores e justificativa para itens adiados.`
+      );
+    }
   }
 
   if (existsSync(join(caminhoPasta, 'tasks.md'))) {

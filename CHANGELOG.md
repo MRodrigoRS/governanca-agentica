@@ -1,7 +1,16 @@
-# Changelog — Governança Agêntica (v4.22.0)
+# Changelog — Governança Agêntica (v4.22.1)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.22.1] - 2026-12-13
+
+### Corrigido
+- **Trava Determinística `Legado → Novo` para Migrações/Refatorações de UI (`auditar-openspec.mjs`):**
+  - Adicionada verificação em [auditar-openspec.mjs](template/scripts/lib/auditar-openspec.mjs) (`auditarDeltaModoV4`) exigindo a tabela `Legado → Novo` (ou `| Legado | Novo |`) no `design.md` sempre que `proposal.md` (fora de `Fica de Fora`) ou `design.md` declarar `Migração de UI`, `Refatoração de UI`, `Substituição de Tela/Modal`, `Migração de Frontend` ou `Paridade de UI`.
+  - Documentada a trava determinística em [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) (§2) e coberta pela suíte [auditar-openspec-de-para.test.mjs](tests/auditar-openspec-de-para.test.mjs).
 
 ---
 
