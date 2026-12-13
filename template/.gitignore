@@ -59,6 +59,7 @@ Thumbs.db
 # Prompts temporários de redesign UI (gerados por scripts/gerar-prompt-ui.mjs)
 .agents/prompts-ui/
 
-# Prints locais de vistoria visual e auditoria de produto (não versionar binários no Git)
+# Prints locais de vistoria visual, auditoria de produto e entregas (não versionar binários no Git)
 docs/relatorios/vistoria-ui/**/prints/
 docs/relatorios/auditoria-produto/**/prints/
+docs/relatorios/entregas/**/prints/

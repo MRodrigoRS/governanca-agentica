@@ -438,6 +438,20 @@
   4. **Classificador, `.gitignore`, Guia Vivo (19 skills), Índices, CI Copier, Lefthook, `docs/arquitetura.md §5`, SemVer `v4.21.0` (`D63`) e Suíte Test-First (`tests/gerar-prompt-ui.test.mjs`).**
 - **O que FICA DE FORA:** Dependências npm externas, chamadas de rede/API do Google Stitch, ou novos sensores em `template/scripts/verificar-governanca.mjs`.
 
+---
+
+### `[x] Concluído` — `fatia-36-paridade-de-para-e-prova-visual-modais`
+- **Depende de:** `fatia-35-gerador-prompt-ui-zero-tokens`
+- **Objetivo de Valor:** Eliminar regressões silenciosas de riqueza informacional, ergonomia e paridade em refatorações/migrações de UI, exigindo checklist `Legado → Novo` no `design.md` (Gate 1), Cláusula Anti-Downgrade no Artigo 6 da Constituição e inspeção visual obrigatória com **screenshots salvos localmente** (fora do Git) da tela e de **cada modal/drawer alterado** em `1280px+` e `320px` antes do Gate 2 (`v4.22.0` / `D64`).
+- **Entidades/Contratos Tocados:** `template/constitution.md` (Artigo 2.7 e Artigo 6.9), `template/.agents/rules/web-ui-pwa.md.jinja` (§8 e §11), `template/.agents/skills/ciclo-especificacao/SKILL.md` (§2 `design.md` e §6.4 Gate 2), `template/.gitignore`, `template/docs/guia-skills-e-documentos.md`, `package.json`, `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D64`), `README.md`, `CHANGELOG.md`, `tests/paridade-de-para-e-prova-visual.test.mjs`.
+- **O que ENTRA:**
+  1. **Checklist Obrigatório de Paridade De-Para no `design.md` (`ciclo-especificacao/SKILL.md` §2):** Em qualquer fatia que substitua ou refatore tela/modal existente, exigir tabela `Legado → Novo` dentro de `## Interface e Estados Assíncronos` listando blocos, campos, cálculos auxiliares, escalas de cores e posição de controles, com justificativa explícita para itens adiados (sem trava rígida em `auditar-openspec.mjs` para evitar falsos positivos em telas inéditas).
+  2. **Cláusula Anti-Downgrade (`template/constitution.md` Artigo 6.9 + `web-ui-pwa.md.jinja`):** Proibir redução silenciosa de densidade informacional (omitir campos já disponíveis na API/legado) ou separação de controles e prévias que no original eram lidos em conjunto na mesma linha sem justificativa e aprovação no Gate 1.
+  3. **Prova Visual com Captura Local de Todos os Modais (`template/constitution.md` Artigo 2.7, `ciclo-especificacao/SKILL.md` §6.4, `web-ui-pwa.md.jinja` §8 e `template/.gitignore`):** Remover a brecha de isenção de prova visual por E2E no §6.4, exigir abertura e conferência visual da tela e de **todos os modais/drawers alterados** em `1280px+` e `320px` contra a tabela De-Para, salvando os prints localmente em `docs/relatorios/entregas/<fatia>/prints/` (ignorado no Git via `template/.gitignore`) e listando os caminhos no relatório de Gate 2.
+  4. **Guia Vivo, Sincronia SemVer `v4.22.0` (`D64`) e Suíte Test-First (`tests/paridade-de-para-e-prova-visual.test.mjs`).**
+- **O que FICA DE FORA:** Trava determinística em `template/scripts/lib/auditar-openspec.mjs` exigindo tabela `Legado → Novo`, versionamento de arquivos binários `.png` no Git, ou execução automática de `/vistoria-ui` completa em rotas não tocadas pela fatia.
+
+
 
 
 

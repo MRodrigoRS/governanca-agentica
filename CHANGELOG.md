@@ -1,7 +1,24 @@
-# Changelog — Governança Agêntica (v4.21.1)
+# Changelog — Governança Agêntica (v4.22.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.22.0] - 2026-12-13
+
+### Adicionado
+- **Paridade De-Para, Cláusula Anti-Downgrade e Prova Visual de Modais (`fatia-36-paridade-de-para-e-prova-visual-modais`, D64):**
+  - Nova **Cláusula Anti-Downgrade** em [template/constitution.md](template/constitution.md) (Artigo 6.9) e [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) (§11) proibindo perda silenciosa de densidade informacional ou separação de leituras inline conjuntas.
+  - Exigência de tabela `Legado → Novo` no `design.md` ([ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) §2) quando a fatia substituir ou refatorar tela/modal existente.
+  - Captura e salvamento local obrigatório de screenshots da tela e de cada modal/drawer alterado em `docs/relatorios/entregas/<fatia>/prints/` (ignorado em [template/.gitignore](template/.gitignore) e documentado em [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md)).
+  - Nova suíte [paridade-de-para-e-prova-visual.test.mjs](tests/paridade-de-para-e-prova-visual.test.mjs).
+
+### Alterado
+- **Prova Visual Pré-Gate 2 e Vistoria UI (`D64`):**
+  - Alinhamento do Artigo 2.7 de [template/constitution.md](template/constitution.md), §6.4 de [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) e §8 de [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) deixando explícito que suíte E2E **não** dispensa conferência visual de screenshots da tela e de cada modal alterado em `1280px+` e `320px`.
+  - Reforço em [vistoria-ui/SKILL.md](template/.agents/skills/vistoria-ui/SKILL.md) (§3 e §4 Papel 2) para salvar prints de cada modal/drawer inspecionado (não apenas os com defeito) e checar violações de Anti-Downgrade/paridade.
+  - Sincronia SemVer para `4.22.0` em [package.json](package.json), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D64`) e [README.md](README.md).
 
 ---
 

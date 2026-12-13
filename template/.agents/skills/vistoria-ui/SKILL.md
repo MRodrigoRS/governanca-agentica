@@ -40,7 +40,7 @@ docs/relatorios/vistoria-ui/AAAA-MM-DD/
 └── prints/                     # Ignorado no Git via .gitignore (evidência visual local)
 ```
 
-> **Critério de Captura de Prints:** salve em `prints/` apenas **1 print desktop (`1280px+`)**, **1 print mobile (`320px`/`375px`)** por rota e prints extras **somente de modais ou estados com defeito**.
+> **Critério de Captura de Prints:** salve em `prints/` **1 print desktop (`1280px+`)** e **1 print mobile (`320px`/`375px`)** por rota, além de **1 print por modal/drawer inspecionado** (não apenas os com defeito) e prints de estados com falha.
 
 ---
 
@@ -57,11 +57,11 @@ Execute **sequencialmente uma página por vez** (para não corromper sessão aut
 1. **Etapa 2.1 — Coleta Única no Navegador (1 passagem por rota):**
    - Inspecione a tela em desktop (`1280x800`+) e mobile (`320x640` / `375x812`).
    - Clique em cada botão não destrutivo, aba, menu, dropdown, drawer e modal (validando fechamento por `Escape`); teste envio vazio/inválido em formulários.
-   - Capture todos os textos visíveis (labels, empty states, toasts, erros), eventos de console (`pageerror`/warnings), falhas de rede (`4xx`/`5xx`), arquivos de origem da rota e os prints seletivos em `prints/`.
+   - Capture todos os textos visíveis (labels, empty states, toasts, erros), eventos de console (`pageerror`/warnings), falhas de rede (`4xx`/`5xx`), arquivos de origem da rota e os prints da rota e de cada modal/drawer em `prints/`.
 2. **Etapa 2.2 — Painel Paralelo de 3 Papéis Especialistas (`read-only`):**
    Submeta exatamente o **mesmo dossiê coletado** (prints + log de interações + código da rota + `docs/catalogo-reuso.md`) em paralelo aos 3 papéis abaixo (ou **modo enxuto / fallback sequencial** em telas estáticas triviais ou CLIs sem subagentes, aplicando as 3 lentes em sequência):
    - **Papel 1 — Diretor de Design & Anti-AI-Slop (`Distill`):** avalia hierarquia visual, densidade e poluição, clichês genéricos de IA (cards aninhados sem função, gradientes/glows gratuitos, badges decorativos, tipografia sem contraste de peso), uniformidade de espaçamento/primitivos e emite obrigatoriamente a lista **"O que cortar / simplificar (`Distill`)"**.
-   - **Papel 2 — Auditor de QA Funcional & Copy/UX:** verifica botões mortos ou sem função real, modais/abas quebrados, estados vazios/loading/erro ausentes, controles redundantes, falhas de console/rede, textos vagos de IA e violações de linguagem humana (jargão técnico, `null`, `undefined`, `SNAKE_CASE`, `registro`, `payload`).
+   - **Papel 2 — Auditor de QA Funcional, Paridade & Copy/UX:** verifica botões mortos ou sem função real, modais/abas quebrados, estados vazios/loading/erro ausentes, controles redundantes, falhas de console/rede, **violações de Anti-Downgrade/paridade** (dados já retornados pela API omitidos na tela/modal, leituras inline separadas ou *clipping*), textos vagos de IA e violações de linguagem humana (jargão técnico, `null`, `undefined`, `SNAKE_CASE`, `registro`, `payload`).
    - **Papel 3 — Auditor de Segurança de UI & Acessibilidade:** verifica dados sensíveis ou stack traces expostos na tela, ações destrutivas sem modal de confirmação, botões/rotas visíveis indevidamente para o perfil atual, validação client-side vs. borda, overflow horizontal (`320px+`), foco visível, `Escape` em modais e contraste.
 3. **Etapa 2.3 — Fusão & Checkpoint Imediato:**
    - O Orquestrador deduplica achados repetidos, resolve tensões entre papéis (ex.: *Design quer simplificar aviso vs. Segurança exige confirmação explícita*), grava imediatamente `paginas/NN-slug.md`, gera o pacote de redesign pronto da rota via `node scripts/gerar-prompt-ui.mjs --saida .agents/prompts-ui/NN-slug.txt ...` (com orientação da rota + arquivos reais) e marca `[x]` em `01-mapa-de-rotas.md` antes de avançar para a próxima rota.

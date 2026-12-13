@@ -65,8 +65,8 @@ Toda rota ou componente que carrega dados de forma assíncrona DEVE implementar 
   - **Higiene de Console:** Monitoramento via `page.on('pageerror')`, falhando se houver exceções JavaScript não tratadas durante o carregamento da página.
   - **Zero Overflow:** Verificação nos viewports `320x640` (mobile) e `1280x800` (desktop) assegurando ausência de barra de rolagem horizontal (`scrollWidth <= innerWidth`).
 - **Inspeção Visual + Interativa Pré-Gate 2 (Escopo Cirúrgico da Fatia):** Antes de apresentar qualquer fatia `web-ui` ou `/fix` com UI no Gate 2, o agente DEVE abrir apenas as rotas/componentes alterados (priorizando **Chrome/Chromium local** via Playwright MCP/CLI quando disponível, ou driver/subagente nativo do harness) e validar:
-  1. **Visual (anti-AI-slop):** inspecionar renderização/screenshots em desktop (`1280px+`) e mobile (`320px`/`375px`), corrigindo hierarquia, contraste, alinhamento ou estética genérica antes do humano testar;
-  2. **Interatividade real:** clicar nos botões alterados, testar envio vazio/inválido em formulários, abrir/fechar modais (`Escape`), conferir toasts e os 4 estados assíncronos.
+  1. **Visual (anti-AI-slop, clipping e paridade):** capturar e inspecionar screenshots da tela e de **cada modal/drawer alterado** em desktop (`1280px+`) e mobile (`320px`/`375px`), conferindo contra a tabela `Legado → Novo` (quando houver legado), corrigindo hierarquia, contraste, alinhamento, *clipping* e estética genérica antes do Gate 2, e **salvando os prints localmente** em `docs/relatorios/entregas/<fatia>/prints/` (ignorado no Git via `.gitignore`);
+  2. **Interatividade real:** clicar nos botões alterados, testar envio vazio/inválido em formulários, abrir/fechar cada modal (`Escape`), conferir toasts e os 4 estados assíncronos.
   3. **Bloqueio de navegador:** se não conseguir abrir o navegador, declarar com Honestidade Radical e pedir ao usuário para configurar o acesso/MCP ou validar pelo roteiro guiado.
 
 ---
@@ -84,4 +84,10 @@ Toda rota ou componente que carrega dados de forma assíncrona DEVE implementar 
 ## 10. Consumo de Contratos Tipados da API (Fonte Única)
 - **Proibição de Duplicação Manual de DTOs:** Consuma contratos compartilhados (Zod/tRPC/types da fonte única) ou tipos/clientes gerados automaticamente do OpenAPI do servidor (ex.: `openapi-typescript`); nunca mantenha DTOs duplicados à mão em paralelo à API.
 - **Validação Runtime Proporcional vs. *Cast* Cego:** É obrigatório validar em runtime (`safeParse`/equivalente) e proibido usar *cast* cego (`await res.json() as MeuTipo`) em **APIs externas de terceiros, payloads públicos não confiáveis e mutações críticas**. Em **monólitos fullstack tipados** (ex.: Next.js/Remix compartilhando tipos com o servidor no mesmo repositório), permite-se consumir rotas internas com tipos importados da fonte única e fallbacks defensivos sem exigir `safeParse` em todo `GET` simples de UI.
+
+---
+
+## 11. Cláusula Anti-Downgrade em Refatorações e Migrações de UI
+- **Proibição de Perda Silenciosa de Densidade Informacional:** Ao migrar ou refatorar tela/modal existente, é PROIBIDO omitir campos, cálculos auxiliares, badges/escalas semânticas de cores ou detalhes já disponíveis na API ou no legado sem justificativa explícita aprovada no Gate 1 (tabela `Legado → Novo` no `design.md`).
+- **Preservação de Leitura Conjunta Inline:** Controles, prévias e indicadores que no original eram lidos em conjunto na mesma linha (ex.: item + badge de status/rateio) NÃO devem ser separados em blocos distantes nem comprimidos em grades que causem *clipping*.
 {% endif %}
