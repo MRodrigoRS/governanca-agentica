@@ -464,6 +464,18 @@
   4. **Sincronia SemVer `v4.23.0` (`D65`) e Suíte Test-First (`tests/ergonomia-acoes-e-ajuda-contextual.test.mjs`).**
 - **O que FICA DE FORA:** Novos sensores ou bloqueios em `template/scripts/verificar-governanca.mjs`, ou alteração nos artigos pétreos da Constituição além da sincronia de versão.
 
+---
+
+### `[x] Concluído` — `fatia-38-lancador-abrir-sistema-por-dois-cliques`
+- **Depende de:** `fatia-37-ergonomia-acoes-iconografia-e-ajuda-contextual`
+- **Objetivo de Valor:** Eliminar o atrito manual de preparar ambiente, serviços e dependências antes de testar qualquer projeto consumidor, exigindo criação e manutenção contínua de um lançador idempotente por 2 cliques (`abrir-sistema.bat` na raiz; e `abrir-sistema.sh` quando o projeto também usar Linux/macOS) desde a fundação / onboarding Brownfield até cada nova fatia no Gate 2 (`v4.24.0` / `D66`).
+- **Entidades/Contratos Tocados:** `template/.agents/skills/inicializar-stack/SKILL.md` (Passo 6), `template/.agents/skills/mapear-brownfield/SKILL.md` (Passo 4), `template/.agents/skills/ciclo-especificacao/SKILL.md` (§6.5 Gate 2), `template/docs/guia-skills-e-documentos.md`, `package.json`, `template/constitution.md` (cabeçalho), `template/AGENTS.md` (cabeçalho), `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D66`), `README.md`, `CHANGELOG.md`, `tests/lancador-abrir-sistema.test.mjs`.
+- **O que ENTRA:**
+  1. **Criação na Fundação (`inicializar-stack/SKILL.md` Passo 6) e Brownfield (`mapear-brownfield/SKILL.md` Passo 4):** Gerar `abrir-sistema.bat` na raiz do projeto (e `abrir-sistema.sh` apenas se o projeto também usar Linux/macOS), idempotente completo: garantir `.env` (copiando de `.env.example` sem sobrescrever se já existir), subir Docker/banco, instalar dependências se faltarem, rodar migrations + seed idempotente, subir o app/serviços e abrir o navegador quando aplicável, com `pause` em caso de erro.
+  2. **Manutenção Contínua e Gate 2 (`ciclo-especificacao/SKILL.md` §6.5):** Atualizar `abrir-sistema.bat` (e `.sh` se existir) sempre que uma fatia adicionar serviço, porta, migração, seed ou nova dependência, e referenciá-lo no *Roteiro de Teste Prático* do Gate 2.
+  3. **Guia Vivo, SemVer `v4.24.0` (`D66`) e Suíte Test-First (`tests/lancador-abrir-sistema.test.mjs`).**
+- **O que FICA DE FORA:** Gerar um `.bat` genérico fixo dentro de `template/` (cada projeto possui stack, portas e serviços próprios) ou novos sensores em `template/scripts/verificar-governanca.mjs`.
+
 
 
 

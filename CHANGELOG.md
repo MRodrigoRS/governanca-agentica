@@ -1,7 +1,21 @@
-# Changelog — Governança Agêntica (v4.23.0)
+# Changelog — Governança Agêntica (v4.24.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.24.0] - 2026-12-14
+
+### Adicionado
+- **Lançador `abrir-sistema.bat` por Dois Cliques (`fatia-38-lancador-abrir-sistema-por-dois-cliques`, D66):**
+  - Exigência em [inicializar-stack/SKILL.md](template/.agents/skills/inicializar-stack/SKILL.md) (Passo 6) e [mapear-brownfield/SKILL.md](template/.agents/skills/mapear-brownfield/SKILL.md) (Passo 4) para gerar/atualizar `abrir-sistema.bat` na raiz do projeto (e `abrir-sistema.sh` se multi-OS) com preparação idempotente completa (`.env` a partir de `.env.example`, Docker/banco, dependências faltantes, migrations + seed idempotente, inicialização do app/navegador e `pause` em erro).
+  - Nova suíte [lancador-abrir-sistema.test.mjs](tests/lancador-abrir-sistema.test.mjs).
+
+### Alterado
+- **Manutenção Contínua no Gate 2, Guia Vivo e Sincronia `v4.24.0` (`D66`):**
+  - Atualização de [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) (§6.5) para manter `abrir-sistema.bat` atualizado ao adicionar serviço, porta, migração, seed ou dependência e citá-lo no Roteiro de Teste Prático.
+  - Registro em [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) e sincronia SemVer para `4.24.0` em [package.json](package.json), [template/constitution.md](template/constitution.md), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D66`) e [README.md](README.md).
 
 ---
 

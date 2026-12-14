@@ -160,4 +160,5 @@ flowchart LR
 | `entrega-fatia-XX.md` | Artefato da conversa apresentado no **Gate 2** com evidências, roteiro humano e válvulas. | Agente no Gate 2 | Para testar na prática e autorizar o commit final. | Não (artefato de chat) |
 | `exploracao-produto-AAAA-MM-DD.md` | Síntese em 4 quadrantes gerada ao final de uma sessão divergente. | `/explorar` (`/evoluir`) | Para escolher ideias que vão ao radar ou ao `/fatiar`. | Não (artefato de chat) |
 | `scripts/painel-projeto.mjs` / `abrir-painel.bat` | Painel web local ao vivo alimentado pelo Git (commits, `+`/`-` linhas, tokens e alertas `> 350`). | Governança (`copier update`) | Sob demanda via `node scripts/painel-projeto.mjs` ou dois cliques em `abrir-painel.bat`. | Sim |
+| `abrir-sistema.bat` (e `.sh` se multi-OS) | Lançador idempotente por 2 cliques do próprio aplicativo (`.env`, Docker/banco, deps, migrations + seed, app e navegador). | Agente na fundação/Brownfield e mantido no Gate 2 | Sempre que for testar o sistema localmente com dois cliques. | Sim |
 

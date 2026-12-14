@@ -59,6 +59,7 @@ Atualize todos os documentos abaixo substituindo os placeholders genéricos pelo
    npx --yes skills find <tecnologia-da-stack>
    ```
 3. Execute `node scripts/verificar-governanca.mjs` e a suíte de testes atual para registrar a linha de base.
+4. **Lançador por Dois Cliques (`abrir-sistema.bat`):** Verifique se existe um lançador na raiz; caso não exista (ou esteja desatualizado), gere/atualize `abrir-sistema.bat` (e `abrir-sistema.sh` apenas se o projeto também usar Linux/macOS) preparando o ambiente de forma idempotente (`.env` a partir de `.env.example` se faltar, Docker/banco, dependências faltantes, migrations + seed idempotente, app + navegador e `pause` em erro).
 
 ---
 
