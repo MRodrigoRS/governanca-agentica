@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.25.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.25.1 — não edite este bloco; alterações no repositório da governança -->
 # Constituição do Projeto — Governança
 
 > **Papel:** Lei Suprema do repositório. Cláusulas pétreas obrigatórias para agentes de IA e desenvolvedores humanos.
@@ -82,7 +82,7 @@
 
 1. **Reatividade Limpa:** É expressamente proibido forçar atualização de estado com recarregamento completo da página (`location.reload`, `window.location.reload`, `window.location.href`). O estado deve ser puramente reativo e gerenciado pela biblioteca de UI. A violação desta regra bloqueia commits determinísticamente.
 2. **Semântica e Acessibilidade:** Uso obrigatório de elementos HTML semânticos (`<main>`, `<nav>`, `<button>`, `<header>`, `<article>`), atributos `aria-*` onde necessário e labels associados a todos os campos de formulário.
-3. **Alvos de Toque e Clique:** Botões e elementos interativos devem possuir área clicável mínima de 44x44 pixels para garantir usabilidade em dispositivos móveis.
+3. **Alvos de Toque e Clique (Escala Compacta):** Botões e elementos interativos devem seguir proporção compacta e direta por dispositivo (tamanho visual igual à área clicável, sem áreas invisíveis expandidas e com espaçamento adequado entre controles vizinhos): no **desktop/PC** (ponteiro fino), mínimo de **24×24px** em botões apenas com ícone (padrão **28px** de altura em botões secundários/toolbars e **32px** em ações principais); no **mobile** (toque direto), mínimo de **28×28px** em botões apenas com ícone (padrão **32px** de altura em botões inline/filtros e **36px** em ações principais/modais).
 4. **Comportamento do Teclado:** A tecla `Escape` (`Esc`) deve obrigatoriamente fechar modais, gavetas laterais (drawers), menus suspensos e diálogos abertos.
 5. **Tratamento Integral de Estados Assíncronos:** Toda interface que consome dados assíncronos deve implementar explicitamente os 4 estados fundamentais:
    - **Carregando (loading):** Indicador visual claro (skeleton ou spinner).

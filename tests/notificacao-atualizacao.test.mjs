@@ -199,9 +199,9 @@ test('Fatia 39: hook-agente.mjs session-start injeta aviso no início antes do r
   }
 });
 
-test('Fatia 39: sincronia SemVer v4.25.0, docs/arquitetura.md §5 e decisão D67', () => {
+test('Fatia 39: sincronia SemVer v4.25.0+, docs/arquitetura.md §5 e decisão D67', () => {
   const pkg = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '4.25.0');
+  assert.match(pkg.version, /^4\.(?:2[5-9]|[3-9]\d)\.\d+/);
 
   const arq = readFileSync(join(RAIZ, 'docs', 'arquitetura.md'), 'utf8');
   assert.match(arq, /verificar-atualizacao\.mjs/);

@@ -13,7 +13,9 @@ describe('Fatia 37: Ergonomia de Ações, Iconografia e Ajuda Contextual (v4.23.
     assert.match(regra, /menu recolhível/i, 'Deve orientar menu recolhível (...) para ações secundárias');
     assert.match(regra, /ícones vetoriais/i, 'Deve preferir ícones vetoriais em ações clássicas');
     assert.match(regra, /aria-label/i, 'Deve exigir aria-label em botões apenas icônicos');
-    assert.match(regra, /44[x×]44px/i, 'Deve exigir área mínima de 44x44px');
+    assert.match(regra, /24[x×]24px/i, 'Deve exigir mínimo de 24x24px para ícones no PC/desktop');
+    assert.match(regra, /28[x×]28px/i, 'Deve exigir mínimo de 28x28px para ícones no mobile');
+    assert.doesNotMatch(regra, /44[x×]44px/i, 'Não deve mais impor mínimo antigo de 44x44px');
     assert.match(regra, /botão discreto.*\?|botão.*\?.*guia/i, 'Deve orientar botão discreto ? com guia rápido da página');
   });
 

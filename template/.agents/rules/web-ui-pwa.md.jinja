@@ -13,7 +13,7 @@ globs: "**/*.tsx, **/*.jsx, **/*.vue, **/*.svelte, **/*.html, **/*.css, **/manif
 ## 1. Responsividade e Mobile-First (320px a Ultrawide)
 - O layout DEVE ser projetado primeiro para telas móveis (a partir de 320px de largura) e expandir fluidamente via CSS Grid e Flexbox.
 - É terminantemente proibido overflow horizontal acidental em qualquer resolução.
-- Alvos de toque (botões, links, ícones clicáveis) DEVEM ter dimensões mínimas de 44x44px em dispositivos móveis.
+- Alvos de clique e toque DEVEM seguir a escala compacta direta (tamanho visual igual à área clicável, com espaçamento mínimo entre botões vizinhos): no **PC/desktop**, mínimo de **24×24px** em botões apenas com ícone (**28px** de altura em botões secundários/filtros e **32px** em CTAs principais); no **mobile**, mínimo de **28×28px** em botões apenas com ícone (**32px** de altura em botões inline/filtros e **36px** em CTAs principais/modais).
 
 ---
 
@@ -95,6 +95,6 @@ Toda rota ou componente que carrega dados de forma assíncrona DEVE implementar 
 
 ## 12. Ergonomia de Ações, Iconografia e Ajuda Contextual
 - **Hierarquia Compacta de Ações (Sem Botões Empilhados):** Mantenha no máximo **1–2 ações primárias visíveis** por linha, card ou cabeçalho. Agrupe ações relacionadas em *segmented controls* / grupos compactos de botões e recolha ações secundárias (exportar, duplicar, arquivar, excluir) em um **menu recolhível (`...` / dropdown)** para preservar a área útil da tela.
-- **Iconografia Vetorial Acessível em Ações Clássicas:** Para ações clássicas (editar, excluir, fechar, copiar, buscar, filtrar, baixar, expandir), prefira **ícones vetoriais SVG** consistentes do sistema de design em vez de rótulos literais longos ou emojis soltos. Todo botão apenas com ícone DEVE possuir `aria-label` descritivo, tooltip (`title`/componente) e área clicável mínima de **44×44px** em toque.
+- **Iconografia Vetorial Acessível em Ações Clássicas:** Para ações clássicas (editar, excluir, fechar, copiar, buscar, filtrar, baixar, expandir), prefira **ícones vetoriais SVG** consistentes do sistema de design em vez de rótulos literais longos ou emojis soltos. Todo botão apenas com ícone DEVE possuir `aria-label` descritivo, tooltip (`title`/componente) e dimensão mínima direta de **24×24px** no PC/desktop e **28×28px** no mobile (com espaçamento suficiente entre ícones vizinhos).
 - **Tooltips Sob Medida e Ajuda Contextual (`?`):** Forneça tooltips curtos e úteis em botões icônicos, siglas ou métricas com cálculo não óbvio. Em páginas com fluxos ou regras não triviais, inclua um **botão discreto `?`** no cabeçalho abrindo um *popover*/modal curto com guia rápido da tela ("para que serve" e "como usar"), mantendo a interface limpa no uso diário.
 {% endif %}

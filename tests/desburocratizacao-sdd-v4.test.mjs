@@ -436,7 +436,8 @@ test('deve_preservar_constituicao_com_tabela_de_re_mapeamento_e_cartao_de_invari
   // Exemplos preservados
   assert.match(constContent, /obterUsuario/);
   assert.match(constContent, /salvarPedido/);
-  assert.match(constContent, /44x44/);
+  assert.match(constContent, /24[x×]24/);
+  assert.match(constContent, /28[x×]28/);
   assert.match(constContent, /Escape/);
   assert.match(constContent, /whoami/);
   assert.match(constContent, /location\.reload/);

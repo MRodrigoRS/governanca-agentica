@@ -1,7 +1,16 @@
-# Changelog — Governança Agêntica (v4.25.0)
+# Changelog — Governança Agêntica (v4.25.1)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.25.1] - 2026-12-15
+
+### Alterado
+- **Escala Compacta Direta para Botões e Alvos de Clique/Toque (PC e Mobile):**
+  - Substituição do mínimo único de `44×44px` em [template/constitution.md](template/constitution.md) (Artigo 6.3) e [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) (§1 e §12) pela escala compacta direta (tamanho visual igual à área clicável, com espaçamento entre controles vizinhos): **desktop/PC** com mínimo de `24×24px` em ícones (`28px` em botões secundários/toolbars e `32px` em CTAs principais) e **mobile** com mínimo de `28×28px` em ícones (`32px` em botões inline/filtros e `36px` em CTAs principais/modais).
+  - Atualização das asserções correspondentes em [desburocratizacao-sdd-v4.test.mjs](tests/desburocratizacao-sdd-v4.test.mjs), [ergonomia-acoes-e-ajuda-contextual.test.mjs](tests/ergonomia-acoes-e-ajuda-contextual.test.mjs) e [notificacao-atualizacao.test.mjs](tests/notificacao-atualizacao.test.mjs), com sincronia SemVer para `4.25.1` em [package.json](package.json), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) e [README.md](README.md).
 
 ---
 
