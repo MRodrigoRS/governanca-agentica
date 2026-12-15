@@ -113,3 +113,4 @@ Este repositório matriz é *stateless* e não opera banco relacional ou `erDiag
 | **Painel Web Local de Métricas Git** | `template/scripts/painel-projeto.mjs` | Servidor HTTP efêmero local, CLI JSON e atalho Windows `abrir-painel.bat` | `tests/painel-projeto.test.mjs` |
 | **Motor de Métricas & HTML do Painel** | `template/scripts/lib/metricas-git.mjs` | Coleta git log e ls-files, estimativa de tokens e renderizador `template/scripts/lib/painel-html.mjs` | `tests/painel-projeto.test.mjs` |
 | **Gerador de Prompt UI Zero-Tokens** | `template/scripts/gerar-prompt-ui.mjs` | Empacota instruções + código literal de arquivos em `.agents/prompts-ui/<slug>.txt` | `tests/gerar-prompt-ui.test.mjs` |
+| **Verificador de Atualização da Governança** | `template/scripts/lib/verificar-atualizacao.mjs` | Checa novas tags da matriz via `git ls-remote` com cache de 24h em `.git/` para `post-commit` e `SessionStart` | `tests/notificacao-atualizacao.test.mjs` |

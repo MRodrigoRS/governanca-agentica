@@ -18,6 +18,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ehArquivoDeTeste, normalizarCaminho } from './lib/classificar-arquivos.mjs';
 import { formatarTelemetriaMatriz } from './lib/auditar-matriz-requisitos.mjs';
+import { verificarAtualizacaoGovernanca } from './lib/verificar-atualizacao.mjs';
 
 function lerStdin() {
   try {
@@ -196,26 +197,17 @@ function processarPreToolAntigravity() {
   const comando = extrairLinhaComando(payload);
   if (comando) {
     if (ehComandoLeituraEnv(comando)) {
-      console.log(JSON.stringify({
-        decision: 'deny',
-        reason: 'A governança proíbe a leitura direta de arquivos de segredos (.env). Consulte o arquivo .env.example para obter a lista de variáveis esperadas.'
-      }));
+      console.log(JSON.stringify({ decision: 'deny', reason: MSG_BLOQUEIO_ENV }));
       process.exit(0);
     }
 
     if (detectarBypassGit(comando)) {
-      console.log(JSON.stringify({
-        decision: 'deny',
-        reason: 'A governança proíbe terminantemente o uso de --no-verify ou -n para burlar os hooks determinísticos locais (Artigo 11 / D15).'
-      }));
+      console.log(JSON.stringify({ decision: 'deny', reason: 'A governança proíbe terminantemente o uso de --no-verify ou -n para burlar os hooks determinísticos locais (Artigo 11 / D15).' }));
       process.exit(0);
     }
 
     if (detectarComandoSensivelOuDestrutivo(comando)) {
-      console.log(JSON.stringify({
-        decision: 'force_ask',
-        reason: 'A Governança (Artigo 11 / Artigo 7) exige autorização humana explícita antes de realizar commits, pushes, tags, limpezas de árvore ou resets de banco no repositório.'
-      }));
+      console.log(JSON.stringify({ decision: 'force_ask', reason: 'A Governança (Artigo 11 / Artigo 7) exige autorização humana explícita antes de realizar commits, pushes, tags, limpezas de árvore ou resets de banco no repositório.' }));
       process.exit(0);
     }
   }
@@ -237,32 +229,25 @@ function processarPreToolClaude() {
   }
 
   const comando = extrairLinhaComando(payload);
-
   if (comando) {
     if (ehComandoLeituraEnv(comando)) {
-      console.error(
-        'A governança proíbe a leitura direta de arquivos de segredos (.env). Consulte o arquivo .env.example para obter a lista de variáveis esperadas.'
-      );
+      console.error(MSG_BLOQUEIO_ENV);
       process.exit(2);
     }
 
     if (detectarBypassGit(comando)) {
-      console.error(
-        'A governança proíbe terminantemente o uso de --no-verify ou -n para burlar os hooks determinísticos locais (Artigo 11 / D15).'
-      );
+      console.error('A governança proíbe terminantemente o uso de --no-verify ou -n para burlar os hooks determinísticos locais (Artigo 11 / D15).');
       process.exit(2);
     }
 
     if (detectarComandoSensivelOuDestrutivo(comando)) {
-      const resposta = {
+      console.log(JSON.stringify({
         hookSpecificOutput: {
           hookEventName: 'PreToolUse',
           permissionDecision: 'ask',
-          permissionDecisionReason:
-            'A Governança (Artigo 11 / Artigo 7) exige autorização humana explícita antes de realizar commits, pushes, tags, limpezas de árvore ou resets de banco no repositório.',
+          permissionDecisionReason: 'A Governança (Artigo 11 / Artigo 7) exige autorização humana explícita antes de realizar commits, pushes, tags, limpezas de árvore ou resets de banco no repositório.',
         },
-      };
-      console.log(JSON.stringify(resposta));
+      }));
       process.exit(0);
     }
   }
@@ -335,6 +320,16 @@ function obterMensagemSessao(raiz) {
   let mensagemStatus = telemetriaMatriz
     ? `Governança Agêntica Ativa. ${telemetriaMatriz}`
     : 'Governança Agêntica Ativa.';
+
+  try {
+    const atualizacao = verificarAtualizacaoGovernanca(raiz);
+    if (atualizacao.temAtualizacao) {
+      mensagemStatus += ` ${atualizacao.mensagem}`;
+    }
+  } catch {
+    // Falha silenciosa em SessionStart
+  }
+
   let possuiMudancaAtiva = false;
 
   const pastaMudancas = join(raiz, 'openspec', 'changes');

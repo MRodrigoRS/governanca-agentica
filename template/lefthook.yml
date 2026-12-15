@@ -57,3 +57,9 @@ pre-push:
       # Executa suíte poliglota completa (Node, Python, Rust, .NET e Godot 4 GUT com fallback seguro)
       run: node scripts/lib/lefthook-runner.mjs pre-push
       fail_text: "Falha na suíte poliglota de testes antes do push!"
+
+post-commit:
+  commands:
+    verificar-atualizacao-governanca:
+      tags: governanca update
+      run: node scripts/lib/lefthook-runner.mjs post-commit

@@ -476,6 +476,20 @@
   3. **Guia Vivo, SemVer `v4.24.0` (`D66`) e Suíte Test-First (`tests/lancador-abrir-sistema.test.mjs`).**
 - **O que FICA DE FORA:** Gerar um `.bat` genérico fixo dentro de `template/` (cada projeto possui stack, portas e serviços próprios) ou novos sensores em `template/scripts/verificar-governanca.mjs`.
 
+---
+
+### `[x] Concluído` — `fatia-39-notificacao-automatica-atualizacao`
+- **Depende de:** `fatia-38-lancador-abrir-sistema-por-dois-cliques`
+- **Objetivo de Valor:** Notificar automaticamente os repositórios consumidores quando houver uma versão mais recente da Governança Agêntica disponível na matriz, tanto após commits (`post-commit` no Lefthook) quanto ao iniciar sessões de agente (`SessionStart` no `hook-agente.mjs`), sem dependências externas, sem travar fluxos offline e com cache local de 24 horas em `.git/` (`v4.25.0` / `D67`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/verificar-atualizacao.mjs`, `template/scripts/lib/lefthook-runner.mjs`, `template/lefthook.yml`, `template/scripts/hook-agente.mjs`, `docs/arquitetura.md` (§5), `package.json`, `template/constitution.md` (cabeçalho), `template/AGENTS.md` (cabeçalho), `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D67`), `README.md`, `CHANGELOG.md`, `tests/notificacao-atualizacao.test.mjs`.
+- **O que ENTRA:**
+  1. **Módulo Puro `template/scripts/lib/verificar-atualizacao.mjs` (ESM zero-deps):** Lê `_commit` e `_src_path` de `.copier-answers.yml`, normaliza a origem Git (`gh:owner/repo` → `https://github.com/owner/repo.git`, com fallback para a URL oficial da matriz se `_src_path` for caminho local), consulta tags remotas via `git ls-remote --tags` com timeout curto (~2s) e compara versões SemVer (`vX.Y.Z`, tratando sufixos `-N-gHASH` do Copier).
+  2. **Cache Local de 24h em `.git/`:** Armazena `ultimaChecagemMs` e `ultimaTag` em `.git/governanca-update-cache.json` (naturalmente fora do working tree/Git), evitando chamadas de rede em commits/sessões seguidas. Nunca falha ou bloqueia (`exit 0` garantido mesmo offline ou sem `.copier-answers.yml`).
+  3. **Disparo Duplo (`post-commit` + `SessionStart`):** Adiciona hook `post-commit` em `template/lefthook.yml` chamando `node scripts/lib/lefthook-runner.mjs post-commit` (exibindo aviso claro no terminal quando houver versão nova) e injeta o aviso no início de `obterMensagemSessao` em `template/scripts/hook-agente.mjs` (antes do resumo longo para evitar truncamento pelo teto de 600 chars).
+  4. **Sincronia SemVer `v4.25.0` (`D67`), `docs/arquitetura.md §5` e Suíte Test-First (`tests/notificacao-atualizacao.test.mjs`).**
+- **O que FICA DE FORA:** Bloqueio de commit/push (`exit 1`) por versão desatualizada, criação automática de Issues/PRs via GitHub Actions, notificações pop-up de sistema operacional ou novos sensores em `template/scripts/verificar-governanca.mjs`.
+
+
 
 
 

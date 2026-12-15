@@ -1,7 +1,22 @@
-# Changelog — Governança Agêntica (v4.24.0)
+# Changelog — Governança Agêntica (v4.25.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.25.0] - 2026-12-15
+
+### Adicionado
+- **Notificação Automática de Atualização da Governança (`fatia-39-notificacao-automatica-atualizacao`, D67):**
+  - Novo módulo ESM zero-dependências [verificar-atualizacao.mjs](template/scripts/lib/verificar-atualizacao.mjs) que lê `.copier-answers.yml`, consulta a última tag estável da matriz via `git ls-remote --tags` (timeout de 2s e `GIT_TERMINAL_PROMPT=0`) e mantém cache local de 24h em `.git/governanca-update-cache.json` com fallback silencioso offline (`exit 0`).
+  - Novo hook `post-commit` em [template/lefthook.yml](template/lefthook.yml) via [lefthook-runner.mjs](template/scripts/lib/lefthook-runner.mjs) exibindo aviso de nova versão disponível após commits.
+  - Nova suíte [notificacao-atualizacao.test.mjs](tests/notificacao-atualizacao.test.mjs).
+
+### Alterado
+- **Injeção de Aviso no `SessionStart` e Sincronia `v4.25.0` (`D67`):**
+  - Atualização de [hook-agente.mjs](template/scripts/hook-agente.mjs) (`obterMensagemSessao`) para injetar o alerta de atualização logo após `"Governança Agêntica Ativa."` antes do resumo longo, evitando truncamento nos 600 caracteres.
+  - Registro em [docs/arquitetura.md](docs/arquitetura.md) (§5) e sincronia SemVer para `4.25.0` em [package.json](package.json), [template/constitution.md](template/constitution.md), [template/AGENTS.md](template/AGENTS.md), [project.md.jinja](template/openspec/project.md.jinja), [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md), [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) (`D67`) e [README.md](README.md).
 
 ---
 

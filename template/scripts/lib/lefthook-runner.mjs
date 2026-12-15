@@ -118,7 +118,7 @@ function executarPrePush(cwd) {
   }
 }
 
-export function executarAcaoLefthook(acao, cwd = process.cwd()) {
+export async function executarAcaoLefthook(acao, cwd = process.cwd()) {
   switch (acao) {
     case 'skip-gitleaks':
       return comandoDisponivel('gitleaks version', cwd) ? 1 : 0;
@@ -145,6 +145,19 @@ export function executarAcaoLefthook(acao, cwd = process.cwd()) {
       executarPrePush(cwd);
       return 0;
 
+    case 'post-commit': {
+      try {
+        const { verificarAtualizacaoGovernanca } = await import('./verificar-atualizacao.mjs');
+        const res = verificarAtualizacaoGovernanca(cwd);
+        if (res.temAtualizacao) {
+          console.log(`\n[GOVERNANÇA] ℹ️  ${res.mensagem}\n`);
+        }
+      } catch {
+        // Nunca bloqueia post-commit
+      }
+      return 0;
+    }
+
     default:
       console.error(`[LEFTHOOK] Ação desconhecida: '${acao || ''}'.`);
       return 1;
@@ -158,7 +171,7 @@ const ehExecucaoDireta =
 if (ehExecucaoDireta) {
   const acao = process.argv[2];
   try {
-    const codigo = executarAcaoLefthook(acao, process.cwd());
+    const codigo = await executarAcaoLefthook(acao, process.cwd());
     process.exit(codigo);
   } catch (erro) {
     process.exit(erro?.status ?? 1);
