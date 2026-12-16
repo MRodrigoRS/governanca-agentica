@@ -99,14 +99,16 @@ export function auditarRoadmapV4(cwd = process.cwd()) {
     );
   }
 
-  const blocos = conteudo.split(/(?=\n###\s+(?:\[[ x~]\]\s+)?fatia-)/i);
+  const regexCabecalhoFatia = /^###\s+(?:`?\[[ x~]\][^`\n]*`?\s*(?:[—–-]\s*)?)?`?fatia-/i;
+  const blocos = conteudo.split(/(?=\r?\n###\s+(?:`?\[[ x~]\][^`\n]*`?\s*(?:[—–-]\s*)?)?`?fatia-)/i);
   for (const bloco of blocos) {
-    if (!/^\n?###\s+(?:\[[ x~]\]\s+)?fatia-/i.test(bloco)) continue;
-    const nomeBloco = bloco.trim().split('\n')[0].replace(/^###\s+/, '');
+    const blocoLimpo = bloco.trimStart();
+    if (!regexCabecalhoFatia.test(blocoLimpo)) continue;
+    const nomeBloco = blocoLimpo.split(/\r?\n/)[0].replace(/^###\s+/, '');
     const ausentes = [];
     if (!/Depende de/i.test(bloco)) ausentes.push('Depende de');
     if (!/Objetivo/i.test(bloco)) ausentes.push('Objetivo');
-    if (!/ENTRA/i.test(bloco)) ausentes.push('ENTRA');
+    if (!/\bENTRA\b/i.test(bloco)) ausentes.push('ENTRA');
     if (!/FICA DE FORA/i.test(bloco)) ausentes.push('FICA DE FORA');
 
     if (ausentes.length > 0) {
@@ -234,7 +236,7 @@ function auditarDeltaModoV4(cwd, caminhoPasta, nomeMudanca) {
     if (linhas.length < 12) {
       erros.push(`Pilar Tarefas Superficial (D32):\nO arquivo '${nomeMudanca}/tasks.md' tem apenas ${linhas.length} linhas úteis (mínimo exigido: 12).`);
     }
-    const okTestFirst = /(Vermelho|Red|teste falhando|Test-First|TDD)/i.test(cTasks);
+    const okTestFirst = /(Vermelho|\bRed\b|teste falhando|Test-First|\bTDD\b)/i.test(cTasks);
     const okRoteiro = /^##+\s+.*(Roteiro de Valida[çc][ãa]o Pr[áa]tica|Roteiro Pr[áa]tico|Roteiro de Valida[çc][ãa]o|Checklist de Valida[çc][ãa]o|Valida[çc][ãa]o Pr[áa]tica|Valida[çc][ãa]o Manual|Teste Pr[áa]tico|Como Testar|Smoke Check|Manual Verification)/im.test(cTasks);
     if (!okTestFirst || !okRoteiro) {
       erros.push(`Marcações Obrigatórias em Tasks (D32):\nO arquivo '${nomeMudanca}/tasks.md' deve conter tarefas marcadas com Test-First ('Vermelho'/'Red'/'Test-First') e seção de validação prática (ex.: '## Roteiro de Validação Prática' ou '## Checklist de Validação').`);

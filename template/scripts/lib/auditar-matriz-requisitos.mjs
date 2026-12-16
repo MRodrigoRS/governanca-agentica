@@ -11,6 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { obterCaminhosRemovidosOuRenomeadosGit } from './git-diff-helper.mjs';
+import { ehPonteiroDeDisco } from './sensores-indices.mjs';
 
 const MARCADORES_PREGUICA_MATRIZ = [
   '<REQ>',
@@ -41,11 +42,8 @@ function extrairCaminhosEmCrases(texto) {
   return caminhos;
 }
 
-function ehCaminhoArquivoLocal(valor) {
-  if (!valor) return false;
-  if (/^@[a-z0-9_.-]+\/[a-z0-9_.-]+/i.test(valor)) return false;
-  if (/^https?:\/\//i.test(valor)) return false;
-  return valor.includes('/') || valor.includes('.');
+function ehCaminhoArquivoLocal(valor, cwd = null) {
+  return ehPonteiroDeDisco(valor, { cwd });
 }
 
 function ehLinhaGuiaTemplate(colunas) {
@@ -211,7 +209,7 @@ export function auditarMatrizRequisitos({
     }
 
     if (reg.statusLimpo === '[x] Entregue') {
-      const provas = extrairCaminhosEmCrases(reg.provaReal).filter(ehCaminhoArquivoLocal);
+      const provas = extrairCaminhosEmCrases(reg.provaReal).filter((v) => ehCaminhoArquivoLocal(v, cwd));
       if (provas.length === 0) {
         reportar(
           `Linha ${reg.linha} (${reg.idLimpo}): Status '[x] Entregue' exige pelo menos 1 caminho real entre crases na coluna 'Prova Real' (ex.: \`tests/...\`).`

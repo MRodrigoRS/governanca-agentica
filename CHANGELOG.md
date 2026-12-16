@@ -12,6 +12,10 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - [git-diff-helper.mjs](template/scripts/lib/git-diff-helper.mjs) passou a usar `execFileSync('git', ['-c', 'core.quotePath=false', ...])` (eliminando escape octal em acentos PT-BR e expansão de `$id` no shell Linux) e a expor `arquivoAnterior` em renomeações (`R...`).
   - [sensores-indices.mjs](template/scripts/lib/sensores-indices.mjs) passou a comparar `arquivoAnterior` em `git mv` (fechando o falso negativo em `docs/catalogo-reuso.md` e `docs/arquitetura.md §5`) e a ignorar MIME types (`application/json`), datas (`DD/MM/AAAA`) e rotas/comandos iniciados por `/` (`/api/saude`) em `ehPonteiroDeDisco`.
   - Nova suíte [fix-sensores-indices-e-git-diff.test.mjs](tests/fix-sensores-indices-e-git-diff.test.mjs).
+- **Auditoria de `tasks.md` (`\bRed\b`), Roadmap com Crases e `Prova Real` na Matriz:**
+  - [auditar-openspec.mjs](template/scripts/lib/auditar-openspec.mjs) passou a exigir fronteira de palavra em `\bRed\b`/`\bTDD\b` (impedindo palavras como `rede`/`redesign`/`reduzir` de burlarem Test-First), a reconhecer cabeçalhos ``### `[x] ...` — `fatia-XX` `` e a validar `\bENTRA\b` no roadmap.
+  - [auditar-matriz-requisitos.mjs](template/scripts/lib/auditar-matriz-requisitos.mjs) passou a reutilizar `ehPonteiroDeDisco` na coluna `Prova Real`, eliminando falsos positivos com SemVer (`v4.3.0`), expressões (`res.status`), MIME types e rotas `/...`.
+  - Nova suíte [fix-auditar-openspec-e-matriz.test.mjs](tests/fix-auditar-openspec-e-matriz.test.mjs).
 
 ---
 
