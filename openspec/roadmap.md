@@ -489,6 +489,21 @@
   4. **Sincronia SemVer `v4.25.0` (`D67`), `docs/arquitetura.md §5` e Suíte Test-First (`tests/notificacao-atualizacao.test.mjs`).**
 - **O que FICA DE FORA:** Bloqueio de commit/push (`exit 1`) por versão desatualizada, criação automática de Issues/PRs via GitHub Actions, notificações pop-up de sistema operacional ou novos sensores em `template/scripts/verificar-governanca.mjs`.
 
+---
+
+### `[x] Concluído` — `fatia-40-blindagem-hooks-sensores-e-ci-pr`
+- **Depende de:** `fatia-39-notificacao-automatica-atualizacao`
+- **Objetivo de Valor:** Fechar os furos reais de enforcement determinístico no `hook-agente.mjs`, nos sensores de código/cerimônia e no CI de Pull Requests, garantindo que regras constitucionais críticas (`.env*`, `--no-verify`, PRs, anti-mock, Via 2 e `copier update`) tenham bloqueio efetivo e testado (`v4.26.0` / `D68`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/hook-guards.mjs`, `template/scripts/hook-agente.mjs`, `template/scripts/verificar-governanca.mjs`, `template/scripts/lib/classificar-cerimonia.mjs`, `template/scripts/lib/sensores-codigo.mjs`, `template/.agents/hooks.json`, `.agents/hooks.json`, `template/.github/workflows/ci.yml`, `.github/workflows/ci.yml`, `copier.yml`, `package.json`, `template/constitution.md`, `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D68`), `README.md`, `docs/arquitetura.md`, `AGENTS.md`, `CHANGELOG.md`, `tests/blindagem-hooks-e-sensores.test.mjs`, `tests/copier-e2e-e-consistencia.test.mjs`.
+- **O que ENTRA:**
+  1. **Blindagem de `hook-guards.mjs`:** endurecer `ehComandoLeituraEnv` (`".env"`, `.env.*`, flags intermediárias e leitores `less`/`grep`/`sed`), `detectarBypassGit` (`git -C/-c`, `git.exe`, `LEFTHOOK=0`, segmentação por `;`/`&&`/`||`/`|` sem falso positivo em `git log -n` posterior) e `detectarComandoSensivelOuDestrutivo`.
+  2. **Ciclo de Vida Completo em `hook-agente.mjs` e `hooks.json`:** validar mutações de conteúdo em `PreToolUse` (Antigravity + Claude Code) com matchers completos (`write_to_file`, `replace_file_content`, `multi_replace_file_content`, `Write`, `Edit`, `Bash`), conectar `PostToolUse`, adicionar `PreCompact` (persistência automática de `.agents/handoff.md`) e corrigir resolução de caminho em `.agents/hooks.json` da raiz.
+  3. **Fechamento de Bypass na Via 2 (`classificar-cerimonia.mjs` + `verificar-governanca.mjs`):** recusar pasta vazia em `openspec/changes/` como delta ativo, auditar delta em commits só de banco/manifestos e auditar `subpastasArchiveStaged` mesmo quando coexistir pasta ativa em `openspec/changes/`.
+  4. **Expansão dos Sensores Estáticos (`sensores-codigo.mjs`):** ampliar detecção de `location.reload` / `location.assign` / `location.replace` para `.ts`/`.js`, adicionar `{ only: true }` (`node:test`) e expandir Anti-Mock de Banco para `session`, `node:test` (`mock.method`/`mock.module`), `sinon`, `typeorm`, `sequelize`, `knex`, `mongoose` e `supabase`.
+  5. **Validação Real de Pull Requests no CI (`template/.github/workflows/ci.yml` + `.github/workflows/ci.yml`):** fazer checkout do `head.sha` em `pull_request` para validar commits reais da branch (sem bypass do commit sintético `Merge <sha> into <sha>`) e adicionar `validar-commit-msg.mjs` + `openspec validate` ao CI da matriz.
+  6. **Proteção de `.mcp.json` no Copier + Teste E2E de `copier update` + SemVer `v4.26.0` (`D68`):** incluir `.mcp.json` em `_skip_if_exists` no `copier.yml`, validar preservação em 3-way merge no `tests/copier-e2e-e-consistencia.test.mjs` e sincronizar `v4.26.0` / `D68`.
+- **O que FICA DE FORA:** Geradores de wrappers proprietários por IDE (proibidos por D40), linters arquiteturais de camadas, *worktrees*, contratos de auditorias (`fatia-41`) e enxugamento de `AGENTS.md`/`constitution.md`/OpenSpec v2 (`fatia-42`).
+
 
 
 

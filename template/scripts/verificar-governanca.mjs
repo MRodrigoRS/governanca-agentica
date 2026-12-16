@@ -158,20 +158,24 @@ function auditarEscalonamentoEDeltas({
     return;
   }
 
-  if (arquivosProducao.length > 0 && (possuiMudancaAtiva || possuiMudancaArquivadaStaged)) {
+  const exigeAuditoriaDelta =
+    arquivosProducao.length > 0 || arquivosBanco.length > 0 || arquivosManifesto.length > 0;
+
+  if (exigeAuditoriaDelta && (possuiMudancaAtiva || possuiMudancaArquivadaStaged)) {
     const errosDelta = [];
     if (possuiMudancaAtiva) {
       for (const mudanca of mudancasAtivas) {
         errosDelta.push(...auditarPastaMudancaOpenSpec(cwd, join(cwd, 'openspec', 'changes', mudanca), mudanca));
       }
-    } else {
+    }
+    if (possuiMudancaArquivadaStaged) {
       const pastaBase = join(cwd, 'openspec', 'changes', 'archive');
       if (existsSync(pastaBase)) {
         if (subpastasArchiveStaged.size > 0) {
           for (const sub of subpastasArchiveStaged) {
             errosDelta.push(...auditarPastaMudancaOpenSpec(cwd, join(pastaBase, sub), sub));
           }
-        } else {
+        } else if (!possuiMudancaAtiva) {
           const entradas = readdirSync(pastaBase).filter((e) => !e.startsWith('.'));
           if (entradas.length > 0) {
             const maisRecente = entradas[entradas.length - 1];

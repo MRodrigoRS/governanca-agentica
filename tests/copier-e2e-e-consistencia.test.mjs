@@ -156,3 +156,68 @@ test('template sem referencias legadas v2/v3/.claude e adaptado a stacks nao-tra
   const changelogRaiz = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
   assert.match(changelogRaiz, new RegExp(`## \\[${pkg.version.replace(/\./g, '\\.')}\\]`), `CHANGELOG.md deve conter seção [${pkg.version}]`);
 });
+
+test('copier E2E update: protege .mcp.json em _skip_if_exists e preserva customizações locais no 3-way merge', () => {
+  const copierYml = readFileSync(join(raiz, 'copier.yml'), 'utf8');
+  assert.match(copierYml, /-\s*["']\.mcp\.json["']/, 'copier.yml deve listar .mcp.json em _skip_if_exists');
+
+  const templateClone = criarTempDir('test-copier-src');
+  const destino = criarTempDir('test-copier-update');
+  try {
+    // Clona a matriz em repo temporário e aplica o copier.yml atual para testar 3-way merge real (v1 -> v2)
+    execSync(`git clone --quiet "${raiz}" "${templateClone}"`, { cwd: raiz, stdio: 'ignore' });
+    execSync('git config user.email "matriz@exemplo.com"', { cwd: templateClone, stdio: 'ignore' });
+    execSync('git config user.name "Matriz"', { cwd: templateClone, stdio: 'ignore' });
+    writeFileSync(join(templateClone, 'copier.yml'), copierYml, 'utf8');
+    execSync('git add copier.yml', { cwd: templateClone, stdio: 'ignore' });
+    try {
+      execSync('git commit -m "chore(template): aplica copier.yml atual"', { cwd: templateClone, stdio: 'ignore' });
+    } catch {}
+    execSync('git tag -f v4.99.0', { cwd: templateClone, stdio: 'ignore' });
+
+    execSync(`uvx copier copy --quiet --defaults --vcs-ref=v4.99.0 "${templateClone}" "${destino}"`, {
+      cwd: raiz,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+
+    execSync('git init', { cwd: destino, stdio: 'ignore' });
+    execSync('git config user.email "test@exemplo.com"', { cwd: destino, stdio: 'ignore' });
+    execSync('git config user.name "Tester"', { cwd: destino, stdio: 'ignore' });
+    execSync('git add .', { cwd: destino, stdio: 'ignore' });
+    execSync('git commit -m "chore(fundacao): gera projeto inicial"', { cwd: destino, stdio: 'ignore' });
+
+    // Customiza .mcp.json e openspec/roadmap.md no projeto consumidor
+    const mcpPath = join(destino, '.mcp.json');
+    const mcpCustom = JSON.parse(readFileSync(mcpPath, 'utf8'));
+    mcpCustom.mcpServers.meuServidorCustom = { command: 'npx', args: ['-y', 'meu-mcp'] };
+    writeFileSync(mcpPath, JSON.stringify(mcpCustom, null, 2) + '\n', 'utf8');
+
+    const roadmapPath = join(destino, 'openspec', 'roadmap.md');
+    writeFileSync(roadmapPath, readFileSync(roadmapPath, 'utf8') + '\n<!-- custom-consumidor-ok -->\n', 'utf8');
+
+    execSync('git add .', { cwd: destino, stdio: 'ignore' });
+    execSync('git commit -m "chore(mcp): customiza servidor mcp e roadmap"', { cwd: destino, stdio: 'ignore' });
+
+    // Publica nova versão v4.99.1 no template temporário e atualiza via copier update
+    const docAtual = readFileSync(join(templateClone, 'template', 'docs', 'particularidades.md'), 'utf8');
+    writeFileSync(join(templateClone, 'template', 'docs', 'particularidades.md'), docAtual + '\n<!-- update-v2 -->\n', 'utf8');
+    execSync('git add .', { cwd: templateClone, stdio: 'ignore' });
+    execSync('git commit -m "docs: publica versao de teste v4.99.1"', { cwd: templateClone, stdio: 'ignore' });
+    execSync('git tag -f v4.99.1', { cwd: templateClone, stdio: 'ignore' });
+
+    execSync('uvx copier update --quiet --defaults --vcs-ref=v4.99.1 --skip-answered', {
+      cwd: destino,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+
+    const mcpDepois = JSON.parse(readFileSync(mcpPath, 'utf8'));
+    assert.ok(mcpDepois.mcpServers.meuServidorCustom, 'copier update deve preservar servidor customizado em .mcp.json');
+    const roadmapDepois = readFileSync(roadmapPath, 'utf8');
+    assert.ok(roadmapDepois.includes('custom-consumidor-ok'), 'copier update deve preservar openspec/roadmap.md customizado');
+  } finally {
+    try { rmSync(destino, { recursive: true, force: true }); } catch {}
+    try { rmSync(templateClone, { recursive: true, force: true }); } catch {}
+  }
+});

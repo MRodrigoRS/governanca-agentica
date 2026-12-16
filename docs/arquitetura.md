@@ -1,6 +1,6 @@
 # Arquitetura do Sistema — Repositório Matriz (`governanca-agentica`)
 
-> **Papel:** Documentação viva da arquitetura do protocolo **Governança v4.25.1**, seus fluxos de distribuição via Copier, módulos determinísticos em Node.js ESM e mapa físico real do repositório matriz.
+> **Papel:** Documentação viva da arquitetura do protocolo **Governança v4.26.0**, seus fluxos de distribuição via Copier, módulos determinísticos em Node.js ESM e mapa físico real do repositório matriz.
 > **Nota sobre Banco de Dados:** Este repositório (`cli-biblioteca`) não possui banco de dados nem tabelas persistentes; o estado vivo reside em arquivos versionados (`openspec/`, `CHANGELOG.md`, `00_INDICE_E_DECISOES.md`).
 
 ---
@@ -28,7 +28,7 @@ flowchart TD
     Humano -->|Define decisões e aprova Gates| Matriz
     Agente -->|Lê AGENTS.md e executa specs| Matriz
     Matriz -->|Distribui template/| Copier
-    Copier -->|Injeta e atualiza v4.25.1| Consumidor
+    Copier -->|Injeta e atualiza v4.26.0| Consumidor
     Matriz -->|Sincroniza issues e Project Updates| Linear
     Matriz -->|Valida testes, --ci e Copier| Actions
 ```

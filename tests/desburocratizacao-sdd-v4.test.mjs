@@ -64,6 +64,8 @@ test('deve_validar_vinculo_via_roadmap_md_e_exigir_pilares_por_cabecalho', () =>
   try {
     mkdirSync(join(repo.dir, 'openspec', 'changes', 'archive', '2026-10-01-fatia-01'), { recursive: true });
     writeFileSync(join(repo.dir, 'openspec', 'changes', 'archive', '2026-10-01-fatia-01', 'proposal.md'), '# Base\n', 'utf8');
+    execSync('git add openspec/changes/archive/2026-10-01-fatia-01/proposal.md', { cwd: repo.dir, stdio: 'ignore' });
+    execSync('git commit -m "chore(base): registra archive historico da fatia 01"', { cwd: repo.dir, stdio: 'ignore' });
     writeFileSync(join(repo.dir, 'CHANGELOG.md'), '# Changelog\n## [Não publicado]\n### Adicionado\n- Pagamentos\n', 'utf8');
     writeFileSync(join(repo.dir, 'openspec', 'roadmap.md'), `# Roadmap
 ## 1. Invariantes Globais do Gate 0

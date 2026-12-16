@@ -20,11 +20,15 @@ import { formatarTelemetriaMatriz } from './lib/auditar-matriz-requisitos.mjs';
 import { verificarAtualizacaoGovernanca } from './lib/verificar-atualizacao.mjs';
 import {
   FERRAMENTAS_LEITURA,
+  FERRAMENTAS_MUTACAO,
   MSG_BLOQUEIO_ENV,
   detectarBypassGit,
   detectarComandoSensivelOuDestrutivo,
   ehComandoLeituraEnv,
   ehLeituraDeEnv,
+  extrairCaminhoMutacao,
+  extrairConteudoMutacao,
+  persistirHandoffPreCompact,
   validarMutacaoConteudoArquivo,
 } from './lib/hook-guards.mjs';
 
@@ -86,9 +90,9 @@ function processarPreToolAntigravity() {
     }
   }
 
-  if (nomeFerramenta === 'write_file' || nomeFerramenta === 'edit_file') {
-    const caminho = args.Path || args.path || args.file_path || '';
-    const conteudo = args.Content || args.Replacement || '';
+  if (FERRAMENTAS_MUTACAO.has(nomeFerramenta)) {
+    const caminho = extrairCaminhoMutacao(args);
+    const conteudo = extrairConteudoMutacao(args);
     const erroMutacao = validarMutacaoConteudoArquivo(caminho, conteudo);
     if (erroMutacao) {
       console.log(JSON.stringify({ decision: 'deny', reason: erroMutacao }));
@@ -123,9 +127,19 @@ function processarPreToolClaude() {
   const args = payload?.tool_input || {};
 
   if (FERRAMENTAS_LEITURA.has(nomeFerramenta)) {
-    const caminho = args.file_path || args.AbsolutePath || args.path || args.Path || '';
+    const caminho = extrairCaminhoMutacao(args);
     if (ehLeituraDeEnv(caminho)) {
       console.error(MSG_BLOQUEIO_ENV);
+      process.exit(2);
+    }
+  }
+
+  if (FERRAMENTAS_MUTACAO.has(nomeFerramenta)) {
+    const caminho = extrairCaminhoMutacao(args);
+    const conteudo = extrairConteudoMutacao(args);
+    const erroMutacao = validarMutacaoConteudoArquivo(caminho, conteudo);
+    if (erroMutacao) {
+      console.error(erroMutacao);
       process.exit(2);
     }
   }
@@ -316,6 +330,12 @@ function processarSessionStartClaude() {
   process.exit(0);
 }
 
+function processarPreCompact() {
+  persistirHandoffPreCompact(obterRaizProjeto(payload));
+  console.log(JSON.stringify({}));
+  process.exit(0);
+}
+
 switch (subcomando) {
   case 'pre-tool':
     processarPreToolAntigravity();
@@ -325,6 +345,9 @@ switch (subcomando) {
     break;
   case 'post-tool-claude':
     processarPostToolClaude();
+    break;
+  case 'pre-compact':
+    processarPreCompact();
     break;
   case 'session-start':
     processarSessionStart();

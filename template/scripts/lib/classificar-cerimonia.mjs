@@ -160,7 +160,9 @@ export function validarCerimoniaNoCommit(cwd, tipo, escopo, descricao, { modoCi 
     try {
       temDeltaAtivo = readdirSync(pastaChanges).some((e) => {
         if (e === 'archive' || e.startsWith('.')) return false;
-        return statSync(join(pastaChanges, e)).isDirectory();
+        const dirMudanca = join(pastaChanges, e);
+        if (!statSync(dirMudanca).isDirectory()) return false;
+        return existsSync(join(dirMudanca, 'proposal.md')) || existsSync(join(dirMudanca, 'tasks.md'));
       });
     } catch {}
   }

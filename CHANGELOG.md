@@ -1,11 +1,20 @@
-# Changelog — Governança Agêntica (v4.25.1)
+# Changelog — Governança Agêntica (v4.26.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
 
-## [Não publicado]
+## [4.26.0] - 2026-12-16
+
+### Adicionado
+- **Blindagem de Hooks, Sensores, CI de PRs e `copier update` (`fatia-40-blindagem-hooks-sensores-e-ci-pr`, D68):**
+  - Endurecimento de [hook-guards.mjs](template/scripts/lib/hook-guards.mjs) com segmentação de comandos shell (`;`, `&&`, `||`, `|`), bloqueio de `.env*` com aspas/variantes/flags/leitores (`less`, `grep`, `sed`, `awk`, `bat`), bloqueio de bypass Git (`git -C/-c`, `git.exe`, `LEFTHOOK=0`) sem falso positivo em `git log -n` posterior, `FERRAMENTAS_MUTACAO`, `extrairConteudoMutacao` e `persistirHandoffPreCompact`.
+  - Ciclo de vida completo em [hook-agente.mjs](template/scripts/hook-agente.mjs), [template/.agents/hooks.json](template/.agents/hooks.json) e [.agents/hooks.json](.agents/hooks.json): validação de mutações em `PreToolUse` (Antigravity e Claude Code), `PostToolUse`, `PreCompact` (persistência automática de `.agents/handoff.md`) e resolução portátil de caminho na raiz.
+  - Fechamento de bypasses da Via 2 em [classificar-cerimonia.mjs](template/scripts/lib/classificar-cerimonia.mjs) (pasta vazia em `openspec/changes/` não aprova Via 2) e [verificar-governanca.mjs](template/scripts/verificar-governanca.mjs) (auditoria de delta em commits só de banco/manifestos e auditoria simultânea de `archive/` + pasta ativa).
+  - Expansão de [sensores-codigo.mjs](template/scripts/lib/sensores-codigo.mjs) para `location.reload`/`assign`/`replace` em `.ts`/`.js`, `{ only: true }` (`node:test`) e Anti-Mock de Banco para `session`, `node:test` (`mock.method`/`mock.module`), `sinon`, `typeorm`, `sequelize`, `knex`, `mongoose` e `supabase`.
+  - Validação real de Pull Requests em [template/.github/workflows/ci.yml](template/.github/workflows/ci.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml) (`ref: ${{ github.event.pull_request.head.sha }}`), além de `validar-commit-msg.mjs` e `openspec validate` no CI da matriz.
+  - Proteção de `.mcp.json` em `_skip_if_exists` no [copier.yml](copier.yml), teste E2E de `copier update` em [copier-e2e-e-consistencia.test.mjs](tests/copier-e2e-e-consistencia.test.mjs) e nova suíte [blindagem-hooks-e-sensores.test.mjs](tests/blindagem-hooks-e-sensores.test.mjs).
 
 ### Corrigido
 - **Sensor Anti-Apodrecimento com `git mv`, Git UTF-8/`$id` e Falsos Positivos de Ponteiro:**

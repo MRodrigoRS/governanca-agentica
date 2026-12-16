@@ -81,17 +81,22 @@ export function ehArquivoIsentoDeTetoMonolito(arquivo) {
 
 export function verificarLocationReload(cwd, listaArquivos, modoCi = false) {
   const erros = [];
-  for (const arq of listaArquivos.filter(ehArquivoDeFrontend)) {
+  const candidatos = listaArquivos.filter((arq) => {
+    if (ehArquivoDeFrontend(arq)) return true;
+    const min = (arq || '').toLowerCase().replace(/\\/g, '/');
+    if (min.startsWith('template/scripts/') || min.startsWith('scripts/')) return false;
+    return ehArquivoDeProducao(arq) && (min.endsWith('.ts') || min.endsWith('.js'));
+  });
+  for (const arq of candidatos) {
     const conteudo = lerConteudoAlvo(cwd, arq, modoCi);
     if (!conteudo) continue;
     if (
-      conteudo.includes('location.reload(') ||
-      conteudo.includes('window.location.reload(') ||
+      /\b(?:window\.)?location\.(?:reload|assign|replace)\s*\(/.test(conteudo) ||
       conteudo.includes('window.location.href =')
     ) {
       erros.push(
         `Violação de Padrões Frontend (Artigo 6 — Reatividade Limpa):\n` +
-        `O arquivo '${arq}' contém recarregamento forçado de página ('location.reload' ou 'window.location.href').\n` +
+        `O arquivo '${arq}' contém recarregamento forçado de página ('location.reload', 'location.assign', 'location.replace' ou 'window.location.href').\n` +
         `A interface deve ser reativa, gerenciada pelo estado da biblioteca/framework de UI.\n\n` +
         `-> Solução: Atualize o estado reativo ou cache de dados sem forçar refresh da página inteira.`
       );
@@ -108,9 +113,10 @@ export function verificarIntegridadeDeTestes(cwd, listaArquivos, modoCi = false)
     'pytest.raises', 't.Error', 't.Fatal', 't.Run',
   ];
   const padroesMockBanco = [
-    /(?:vi|jest)\.mock\(\s*['"][^'"]*(?:prisma|drizzle|\/db\b|database|repositorio|repository)['"]/i,
-    /(?:vi|jest)\.spyOn\(\s*(?:prisma|db|database|repositorio|repository)\b/i,
-    /\b(?:prisma|db)\.[a-zA-Z0-9_$]+\.(?:find|create|update|delete|upsert|execute|query)[a-zA-Z0-9_$]*\s*=\s*(?:vi|jest)\.fn\(/i,
+    /(?:vi|jest)\.mock\(\s*['"][^'"]*(?:prisma|drizzle|typeorm|sequelize|knex|mongoose|supabase|\/db\b|database|repositorio|repository)['"]/i,
+    /(?:vi|jest)\.spyOn\(\s*(?:prisma|db|database|session|supabase|repositorio|repository)\b/i,
+    /(?:mock\.method|mock\.module|sinon\.(?:stub|mock|spy))\(\s*(?:['"][^'"]*(?:prisma|drizzle|typeorm|sequelize|knex|mongoose|supabase|\/db\b|database|repositorio|repository)['"]|(?:prisma|db|database|session|supabase|repositorio|repository)\b)/i,
+    /\b(?:prisma|db|session|supabase)\.[a-zA-Z0-9_$]+\.(?:find|create|update|delete|upsert|execute|query|from)[a-zA-Z0-9_$]*\s*=\s*(?:vi|jest)\.fn\(/i,
     /(?:@patch|mock\.patch(?:\.object)?)\(\s*['"][^'"]*(?:\bdb\b|database|db_session|SessionLocal|AsyncSession|sqlalchemy|prisma|repositorio|repository)/i,
   ];
 
@@ -118,7 +124,12 @@ export function verificarIntegridadeDeTestes(cwd, listaArquivos, modoCi = false)
     const conteudo = lerConteudoAlvo(cwd, arq, modoCi);
     if (!conteudo) continue;
 
-    if (conteudo.includes('.only(') || conteudo.includes('.only`') || conteudo.includes('@unittest.skip')) {
+    if (
+      conteudo.includes('.only(') ||
+      conteudo.includes('.only`') ||
+      conteudo.includes('@unittest.skip') ||
+      /\{\s*only\s*:\s*true\s*\}/.test(conteudo)
+    ) {
       erros.push(
         `Foco Exclusivo Esquecido em Arquivo de Teste (Artigo 2 — Test-First):\n` +
         `O arquivo de teste '${arq}' contém marcador de foco exclusivo ('.only(').\n` +

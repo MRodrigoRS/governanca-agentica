@@ -25,9 +25,10 @@ jobs:
     name: Validação de Governança e Specs
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout com diff anterior
+      - name: Checkout com diff anterior (commit real em PRs)
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
 
       - name: Configurar Node.js

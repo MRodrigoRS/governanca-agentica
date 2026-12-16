@@ -11,9 +11,10 @@ jobs:
     name: Verificação, Testes Unitários e Validação Copier
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout (commit real em PRs)
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
 
       - name: Configurar Node.js
@@ -49,6 +50,15 @@ jobs:
       - name: Executar bateria de testes unitários da Governança
         run: |
           npm test
+
+      - name: Validar Mensagem de Commit (Conventional Commits PT-BR)
+        run: |
+          git log -1 --pretty=%B > /tmp/ultimo-commit.txt
+          node template/scripts/validar-commit-msg.mjs /tmp/ultimo-commit.txt
+
+      - name: Validar OpenSpec
+        run: |
+          npx --yes @fission-ai/openspec validate --all --no-interactive
 
       - name: Auditoria determinística da Governança (Dogfooding)
         run: |
