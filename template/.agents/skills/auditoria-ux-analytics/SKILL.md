@@ -7,6 +7,8 @@ description: Configura sob demanda ferramentas gratuitas de heatmap e behavioral
 
 Esta skill orienta a integração opcional e leve de **heatmaps, gravações de sessão e auditoria de UX/CRO** em projetos Web/SaaS, sem adicionar peso, scripts ou servidores MCP por padrão quando o projeto não precisa.
 
+> **CONGELAMENTO DURANTE A AUDITORIA:** Durante a coleta de sinais e análise de fricção, não edite código de produção. Primeiro persista o parecer estruturado com evidências em disco e aguarde aprovação humana antes de rotear correções.
+
 ---
 
 ## 1. Quando Acionar (e Quando Evitar)
@@ -47,4 +49,5 @@ Antes de ativar qualquer script em `<head>` ou SDK no front-end:
    - Queda acentuada (*drop-off*) em etapas de formulário ou checkout;
    - CTAs principais ignorados ou abaixo da dobra (*below the fold*).
 2. **Mapear para o código-fonte:** localize os componentes exatos (`src/`, `app/`, `components/`) ligados às rotas/seletores com maior fricção.
-3. **Propor melhorias via Gate 1:** liste ajustes objetivos (hierarquia visual, feedback de loading/erro, redução de campos, reutilização de primitivos de `docs/catalogo-reuso.md`) e aguarde aprovação humana (`/fix` ou nova fatia) antes de editar código.
+3. **Persistir relatório em disco:** grave o diagnóstico consolidado em `docs/relatorios/auditoria-ux/<AAAA-MM-DD>/00-resumo-executivo.md` (contendo sinais observados, rotas/componentes afetados, severidade e proposta de ajustes), habilitando ingestão direta por `/planejar-auditoria`.
+4. **Propor melhorias proporcionalmente:** encaminhe os ajustes aprovados pela via adequada (`Via 1b` para copy/estilo puro, `Via 1a /fix` para correção pontual com teste, `Via 1.5` para refatoração estrutural em > 3 arquivos, `Via 2` para nova capacidade/fluxo ou consolidação em lote via `/planejar-auditoria`).

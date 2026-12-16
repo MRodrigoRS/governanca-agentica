@@ -14,7 +14,7 @@ Esta skill atua como ponte oficial entre os **diagnósticos em `docs/relatorios/
 ## Passo 1 — Descoberta & Leitura em 2 Camadas (Anti-Context-Rot)
 
 1. Liste as pastas existentes em `docs/relatorios/vistoria-ui/` (e `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/`), selecionando a rodada mais recente de cada tipo (ou a pasta indicada pelo humano).
-2. **Camada 1 (Entrada Enxuta):** Leia primeiro apenas os arquivos de síntese (`00-resumo-executivo.md`, `00-parecer-consolidado.md` e `01-mapa-de-rotas.md` quando houver). **Não carregue** todos os arquivos de página ou anexos no contexto principal de uma vez.
+2. **Camada 1 (Entrada Enxuta):** Leia primeiro apenas os arquivos de síntese (`00-resumo-executivo.md` nas 4 pastas de auditoria e `01-mapa-de-rotas.md` quando houver; leia `00-parecer-consolidado.md` apenas se o humano apontar explicitamente `docs/relatorios/revisao-conhecimento/`). **Não carregue** todos os arquivos de página ou anexos no contexto principal de uma vez.
 3. **Camada 2 (Sob Demanda):** Caso haja dúvidas sobre um achado específico, carregue apenas o arquivo de detalhe correspondente (`paginas/NN-slug.md`, `01-mapa-de-navegacao.md`, `03-fluxos-e-relatorios.md`, `04-inventario-de-dados.md`, etc.).
 
 ---

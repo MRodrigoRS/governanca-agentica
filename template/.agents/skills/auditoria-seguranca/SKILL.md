@@ -44,11 +44,12 @@ Quando o humano pedir auditoria de um fluxo pontual (ex.: *"audite só o checkou
 
 ---
 
-## 2. Emissão do Relatório de Auditoria (`auditoria-seguranca.md`)
+## 2. Emissão e Persistência do Relatório de Auditoria
 
-Consolide os achados dos subagentes (#27) sem alterar código de produção ainda:
-- **Em harnesses com artefatos nativos (ex.: Antigravity):** emita o relatório completo no artefato `auditoria-seguranca.md` e limite a resposta no chat a ≤ 20 linhas com o link do artefato e a proposta de roteamento.
-- **Em harnesses CLI:** apresente resumo conciso com os achados críticos e o roteamento sugerido.
+Consolide os achados dos subagentes sem alterar código de produção ainda:
+- **Persistência obrigatória em disco:** grave o parecer consolidado em `docs/relatorios/auditoria-seguranca/<AAAA-MM-DD>/00-resumo-executivo.md` (permitindo ingestão direta posterior por `/planejar-auditoria`).
+- **Em harnesses com artefatos nativos (ex.: Antigravity):** emita também o relatório no artefato `auditoria-seguranca.md` e limite a resposta no chat a ≤ 20 linhas com o link do artefato, o caminho salvo em disco e a proposta de roteamento.
+- **Em harnesses CLI:** apresente resumo conciso com os achados críticos, o caminho salvo em disco e o roteamento sugerido.
 
 Estrutura do Relatório:
 1. **Resumo Executivo:** Nível de risco (`Crítico` / `Alto` / `Médio` / `Baixo`), controles verificados (`27+/27+`) e contagem de vulnerabilidades por severidade.
@@ -68,3 +69,5 @@ Após aprovação humana do diagnóstico, encaminhe cada correção pela via mí
 | Correção pontual em **até 3 arquivos de produção** por commit (sem pacote inédito e sem alterar schema/migração de banco) | **Via 1a (`/fix`)** | **Zero OpenSpec.** Teste reproduzindo a falha (Vermelho) → Correção (Verde) → `CHANGELOG.md` (`### Corrigido`). |
 | Bump de versão de pacote **já existente** para corrigir CVE ou refatoração estrutural em > 3 arquivos sem mudar contrato/banco | **Via 1.5 (`chore` / `refactor`)** | **Zero OpenSpec.** Sem pacotes inéditos, sem migração de banco e sem `### Adicionado` no `CHANGELOG.md`. |
 | Correção estrutural com **> 3 arquivos no mesmo `fix`/`feat`**, **pacote inédito** (ex.: `argon2`, `helmet`, `dompurify`) ou **alteração de schema/migração** | **Via 2 (Subfatia)** | Subfatia `fatia-XXa-blindagem-seguranca` em `openspec/roadmap.md` + delta no OpenSpec (`Gate 1` → Test-First → `Gate 2`). |
+
+> **Consolidação com outras auditorias:** Quando houver múltiplos achados ou interesse em cruzar segurança com achados de UI/produto/UX, acione `/planejar-auditoria` para absorver `docs/relatorios/auditoria-seguranca/<AAAA-MM-DD>/00-resumo-executivo.md` em lote ordenado.

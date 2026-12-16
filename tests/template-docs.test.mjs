@@ -136,11 +136,24 @@ describe('template: documentos de particularidades e aprendizados', () => {
       );
     }
 
-    // 4. Nenhum caminho estático de governança citado em AGENTS.md, README.md.jinja ou SKILL.md pode apontar para arquivo inexistente
+    // 4. Nenhum caminho estático de governança citado em AGENTS.md, README.md.jinja, SKILL.md ou references/*.md pode apontar para arquivo inexistente
+    const arquivosReferences = [];
+    for (const s of skills) {
+      const dirRef = path.join(dirSkills, s, 'references');
+      if (fs.existsSync(dirRef)) {
+        for (const entrada of fs.readdirSync(dirRef, { withFileTypes: true })) {
+          if (entrada.isFile() && entrada.name.endsWith('.md')) {
+            arquivosReferences.push(path.join(dirRef, entrada.name));
+          }
+        }
+      }
+    }
+
     const arquivosFonte = [
       caminhoAgents,
       path.join(dirTemplate, 'README.md.jinja'),
       ...skills.map((s) => path.join(dirSkills, s, 'SKILL.md')),
+      ...arquivosReferences,
     ];
 
     const caminhosDinamicosOuEfemeros = new Set([

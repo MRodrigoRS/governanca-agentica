@@ -504,6 +504,19 @@
   6. **Proteção de `.mcp.json` no Copier + Teste E2E de `copier update` + SemVer `v4.26.0` (`D68`):** incluir `.mcp.json` em `_skip_if_exists` no `copier.yml`, validar preservação em 3-way merge no `tests/copier-e2e-e-consistencia.test.mjs` e sincronizar `v4.26.0` / `D68`.
 - **O que FICA DE FORA:** Geradores de wrappers proprietários por IDE (proibidos por D40), linters arquiteturais de camadas, *worktrees*, contratos de auditorias (`fatia-41`) e enxugamento de `AGENTS.md`/`constitution.md`/OpenSpec v2 (`fatia-42`).
 
+---
+
+### `[x] Concluído` — `fatia-41-contratos-auditorias-e-coerencia-documental`
+- **Depende de:** `fatia-40-blindagem-hooks-sensores-e-ci-pr`
+- **Objetivo de Valor:** Fechar o ciclo ponta a ponta entre todas as skills de auditoria (`auditoria-seguranca`, `auditoria-ux-analytics`, `vistoria-ui`, `auditoria-produto`) e `planejar-auditoria`, completar o Mapa (§4) do Guia Humano com infraestrutura e scripts distribuídos pelo Copier, e criar trava automatizada em `tests/` impedindo futuras derivas de aliases `/`, links em `references/*.md` e contagens vivas (`v4.27.0` / `D69`).
+- **Entidades/Contratos Tocados:** `template/.agents/skills/auditoria-seguranca/SKILL.md`, `template/.agents/skills/auditoria-ux-analytics/SKILL.md`, `template/.agents/skills/planejar-auditoria/SKILL.md`, `template/docs/guia-skills-e-documentos.md`, `template/AGENTS.md`, `tests/template-docs.test.mjs`, `tests/contratos-auditorias-e-coerencia.test.mjs`, `package.json`, `template/constitution.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D69`), `README.md`, `docs/arquitetura.md`, `AGENTS.md`, `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Persistência Padronizada nas Skills de Auditoria:** `auditoria-seguranca` grava `docs/relatorios/auditoria-seguranca/<AAAA-MM-DD>/00-resumo-executivo.md` e `auditoria-ux-analytics` declara congelamento explícito + grava `docs/relatorios/auditoria-ux/<AAAA-MM-DD>/00-resumo-executivo.md`, alinhando `planejar-auditoria` e `template/AGENTS.md` às 4 fontes reais.
+  2. **Mapa (§4) Completo no `guia-skills-e-documentos.md`:** incluir arquivos de infraestrutura (`lefthook.yml`, `.github/workflows/ci.yml`, `.github/pull_request_template.md`, `.env.example`, `.gitattributes`, `.gitignore`, `README.md`), scripts centrais (`scripts/verificar-governanca.mjs`, `scripts/validar-commit-msg.mjs`, `scripts/hook-agente.mjs`, `scripts/gerar-prompt-ui.mjs`), pastas de relatórios de segurança/UX e paridade de aliases (`/auditar-conhecimento`, `/grill-me`).
+  3. **Trava Automatizada de Coerência Documental (`tests/template-docs.test.mjs` + `tests/contratos-auditorias-e-coerencia.test.mjs`):** varredura de referências quebradas em `template/.agents/skills/*/references/*.md`, contrato ponta-a-ponta das 4 auditorias → `planejar-auditoria`, paridade de aliases `/` entre `template/AGENTS.md` e `guia-skills-e-documentos.md`, e coerência de contagens vivas (skills e decisões `D1–DXX`).
+  4. **Sincronia SemVer `v4.27.0` (`D69`)** nos artefatos versionados da matriz.
+- **O que FICA DE FORA:** Enxugamento estrutural de `template/AGENTS.md` / `template/constitution.md`, *progressive disclosure* das 4 skills longas, frontmatter `disable-model-invocation` e migração OpenSpec v2 (tratados na `fatia-42`).
+
 
 
 

@@ -1,7 +1,17 @@
-# Changelog — Governança Agêntica (v4.26.0)
+# Changelog — Governança Agêntica (v4.27.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.27.0] - 2026-12-16
+
+### Adicionado
+- **Contratos de Auditorias e Coerência Documental (`fatia-41-contratos-auditorias-e-coerencia-documental`, D69):**
+  - Persistência padronizada de relatórios em `docs/relatorios/auditoria-seguranca/<AAAA-MM-DD>/00-resumo-executivo.md` ([auditoria-seguranca/SKILL.md](template/.agents/skills/auditoria-seguranca/SKILL.md)) e `docs/relatorios/auditoria-ux/<AAAA-MM-DD>/00-resumo-executivo.md` ([auditoria-ux-analytics/SKILL.md](template/.agents/skills/auditoria-ux-analytics/SKILL.md), com congelamento explícito e roteamento proporcional completo), fechando a ingestão ponta a ponta em [planejar-auditoria/SKILL.md](template/.agents/skills/planejar-auditoria/SKILL.md) e [template/AGENTS.md](template/AGENTS.md).
+  - Mapa (§4) completo em [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) incluindo arquivos de infraestrutura Copier (`README.md`, `lefthook.yml`, `.github/workflows/ci.yml`, `.github/pull_request_template.md`, `.env.example`, `.gitattributes`, `.gitignore`), scripts centrais (`verificar-governanca.mjs`, `validar-commit-msg.mjs`, `hook-agente.mjs`, `gerar-prompt-ui.mjs`), pastas de relatórios de segurança/UX e paridade integral de aliases `/`.
+  - Varredura de referências em `template/.agents/skills/*/references/*.md` adicionada a [template-docs.test.mjs](tests/template-docs.test.mjs) e nova suíte [contratos-auditorias-e-coerencia.test.mjs](tests/contratos-auditorias-e-coerencia.test.mjs) travando contratos de auditoria, paridade de aliases `/` e contagens vivas.
 
 ---
 

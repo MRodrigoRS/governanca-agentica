@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.26.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.27.0 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Papel:** Ponto de entrada universal para agentes e assistentes de IA neste repositório.
@@ -49,7 +49,7 @@ Antes de editar código ou integrações, consulte a regra correspondente em `.a
 | `/debug` | `depuracao-sistematica` | Investigação científica de causa raiz (manual ou 2ª falha do Circuit Breaker) |
 | `/mapear-projeto` | `mapear-brownfield` | Onboarding obrigatório de repositório existente antes de alterar código |
 | `/fatiar` / `/planejar-fatia` | `planejar-proxima-fatia` | Inspeciona livro + código real e propõe Just-in-Time a próxima fatia |
-| `/planejar-auditoria` / `/absorver-auditoria` | `planejar-auditoria` | Converte relatórios de `docs/relatorios/vistoria-ui/` e `docs/relatorios/auditoria-produto/` em lote e fatias |
+| `/planejar-auditoria` / `/absorver-auditoria` | `planejar-auditoria` | Converte relatórios de `vistoria-ui/`, `auditoria-produto/`, `auditoria-seguranca/` e `auditoria-ux/` em lote e fatias |
 | `/proxima-fatia` | `ciclo-especificacao` §2 (Via 2) | Lê `roadmap.md` (ou aciona `/fatiar`), abre delta OpenSpec e prepara Gate 1 |
 | `/retomar` | Handoff (`tasks.md` ou `.agents/handoff.md`) | Retoma fatia OpenSpec ou trabalho avulso após `/compact` ou nova sessão |
 | `/revisar` | `revisar-fatia` | Auditoria sob demanda com Inspetor Forense cego e Duelo de Conformidade |
@@ -63,7 +63,7 @@ Antes de editar código ou integrações, consulte a regra correspondente em `.a
 | `/refinar` | `refinar-ideia` | Nova ideia no meio do caminho: congela código, poda e cria subfatia |
 | `/explorar` / `/evoluir` | `explorar-produto` | Conselho Evolutivo de 3 Subagentes (*read-only*): inovação, ouro barato e refatoração |
 | `/descobrir` / `/mesa` | `mesa-de-descoberta` | Mesa contínua multi-especialista para o livro (`docs/conhecimento/INDICE.md`) |
-| `/revisar-conhecimento` | `revisar-conhecimento` | Auditoria crítica do livro (modelo `pro`, vícios leigos, viabilidade e concorrência) |
+| `/revisar-conhecimento` / `/auditar-conhecimento` | `revisar-conhecimento` | Auditoria crítica do livro (modelo `pro`, vícios leigos, viabilidade e concorrência) |
 | `/sintetizar` | `sintetizar-conhecimento` | Síntese *Map-Reduce* do livro e `materiais/` para `openspec/roadmap.md` |
 | `/aprendizado` | `docs/aprendizados.md` | Registrar armadilha empírica, cicatriz ou lição aprendida |
 | `/atualizar-governanca` | `atualizar-governanca` | Atualizar template via `copier update` de forma segura |
