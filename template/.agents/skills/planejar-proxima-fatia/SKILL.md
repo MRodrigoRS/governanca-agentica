@@ -1,6 +1,6 @@
 ---
 name: planejar-proxima-fatia
-description: Aciona o Subagente Fatiador Cirúrgico (read-only) para analisar simultaneamente a documentação do livro/specs e o código real existente, propondo Just-in-Time apenas a próxima fatia cirúrgica em openspec/roadmap.md (/fatiar ou /planejar-fatia).
+description: Use quando o humano invocar /fatiar ou /planejar-fatia (ou quando a fila executável de openspec/roadmap.md estiver vazia) para acionar o Subagente Fatiador Cirúrgico read-only e propor Just-in-Time apenas a próxima fatia. Não use para exploração divergente (/explorar), descoberta aberta (/descobrir) nem para implementar código.
 ---
 
 # Skill: Planejar Próxima Fatia Cirúrgica Just-in-Time (`planejar-proxima-fatia`)

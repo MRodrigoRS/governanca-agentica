@@ -28,7 +28,8 @@ describe('Fatia 37: Ergonomia de Ações, Iconografia e Ajuda Contextual (v4.23.
   });
 
   test('3_ciclo_especificacao_orienta_acoes_icones_e_ajuda_na_intencao_visual', () => {
-    const ciclo = readFileSync(join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'), 'utf8');
+    const ciclo = readFileSync(join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'), 'utf8')
+      + '\n' + readFileSync(join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'references', 'moldes-openspec-e-runtime.md'), 'utf8');
     assert.match(ciclo, /menu recolhível/i, 'ciclo-especificacao §2 deve citar ações primárias vs. menu recolhível');
     assert.match(ciclo, /ícones clássicos/i, 'ciclo-especificacao §2 deve citar ícones clássicos');
     assert.match(ciclo, /ajuda.*\?/i, 'ciclo-especificacao §2 deve citar ajuda contextual ?');

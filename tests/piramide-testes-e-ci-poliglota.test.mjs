@@ -326,7 +326,8 @@ test('deve_formalizar_subagente_opcional_sob_demanda_e_graduar_versao_v4_estavel
   assert.match(agentsMd, /\/revisar/i, 'AGENTS.md deve documentar /revisar para auditoria sob demanda');
 
   // revisar-fatia/SKILL.md deve auditar persistência real vs mocks de banco e válvula mock-banco-justificado
-  const revisarSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'revisar-fatia', 'SKILL.md'), 'utf8');
+  const revisarSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'revisar-fatia', 'SKILL.md'), 'utf8')
+    + '\n' + readFileSync(join(dirTemplate, '.agents', 'skills', 'revisar-fatia', 'references', 'roteiro-inspetor-forense.md'), 'utf8');
   assert.match(revisarSkill, /governanca:mock-banco-justificado/i, 'revisar-fatia/SKILL.md deve auditar a válvula governanca:mock-banco-justificado');
   assert.match(revisarSkill, /SQLite|PGlite/i, 'revisar-fatia/SKILL.md deve mencionar persistência real (SQLite/PGlite)');
 

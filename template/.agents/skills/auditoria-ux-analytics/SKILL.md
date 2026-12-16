@@ -1,6 +1,7 @@
 ---
 name: auditoria-ux-analytics
-description: Configura sob demanda ferramentas gratuitas de heatmap e behavioral analytics (PostHog ou Microsoft Clarity) com proteção LGPD/CSP e conduz auditoria de UX cruzando dados reais de interação com o código-fonte.
+description: Use quando o humano invocar /auditar-ux para configurar sob demanda PostHog/Clarity com LGPD/CSP e conduzir auditoria UX cruzando dados reais de interação com o código (read-only, relatório em docs/relatorios/auditoria-ux/). Não use para vistoria visual sem telemetria (/vistoria-ui) nem para editar código durante a auditoria.
+disable-model-invocation: true
 ---
 
 # Skill: Auditoria de UX e Behavioral Analytics (Sob Demanda)

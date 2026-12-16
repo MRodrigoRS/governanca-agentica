@@ -1,6 +1,7 @@
 ---
 name: revisar-conhecimento
-description: Audita e eleva criticamente o livro vivo em docs/conhecimento/ e materiais externos em docs/conhecimento/materiais/ usando painel de 3 subagentes especialistas read-only (preferencialmente modelo pro / frontier) para eliminar vícios leigos, contradições e lacunas, avaliar viabilidade e concorrência real e propor melhorias aplicadas somente com permissão humana.
+description: Use quando o humano invocar /revisar-conhecimento ou /auditar-conhecimento para auditar criticamente o livro vivo em docs/conhecimento/ e materiais externos com 3 subagentes read-only (modelo pro/frontier). Não use para conversar abertamente em modo mesa (/descobrir), sintetizar roadmap (/sintetizar) nem editar código de produção.
+disable-model-invocation: true
 ---
 
 # Skill: Revisão Crítica do Livro de Conhecimento e Viabilidade (`revisar-conhecimento`)
@@ -63,10 +64,7 @@ Grave **todos** os pareceres de forma persistente (sem teto de linhas e sem perd
   2. **Matriz de Concorrência Real:** concorrentes encontrados na pesquisa viva, pontos fortes deles e lacunas/oportunidades para o projeto.
   3. **Contradições, Buracos e Vícios Leigos (Priorizados):** separados por severidade (`Crítico`, `Importante`, `Refinamento`), sempre citando `[fonte: <arquivo>.md]`.
   4. **Propostas Cirúrgicas por Capítulo:** tabela clara `Capítulo → O que corrigir/melhorar → Por quê` (sem aplicar nada ainda).
-  5. **Impacto no Código Existente & Consertos Emergentes (quando já houver código):** lista priorizada do que precisa ser ajustado no código já entregue para respeitar o livro revisado, já roteado pela via correta:
-     - Refatoração interna sem mudar comportamento → `Via 1.5` (`refactor`);
-     - Correção pontual (≤ 3 arquivos) → `Via 1a` (`/fix`);
-     - Mudança de schema, segurança ou regra já entregue → fatia/subfatia de saneamento via `/refinar` ou `/fatiar` (com migração *expand-and-contract*) **antes** das próximas features.
+  5. **Impacto no Código Existente & Consertos Emergentes (quando já houver código):** lista priorizada do que precisa ser ajustado no código entregue para respeitar o livro revisado, roteada conforme `.agents/skills/ciclo-especificacao/SKILL.md §1` (`Via 1.5 refactor`, `Via 1a /fix` ou subfatia de saneamento via `/refinar`/`/fatiar` com *expand-and-contract* antes das próximas features).
 
 Apresente ao usuário um resumo executivo (≤ 20 linhas) apontando a pasta com os 4 arquivos gravados e perguntando quais melhorias ele autoriza aplicar no livro.
 

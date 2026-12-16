@@ -1,6 +1,7 @@
 ---
 name: auditoria-produto
-description: Conduz diagnóstico exaustivo do produto com viés de mercado (/auditar-produto), cruzando telas, modelo de dados e concorrentes para apontar lacunas funcionais, arquitetura de informação, fluxos/relatórios ausentes e dados/ações ociosos sem editar código.
+description: Use quando o humano invocar /auditar-produto para diagnóstico exaustivo do produto com viés de mercado, navegação, fluxos/relatórios ausentes e dados/ações ociosos (read-only). Não use para editar código diretamente, vistoria estética de UI (/vistoria-ui) nem auditoria AppSec (/auditar-seguranca).
+disable-model-invocation: true
 ---
 
 # Skill: Auditoria de Produto com Viés de Mercado (`auditoria-produto`)

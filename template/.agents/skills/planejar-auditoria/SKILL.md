@@ -1,6 +1,7 @@
 ---
 name: planejar-auditoria
-description: Ingere relatórios pós-auditoria (vistoria-ui, auditoria-produto, auditoria-seguranca, auditoria-ux), cruza com o código real e openspec/roadmap.md via subagente read-only e transforma os achados aprovados em plano acionável de implementação (/planejar-auditoria ou /absorver-auditoria).
+description: Use quando o humano invocar /planejar-auditoria ou /absorver-auditoria para ingerir relatórios de vistoria-ui, auditoria-produto, auditoria-seguranca e auditoria-ux e transformá-los em lote ordenado e próximas fatias no roadmap. Não use para executar uma auditoria do zero nem para editar código de produção diretamente.
+disable-model-invocation: true
 ---
 # Skill: Planejamento Pós-Auditoria (`planejar-auditoria`)
 
@@ -30,10 +31,7 @@ Delegue o cruzamento a um subagente *read-only* especializado (**`Planejador Pó
    - Os arquivos reais de código, rotas, schemas e componentes citados nos achados (para confirmar o que ainda está pendente vs. o que já foi corrigido).
 2. **Deduplicação e Agrupamento em 2 Trilhos:**
    - **Deduplicação:** una achados sobrepostos entre auditorias (ex.: um problema de botão/fluxo reportado tanto na `vistoria-ui` quanto na `auditoria-produto`).
-   - **Trilho Rápido (Lote Ordenado de Correções):** agrupe correções pontuais por via proporcional e dependência:
-     - `Via 1b` (`style`): ajustes puros de copy/estilo em até 3 arquivos;
-     - `Via 1a` (`/fix`): bugs funcionais, botões mortos ou validações em até 3 arquivos com teste;
-     - `Via 1.5` (`refactor`): padronização de componente compartilhado ou limpeza em > 3 arquivos sem alterar contratos/banco.
+   - **Trilho Rápido (Lote Ordenado de Correções):** agrupe correções pontuais seguindo os critérios de `.agents/skills/ciclo-especificacao/SKILL.md §1` (`Via 1b style`, `Via 1a /fix`, `Via 1.5 refactor`).
    - **Trilho Evolutivo (`Via 2` / *Rolling Wave*):** agrupe novas capacidades, fluxos completos, relatórios gerenciais ou mudanças de schema:
      - Destino principal: **Mapa Macro de Capacidades** (`openspec/roadmap.md` §2) + novos `REQ-XX` em `openspec/matriz-requisitos.md`;
      - **Anti-Pré-Fabricação:** é **proibido** pré-fabricar múltiplos blocos futuros `fatia-XX` no escuro na Seção 3 de `openspec/roadmap.md`; materialize na Seção 3 **apenas a próxima fatia imediata** (ou subfatia `fatia-XXa` quando for extensão direta de uma fatia pendente);

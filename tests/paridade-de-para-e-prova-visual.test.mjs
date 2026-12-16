@@ -23,7 +23,8 @@ describe('Fatia 36: Paridade De-Para, Anti-Downgrade e Prova Visual de Modais (v
   });
 
   test('3_ciclo_especificacao_exige_de_para_no_design_e_prints_no_gate2_sem_isencao_e2e', () => {
-    const ciclo = readFileSync(join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'), 'utf8');
+    const ciclo = readFileSync(join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'), 'utf8')
+      + '\n' + readFileSync(join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'references', 'moldes-openspec-e-runtime.md'), 'utf8');
     assert.match(ciclo, /Legado\s*→\s*Novo/i, 'ciclo-especificacao/SKILL.md §2 deve exigir tabela Legado -> Novo no design.md');
     assert.match(ciclo, /não.*dispensa.*inspeção visual/i, 'ciclo-especificacao/SKILL.md §6.4 deve deixar explícito que E2E não dispensa inspeção visual');
     assert.match(ciclo, /docs\/relatorios\/entregas\/.*prints/i, 'ciclo-especificacao/SKILL.md §6.4 deve exigir listagem dos prints salvos no relatório de Gate 2');

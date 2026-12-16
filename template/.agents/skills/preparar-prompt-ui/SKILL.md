@@ -1,6 +1,6 @@
 ---
 name: preparar-prompt-ui
-description: Prepara prompts completos para redesenho em ferramentas externas (como Google Stitch) localizando os arquivos reais da tela, redigindo orientações precisas e empacotando o código byte a byte via scripts/gerar-prompt-ui.mjs sem gastar tokens no chat (/preparar-prompt-ui ou /prompt-stitch).
+description: Use quando o humano invocar /preparar-prompt-ui ou /prompt-stitch para localizar arquivos reais de uma tela e gerar .agents/prompts-ui/<slug>.txt via scripts/gerar-prompt-ui.mjs sem gastar tokens no chat. Não use para auditar páginas ao vivo (/vistoria-ui) nem para editar código da tela diretamente.
 ---
 # Skill: Preparar Prompt de Redesign UI (`preparar-prompt-ui`)
 

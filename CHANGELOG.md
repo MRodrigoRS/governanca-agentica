@@ -1,7 +1,19 @@
-# Changelog — Governança Agêntica (v4.27.0)
+# Changelog — Governança Agêntica (v4.28.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.28.0] - 2026-12-16
+
+### Adicionado
+- **Anti-Diluição na Abertura, *Progressive Disclosure* nas Skills, Frontmatter `agentskills.io` e OpenSpec v2 (`fatia-42-anti-diluicao-agents-skills-e-openspec-v2`, D70):**
+  - **Meio-Termo Blindado na Abertura:** preservou `@[constitution.md](constitution.md)` sempre carregado em [template/AGENTS.md](template/AGENTS.md) e todos os 14 Artigos íntegros em [template/constitution.md](template/constitution.md), reduzindo a diluição de contexto por corte de duplicações internas e micro-procedimentos operacionais.
+  - ***Progressive Disclosure* (`references/*.md`) e Anti-Duplicação:** extraiu moldes/checklists longos de `ciclo-especificacao`, `revisar-fatia`, `mesa-de-descoberta` e `atualizar-governanca` para `references/*.md` (`SKILL.md <= 95` linhas), desidratou a Tabela das 4 Vias repetida em 5 skills, enxugou exemplos de `grill-me`, instruiu `node scripts/painel-projeto.mjs --json` em `reuso-e-modularizacao` e tornou `gerar-prompt-ui.mjs` condicional em `vistoria-ui`.
+  - **Frontmatter `agentskills.io` (20 skills):** padronizou `description` imperativa com fronteira negativa (`Use quando... Não use...`) nas 19 skills do template + `.agents/skills/auditar-governanca/SKILL.md` e adicionou `disable-model-invocation: true` nas 10 skills estritamente manuais.
+  - **OpenSpec v2 + Browser CLI Token-Efficient:** substituiu `/opsx-*` por `/openspec-*` + `openspec-verify-change` em [inicializar-stack/SKILL.md](template/.agents/skills/inicializar-stack/SKILL.md) e priorizou `@playwright/cli` / `agent-browser` antes do Playwright MCP em `ciclo-especificacao`, `vistoria-ui` e `web-ui-pwa.md.jinja`.
+  - Nova suíte Test-First [anti-diluicao-skills-e-openspec-v2.test.mjs](tests/anti-diluicao-skills-e-openspec-v2.test.mjs).
 
 ---
 

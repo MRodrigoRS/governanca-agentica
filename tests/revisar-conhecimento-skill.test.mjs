@@ -59,6 +59,9 @@ describe('Fatia 28: Skill Universal revisar-conhecimento (v4.14.0 / D56)', () =>
     const ciclo = readFileSync(
       join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'),
       'utf8'
+    ) + '\n' + readFileSync(
+      join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'references', 'moldes-openspec-e-runtime.md'),
+      'utf8'
     );
     assert.match(ciclo, /Profundidade Integral/i, 'ciclo-especificacao deve reforçar Profundidade Integral nos artefatos de planejamento');
 

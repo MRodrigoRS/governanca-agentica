@@ -1,6 +1,6 @@
 ---
 name: mapear-brownfield
-description: Conduz o onboarding estruturado de repositórios já existentes (Brownfield), congelando alterações até mapear stack, arquitetura real, saúde técnica, specs vivas e roadmap no mundo real.
+description: Use quando invocar /mapear-projeto ou abrir repositório já existente com código sem specs (Brownfield) para congelar edições e mapear stack, arquitetura real, saúde técnica e roadmap no Gate de Onboarding. Não use em repositórios Greenfield vazios (use inicializar-stack) nem para implementar fatias.
 ---
 
 # Skill: Onboarding Brownfield e Mapeamento de Projeto Existente

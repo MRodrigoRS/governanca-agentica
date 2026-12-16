@@ -1,6 +1,6 @@
 ---
 name: reuso-e-modularizacao
-description: Conduz o princípio Reuse-Before-Create (Artigo 14), gestão do catálogo de reúso (docs/catalogo-reuso.md), tokens de movimento, Component-as-Asset e auditoria corretiva via /auditar-reuso.
+description: Use quando invocar /auditar-reuso ou revisar reúso de componentes (docs/catalogo-reuso.md), tokens de movimento, Component-as-Asset e arquivos acima do teto anti-monólito de 350 linhas (Artigo 14). Não use para refatorar código diretamente sem aprovação humana nem para vistoria visual no navegador (/vistoria-ui).
 ---
 
 # Skill: Governança de Reúso, Tokens de Movimento e Component-as-Asset
@@ -28,31 +28,11 @@ flowchart TD
 
 ---
 
-## 2. Modo Preventivo (Durante o Ciclo de Desenvolvimento)
-
-### 2.1. No Gate 0 (Fundação — Fatia 01)
-Em qualquer projeto com interface visual ou interativa (`web-ui`, `desktop`, `mobile`, `jogo`), a Fatia 01 DEVE obrigatoriamente:
-1. Definir os **Tokens Base** em arquivo central (ex.: `tokens.css`, `theme.ts` ou recurso de configuração da engine):
-   - Cores semânticas da paleta;
-   - Tipografia e escala modular;
-   - **Durações e curvas canônicas de animação/easing:** microinterações (150ms), painéis/modais (250ms), curvas suaves (`cubic-bezier(0.4, 0, 0.2, 1)`).
-2. Criar ou inicializar `docs/catalogo-reuso.md` com os ponteiros dos tokens e primitivos fundacionais.
-
-### 2.2. No Gate 1 e `/fix` (Planejamento e Design)
-Antes de escrever código ou propor componentes em `design.md`:
-1. Leia `docs/catalogo-reuso.md`.
-2. Declare explicitamente no plano:
-   - **O que será reutilizado:** componentes existentes (`Botao`, `ModalConfirmacao`, `ToastNotificacao`, prefabs).
-   - **O que será extraído e catalogado:** novos primitivos ou utilitários genéricos que nascem nesta fatia.
-
-### 2.3. Na Etapa de Refatoração (Faça Direito)
-- **Regra de 1ª e 2ª Ocorrência:**
-  - Primitivos visuais, animações e entidades de jogos nascem componentizados na **1ª ocorrência**.
-  - Blocos específicos de tela ou lógica de domínio repetidos extraem-se na **2ª ocorrência**.
-- **Teto Anti-Monólito (350 Linhas Úteis):**
-  - Mantenha funções e arquivos atômicos.
-  - Ao aproximar-se de 350 linhas úteis, extraia subcomponentes ou hooks/módulos imediatamente.
-  - Se estiver alterando arquivo legado (> 350 linhas em `HEAD`), a catraca permite alteração contanto que as linhas totais não aumentem.
+## 2. Modo Preventivo (Resumo do Artigo 14 da Constituição)
+Consulte o **Artigo 14 de `constitution.md`** para as cláusulas completas e aplique nos marcos:
+- **Gate 0 (Fatia 01):** definir Tokens Base (cores, tipografia, durações `150ms`/`250ms` e curvas `cubic-bezier(0.4, 0, 0.2, 1)`) e inicializar `docs/catalogo-reuso.md`.
+- **Gate 1 e `/fix`:** ler `docs/catalogo-reuso.md` e declarar no plano **o que será reutilizado** vs. **o que será extraído e catalogado**.
+- **Refatoração:** 1ª ocorrência para primitivos/animações/prefabs, 2ª ocorrência para blocos repetidos de tela, teto de **350 linhas úteis** (catraca para legados).
 
 ---
 
@@ -65,8 +45,7 @@ O comando `/auditar-reuso` pode ser acionado a qualquer momento pelo usuário ou
    - Varre arquivos em busca de cores hexadecimais arbitrariamente inseridas fora dos tokens.
    - Identifica animações inline com durações discrepantes (ex.: 300ms, 500ms aleatórios) em vez dos tokens padronizados.
 2. **Auditoria de Monólitos e Cenas Gigantes:**
-   - Varre arquivos de produção (`.tsx`, `.ts`, `.vue`, `.svelte`, `.gd`, `.rs`, `.cs`) medindo linhas úteis via algoritmo determinístico.
-   - Lista arquivos que excedem 350 linhas ou que estejam no limiar de risco.
+   - Execute `node scripts/painel-projeto.mjs --json` (ou varra `.tsx`, `.ts`, `.vue`, `.svelte`, `.gd`, `.rs`, `.cs` pelo algoritmo determinístico) para listar arquivos que excedem 350 linhas úteis ou estejam no limiar de risco.
 3. **Auditoria por Engine / Stack:**
    - **Web / Apps:** detecta botões, dialogs ou skeletons clonados entre rotas sem consumo do catálogo.
    - **Godot 4:** detecta scripts `.gd` de cenas principais contendo mecânicas de inimigos ou física que deveriam ser Cenas atômicas compostas por nós e `Resource` customizados.

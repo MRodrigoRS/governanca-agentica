@@ -1,6 +1,7 @@
 ---
 name: auditoria-seguranca
-description: Executa auditoria completa ou sob medida de segurança de aplicações (AppSec) e linguagem humana na UI, orquestrando 3 subagentes read-only em paralelo por frente (ou 1 focado) e encaminhando correções proporcionalmente via /fix, Via 1.5 ou subfatia.
+description: Use quando o humano invocar /auditar-seguranca para auditoria AppSec (27+ controles) e linguagem humana na UI com 3 subagentes read-only e relatório persistente em docs/relatorios/auditoria-seguranca/. Não use para editar código diretamente durante a auditoria, vistoria visual no navegador (/vistoria-ui) nem depuração de bug específico (/debug).
+disable-model-invocation: true
 ---
 
 # Skill: Auditoria de Segurança de Aplicações (`auditoria-seguranca`)
@@ -62,12 +63,6 @@ Estrutura do Relatório:
 
 ## 3. Roteamento Proporcional das Correções (Sem Burocracia Desnecessária)
 
-Após aprovação humana do diagnóstico, encaminhe cada correção pela via mínima exigida pelos hooks determinísticos:
-
-| Cenário da Correção | Via Aplicada | Burocracia / Requisitos |
-| :--- | :--- | :--- |
-| Correção pontual em **até 3 arquivos de produção** por commit (sem pacote inédito e sem alterar schema/migração de banco) | **Via 1a (`/fix`)** | **Zero OpenSpec.** Teste reproduzindo a falha (Vermelho) → Correção (Verde) → `CHANGELOG.md` (`### Corrigido`). |
-| Bump de versão de pacote **já existente** para corrigir CVE ou refatoração estrutural em > 3 arquivos sem mudar contrato/banco | **Via 1.5 (`chore` / `refactor`)** | **Zero OpenSpec.** Sem pacotes inéditos, sem migração de banco e sem `### Adicionado` no `CHANGELOG.md`. |
-| Correção estrutural com **> 3 arquivos no mesmo `fix`/`feat`**, **pacote inédito** (ex.: `argon2`, `helmet`, `dompurify`) ou **alteração de schema/migração** | **Via 2 (Subfatia)** | Subfatia `fatia-XXa-blindagem-seguranca` em `openspec/roadmap.md` + delta no OpenSpec (`Gate 1` → Test-First → `Gate 2`). |
+Após aprovação humana do diagnóstico, roteie cada correção pela via mínima definida em `.agents/skills/ciclo-especificacao/SKILL.md §1`: **Via 1a (`/fix`)** para correções pontuais (≤ 3 arquivos com teste), **Via 1.5 (`chore`/`refactor`)** para bump de CVE ou refatoração estrutural (> 3 arquivos sem pacote inédito/schema), ou **Via 2 (Subfatia `fatia-XXa-blindagem-seguranca`)** quando exigir pacote inédito ou schema/migração.
 
 > **Consolidação com outras auditorias:** Quando houver múltiplos achados ou interesse em cruzar segurança com achados de UI/produto/UX, acione `/planejar-auditoria` para absorver `docs/relatorios/auditoria-seguranca/<AAAA-MM-DD>/00-resumo-executivo.md` em lote ordenado.

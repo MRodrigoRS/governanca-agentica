@@ -1,6 +1,6 @@
 ---
 name: depuracao-sistematica
-description: Conduz depuração científica de causa raiz (/debug) com congelamento de código, acionada manualmente ou automaticamente na 2ª falha seguida antes da 3ª tentativa do Circuit Breaker.
+description: Use quando o humano invocar /debug ou automaticamente na 2ª falha consecutiva antes da 3ª tentativa do Circuit Breaker para investigar causa raiz com evidência real e código congelado. Não use para implementar novas features (/proxima-fatia) nem para auditorias amplas de segurança/UI.
 ---
 
 # Skill: Depuração Sistemática Orientada a Evidência (`depuracao-sistematica`)
@@ -40,9 +40,6 @@ Esta skill substitui edições especulativas ("chute-e-tenta") por investigaçã
 4. **Acoplamento ao Circuit Breaker (Artigo 9):** Se após o diagnóstico a 3ª tentativa consecutiva ainda falhar, **pare imediatamente**, registre o dossiê (hipótese testada, evidência e log da falha) em `tasks.md` (`## Notas de Sessão`) ou `.agents/handoff.md` e solicite orientação humana.
 
 ### Fase 4 — Roteamento Proporcional e Memória
-1. Encaminhe a correção comprovada pela via mínima da governança:
-   - **Via 1a (`/fix`):** correção em até 3 arquivos de produção + teste reproduzindo o bug (Vermelho → Verde) + `CHANGELOG.md` (`### Corrigido`).
-   - **Via 1.5 (`refactor`/`chore`/`perf`):** se exigir ajuste estrutural em > 3 arquivos sem mudar contrato de negócio/banco/pacotes inéditos.
-   - **Via 2 (Subfatia):** se exigir mudança de contrato, novo pacote ou schema/migração de banco (`openspec/roadmap.md` + OpenSpec).
+1. Encaminhe a correção comprovada pela via mínima definida em `.agents/skills/ciclo-especificacao/SKILL.md §1` (`Via 1a /fix`, `Via 1.5 refactor/chore/perf` ou `Via 2 Subfatia`).
 2. Se a investigação precisar ser pausada ou trocada de sessão, grave o estado em `.agents/handoff.md`.
 3. Se a causa raiz revelar uma armadilha técnica não-óbvia ou recorrente, proponha registrar a cicatriz em `docs/aprendizados.md` via `/aprendizado`.

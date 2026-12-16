@@ -1,6 +1,6 @@
 ---
 name: inicializar-stack
-description: Conduz entrevista estruturada de produto via protocolo oficial grill-me (árvore de decisão em rodadas com recomendação técnica), refina o que entra e sai do escopo, recomenda stacks/VPS/MCPs do catálogo oficial, instala a base no Gate 0 com skills oficiais upstream e consolida Invariantes Globais, Mapa Macro de Capacidades e fatia-01-fundacao em openspec/roadmap.md.
+description: Use quando iniciar um repositório Greenfield sem produto/stack definidos para conduzir entrevista via grill-me, escolher stack/VPS/MCPs do catálogo oficial e consolidar Invariantes Globais, Mapa Macro e fatia-01-fundacao no Gate 0. Não use para repositórios já existentes com código (/mapear-projeto) nem para fatiar ou implementar fatias seguintes (/fatiar, /proxima-fatia).
 ---
 
 # Skill: Inicializar Stack, Mapa de Capacidades e Fundação (Gate 0)
@@ -24,16 +24,9 @@ O agente escuta a intenção inicial do usuário e abre as primeiras perguntas d
 - **Q2 — Canal & Portabilidade:** SaaS Web Fullstack, Programa Desktop, App Mobile, API pura ou CLI? (Se Web, exigir mobile-first 320px+ e PWA inato — Artigo 6).
 - **Q3 — Automações e Comportamentos Assíncronos:** O que deve rodar sozinho por trás dos panos (IA, filas, cron jobs, webhooks, eventos)?
 
-*Formato mandatório da rodada:*
-```markdown
-❓ **Q1 — Canal e Experiência Principal:** Vamos estruturar a aplicação como Web SaaS responsivo com suporte a PWA ou como aplicação Desktop nativa?
-➡️ Recomendo Web SaaS (Next.js / Vite + Tailwind + shadcn/ui) com design mobile-first desde 320px e PWA inato para máxima acessibilidade e velocidade de distribuição.
-
----
-
-❓ **Q2 — Modelo de Autenticação e Multi-Tenancy:** O sistema será multi-tenant (com contas/empresas isoladas por `organizacao_id`) ou mono-usuário?
-➡️ Recomendo já instituir a chave `organizacao_id` nas entidades centrais desde o Gate 0 para evitar migrações destrutivas no futuro.
-```
+*Formato mandatório da rodada (`grill-me` — `❓` + recomendação `➡️` com justificativa técnica):*
+> `❓ **Q1 — Canal/Arquitetura:** ...`
+> `➡️ Recomendo <opção> porque <justificativa técnica> (ex.: Web SaaS mobile-first 320px+ com PWA inato ou chave organizacao_id desde o Gate 0).`
 
 ### Eixo 2: Desafio Crítico, Casos de Borda e Poda de Exageros
 Com as respostas do Eixo 1 assentadas (aprofundadas em quantas rodadas forem necessárias), o agente avança a fronteira para os pontos cegos que o humano normalmente não antecipa:
@@ -101,7 +94,7 @@ Após a aprovação no Gate 0:
 
 Imediatamente após a instalação:
 1. Instale as dependências com o gerenciador de pacotes da stack.
-2. Inicialize as integrações nativas de ferramentas do OpenSpec no Padrão Universal (`AGENTS.md` + `.agents/`) para gerar as skills e comandos `/opsx-*`:
+2. Inicialize as integrações nativas de ferramentas do **OpenSpec v2** no Padrão Universal (`AGENTS.md` + `.agents/`) para gerar as skills `/openspec-*` (incluindo `openspec-verify-change`):
    ```bash
    npx --yes @fission-ai/openspec init --tools antigravity,agents --no-animation --no-copilot-cloud
    ```

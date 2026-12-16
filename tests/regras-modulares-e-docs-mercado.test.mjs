@@ -344,7 +344,8 @@ test('deve_blindar_seguranca_em_3_camadas_e_linguagem_humana_sem_jargao_na_ui', 
   assert.match(constitution, /IDOR\/BOLA/i);
   assert.match(constitution, /Mass Assignment/i);
 
-  const revisarSkill = readFileSync(join(process.cwd(), 'template', '.agents', 'skills', 'revisar-fatia', 'SKILL.md'), 'utf8');
+  const revisarSkill = readFileSync(join(process.cwd(), 'template', '.agents', 'skills', 'revisar-fatia', 'SKILL.md'), 'utf8')
+    + '\n' + readFileSync(join(process.cwd(), 'template', '.agents', 'skills', 'revisar-fatia', 'references', 'roteiro-inspetor-forense.md'), 'utf8');
   assert.match(revisarSkill, /IDOR \/ BOLA/i);
   assert.match(revisarSkill, /Anti-Mass Assignment/i);
   assert.match(revisarSkill, /Zero Jargão Técnico na UI/i);

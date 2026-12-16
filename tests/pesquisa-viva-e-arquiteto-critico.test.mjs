@@ -10,7 +10,8 @@ test('deve_instruir_instalacao_de_grill_me_upstream_no_atualizar_governanca', ()
   const caminhoAtualizar = join(dirSkills, 'atualizar-governanca', 'SKILL.md');
   assert.ok(existsSync(caminhoAtualizar), 'atualizar-governanca/SKILL.md deve existir');
 
-  const conteudo = readFileSync(caminhoAtualizar, 'utf8');
+  const conteudo = readFileSync(caminhoAtualizar, 'utf8')
+    + '\n' + readFileSync(join(dirSkills, 'atualizar-governanca', 'references', 'migracao-v3-para-v4.md'), 'utf8');
   assert.match(conteudo, /mattpocock\/skills --skill grill-me grilling/i);
   assert.match(conteudo, /\.agents\/skills\/grill-me/i);
   assert.match(conteudo, /skills\.sh|preservad/i);

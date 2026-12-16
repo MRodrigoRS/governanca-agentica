@@ -11,6 +11,9 @@ describe('Fatia 27: Validação Visual e Interativa Preventiva na Fatia (v4.13.0
     const ciclo = readFileSync(
       join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'),
       'utf8'
+    ) + '\n' + readFileSync(
+      join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'references', 'moldes-openspec-e-runtime.md'),
+      'utf8'
     );
     assert.match(ciclo, /Intenção Visual/i, 'ciclo-especificacao/SKILL.md deve exigir Intenção Visual no Gate 1 (design.md)');
     assert.match(ciclo, /anti-AI-slop/i, 'ciclo-especificacao/SKILL.md deve mencionar diretriz anti-AI-slop no design.md');
@@ -37,6 +40,9 @@ describe('Fatia 27: Validação Visual e Interativa Preventiva na Fatia (v4.13.0
     const ciclo = readFileSync(
       join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'),
       'utf8'
+    ) + '\n' + readFileSync(
+      join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'references', 'moldes-openspec-e-runtime.md'),
+      'utf8'
     );
     assert.match(ciclo, /Prova de Runtime Visual/i, 'ciclo-especificacao/SKILL.md deve detalhar Prova de Runtime Visual + Interativa');
     assert.match(ciclo, /Chrome/i, 'ciclo-especificacao/SKILL.md deve priorizar Chrome/Chromium local quando disponível');
@@ -50,6 +56,9 @@ describe('Fatia 27: Validação Visual e Interativa Preventiva na Fatia (v4.13.0
   test('3_escopo_cirurgico_isencao_via1b_e_paridade_revisar_guia', () => {
     const ciclo = readFileSync(
       join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'),
+      'utf8'
+    ) + '\n' + readFileSync(
+      join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'references', 'moldes-openspec-e-runtime.md'),
       'utf8'
     );
     assert.match(ciclo, /Via 1b[\s\S]*isento/i, 'Via 1b deve permanecer isenta do Gate 1');

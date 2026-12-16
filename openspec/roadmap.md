@@ -517,6 +517,20 @@
   4. **Sincronia SemVer `v4.27.0` (`D69`)** nos artefatos versionados da matriz.
 - **O que FICA DE FORA:** Enxugamento estrutural de `template/AGENTS.md` / `template/constitution.md`, *progressive disclosure* das 4 skills longas, frontmatter `disable-model-invocation` e migração OpenSpec v2 (tratados na `fatia-42`).
 
+---
+
+### `[x] Concluído` — `fatia-42-anti-diluicao-agents-skills-e-openspec-v2`
+- **Depende de:** `fatia-41-contratos-auditorias-e-coerencia-documental`
+- **Objetivo de Valor:** Reduzir substancialmente a diluição de contexto na abertura de sessão **mantendo `template/AGENTS.md` + `@[constitution.md](constitution.md)` sempre carregados** (decisão humana — Meio-Termo Blindado), aplicar *progressive disclosure* (`references/`) nas 4 skills mais densas e eliminar duplicações internas, padronizar o frontmatter `agentskills.io` nas 20 skills (`description` imperativa com *negative triggers* + `disable-model-invocation: true` nas skills estritamente manuais), atualizar referências para OpenSpec v2 (`/openspec-*` + `openspec-verify-change`) e priorizar Browser CLI token-efficient (`@playwright/cli` / `agent-browser`) antes do Playwright MCP (`v4.28.0` / `D70`).
+- **Entidades/Contratos Tocados:** `template/AGENTS.md`, `template/constitution.md`, `template/.agents/rules/web-ui-pwa.md.jinja`, `template/.agents/skills/*/SKILL.md`, `template/.agents/skills/*/references/*.md`, `.agents/skills/auditar-governanca/SKILL.md`, `tests/anti-diluicao-skills-e-openspec-v2.test.mjs`, `package.json`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D70`), `README.md`, `docs/arquitetura.md`, `AGENTS.md`, `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Meio-Termo Blindado na Abertura (`template/AGENTS.md` + `template/constitution.md`):** manter ambos sempre carregados (`@[constitution.md](constitution.md)` preservado), enxugando duplicações internas e micro-procedimentos operacionais (preservando os 14 Artigos, Faixas P0–P2, Matriz de Regras e tabela de atalhos `/` com orçamento enxuto de caracteres/linhas).
+  2. ***Progressive Disclosure* (`references/`) e Anti-Duplicação nas Skills:** extrair moldes e checklists longos de `ciclo-especificacao`, `revisar-fatia`, `mesa-de-descoberta` e `atualizar-governanca` para `references/*.md` (mantendo `SKILL.md` conciso `≤ 95` linhas); desidratar a Tabela das 4 Vias repetida (`auditoria-seguranca`, `vistoria-ui`, `planejar-auditoria`, `depuracao-sistematica`, `revisar-conhecimento`), exemplos longos de `grill-me` (`inicializar-stack`, `refinar-ideia`), cópia do Artigo 14 (`reuso-e-modularizacao`, instruindo `node scripts/painel-projeto.mjs --json`) e `gerar-prompt-ui.mjs` condicional em `vistoria-ui`.
+  3. **Frontmatter `agentskills.io` nas 20 Skills (19 do template + `auditar-governanca`):** padronizar `description` em modo imperativo com fronteira negativa explícita (`Use quando... Não use para...`) e adicionar `disable-model-invocation: true` nas skills estritamente manuais (auditorias, `atualizar-governanca`, `explorar-produto`, `revisar-conhecimento`, `revisar-fatia`, `auditar-governanca`).
+  4. **OpenSpec v2 + Browser CLI Token-Efficient:** substituir `/opsx-*` por OpenSpec v2 (`/openspec-*` + `openspec-verify-change`) em `inicializar-stack/SKILL.md`; priorizar `@playwright/cli` / `agent-browser` (Browser CLI) antes do Playwright MCP em `ciclo-especificacao`, `vistoria-ui` e `web-ui-pwa.md.jinja`.
+  5. **Test-First (`tests/anti-diluicao-skills-e-openspec-v2.test.mjs`) + SemVer `v4.28.0` (`D70`):** validar orçamento de abertura, preservação de `@[constitution.md]`, `references/*.md` e teto de linhas nas 4 skills, frontmatter `agentskills.io` nas 20 skills, zero `/opsx-`, prioridade Browser CLI e sincronia `v4.28.0` / `D70`.
+- **O que FICA DE FORA:** Remoção de `@[constitution.md]` da abertura (rejeitada pelo humano), criação de `openspec/schemas/governanca-v4/schema.yaml` customizado e pipeline de *trigger evals* automatizados (registrados em `openspec/radar-oportunidades.md`).
+
 
 
 

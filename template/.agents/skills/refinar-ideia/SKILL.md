@@ -1,6 +1,6 @@
 ---
 name: refinar-ideia
-description: Intervém quando surge uma nova ideia (no chat ou capturada no Linear pelo celular). Conduz interrogatório rigoroso via protocolo grill-me (árvore de decisão com respostas recomendadas), poda excessos (entra vs. sai), analisa afinidade no roadmap e encaixa a entrega como subfatia alfanumérica (ex.: fatia-02a) ou nova fatia inteira.
+description: Use quando surgir nova ideia no meio do caminho (/refinar, /podar ou /linear-inbox) para congelar código, conduzir grill-me com recomendações, podar escopo e encaixar como subfatia alfanumérica (fatia-XXa) ou nova fatia no roadmap. Não use para explorar o livro sem prazo (/descobrir) nem para implementar código diretamente.
 ---
 
 # Skill: Refinar Ideia e Podar Escopo (`refinar-ideia`)
@@ -52,16 +52,9 @@ Se o acionamento for motivado por notas/ideias registradas no Linear (via celula
   - O que acontece quando a conexão falha, a chave externa expira, o payload é inválido ou há concorrência simultânea?
   - Quais estados de UI (`loading`, `empty`, `error`, `success`), Toasts de mutação ou Modais destrutivos são exigidos (Artigo 6)?
 
-*Exemplo prático de rodada:*
-```markdown
-❓ **Q1 — Momento do Disparo e Automação:** O envio da notificação no WhatsApp deve ocorrer imediatamente após a confirmação do agendamento ou em lote 1 hora antes?
-➡️ Recomendo disparar imediatamente após a transação no banco através de uma fila em segundo plano (BullMQ/Redis), para não travar a resposta da requisição web caso a API do WhatsApp demore.
-
----
-
-❓ **Q2 — Comportamento em Falha de Entrega:** Se o número do cliente for inválido ou a API externa falhar, como o sistema deve reagir?
-➡️ Recomendo marcar o status do envio como `FALHA_ENTREGA` com log do erro e exibir um aviso discreto no painel do atendente, sem cancelar o agendamento em si.
-```
+*Formato mandatório da rodada (`grill-me` — `❓` + recomendação `➡️` com justificativa técnica):*
+> `❓ **Q1 — Disparo/Falha:** ...`
+> `➡️ Recomendo <opção> porque <justificativa técnica> (ex.: fila assíncrona BullMQ/Redis para não travar a requisição web ou status explícito em caso de falha externa).`
 
 ---
 

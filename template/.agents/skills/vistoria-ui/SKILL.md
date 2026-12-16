@@ -1,6 +1,7 @@
 ---
 name: vistoria-ui
-description: Conduz vistoria visual, interativa, de copy, uniformidade, segurança de UI e anti-AI-slop página a página ao vivo no navegador, combinando coleta única com painel paralelo de 3 papéis especialistas read-only e relatórios incrementais em Markdown.
+description: Use quando o humano invocar /vistoria-ui ou /auditar-ui para vistoria visual, interativa, de copy, uniformidade, segurança de UI e anti-AI-slop página a página ao vivo no navegador (read-only). Não use para editar código diretamente, auditar backend AppSec (/auditar-seguranca) ou fazer prova pontual de 1 fatia no Gate 2.
+disable-model-invocation: true
 ---
 
 # Skill: Vistoria Visual, Interativa e Anti-AI-Slop (`vistoria-ui`)
@@ -20,10 +21,10 @@ Esta skill conduz auditorias completas de interface ao vivo em sistemas web/SaaS
 
 ## 2. Driver de Navegação Agnóstico (Padrão Universal)
 
-Use o primeiro driver disponível no ambiente sem acoplar a skill a um único fornecedor:
-1. **Subagente ou ferramenta nativa de navegador do harness** (preferencial quando disponível);
-2. **Playwright MCP** (servidor MCP configurado sob demanda no projeto);
-3. **Playwright / CLI local** (`npx playwright`) ou, caso o ambiente impeça execução de navegador, declare o bloqueio com Honestidade Radical e emita roteiro guiado passo a passo para coleta assistida.
+Use o primeiro driver disponível no ambiente sem acoplar a skill a um único fornecedor (priorizando economia de tokens):
+1. **Browser CLI token-efficient (`@playwright/cli` ou `agent-browser`)** em Chrome/Chromium local (~70–75% menos tokens);
+2. **Subagente ou ferramenta nativa de navegador do harness** (quando disponível);
+3. **Playwright MCP** (servidor MCP configurado sob demanda) ou, caso o ambiente impeça execução de navegador, declare o bloqueio com Honestidade Radical e emita roteiro guiado passo a passo para coleta assistida.
 
 ---
 
@@ -64,7 +65,7 @@ Execute **sequencialmente uma página por vez** (para não corromper sessão aut
    - **Papel 2 — Auditor de QA Funcional, Paridade & Copy/UX:** verifica botões mortos ou sem função real, modais/abas quebrados, estados vazios/loading/erro ausentes, controles redundantes, falhas de console/rede, **violações de Anti-Downgrade/paridade** (dados já retornados pela API omitidos na tela/modal, leituras inline separadas ou *clipping*), **ausência de tooltips em botões icônicos/métricas não óbvias ou falta de botão discreto `?` em telas complexas**, textos vagos de IA e violações de linguagem humana (jargão técnico, `null`, `undefined`, `SNAKE_CASE`, `registro`, `payload`).
    - **Papel 3 — Auditor de Segurança de UI & Acessibilidade:** verifica dados sensíveis ou stack traces expostos na tela, ações destrutivas sem modal de confirmação, botões/rotas visíveis indevidamente para o perfil atual, validação client-side vs. borda, overflow horizontal (`320px+`), foco visível, `Escape` em modais e contraste.
 3. **Etapa 2.3 — Fusão & Checkpoint Imediato:**
-   - O Orquestrador deduplica achados repetidos, resolve tensões entre papéis (ex.: *Design quer simplificar aviso vs. Segurança exige confirmação explícita*), grava imediatamente `paginas/NN-slug.md`, gera o pacote de redesign pronto da rota via `node scripts/gerar-prompt-ui.mjs --saida .agents/prompts-ui/NN-slug.txt ...` (com orientação da rota + arquivos reais) e marca `[x]` em `01-mapa-de-rotas.md` antes de avançar para a próxima rota.
+   - O Orquestrador deduplica achados repetidos, resolve tensões entre papéis (ex.: *Design quer simplificar aviso vs. Segurança exige confirmação explícita*), grava imediatamente `paginas/NN-slug.md`, gera **condicionalmente** o pacote de redesign via `node scripts/gerar-prompt-ui.mjs --saida .agents/prompts-ui/NN-slug.txt ...` (**apenas** para páginas com problemas relevantes ou nota baixa; páginas já excelentes não precisam gerar prompt) e marca `[x]` em `01-mapa-de-rotas.md` antes de avançar para a próxima rota.
 
 ### Fase 3 — Síntese Transversal (`00-resumo-executivo.md`)
 
@@ -72,11 +73,7 @@ Após fechar todas as páginas, dispare um subagente *read-only* (ou execute em 
 1. **Inconsistências Entre Páginas:** divergências de nomenclatura, botões, tabelas, modais, espaçamento e padrões de erro/vazio entre rotas.
 2. **Padrões Sistêmicos de AI Slop & Lista Mestra de Corte (`Distill`):** componentes-raiz que, corrigidos uma vez, limpam várias telas, mais lista consolidada de elementos sem função para remover.
 3. **Placar Comparável (Antes × Depois):** tabela por página e média geral com **Qualidade & Clareza (`0–10`, maior é melhor)** e **Índice de AI Slop (`0–10`, menor é melhor)**, além da contagem por severidade (`Crítico`, `Alto`, `Médio`, `Baixo`).
-4. **Plano de Correção Roteado (aguardando aprovação humana):**
-   - **Via 1b (`style`):** ajustes puros de copy/estilo em até 3 arquivos (sem lógica nova);
-   - **Via 1a (`/fix`):** correção de botão morto, modal ou validação em até 3 arquivos com teste;
-   - **Via 1.5 (`refactor`):** padronização visual/limpeza de componente compartilhado em > 3 arquivos sem alterar contratos;
-   - **Via 2 (nova fatia em `openspec/roadmap.md`):** mudanças estruturais de fluxo, permissão ou segurança.
+4. **Plano de Correção Roteado (aguardando aprovação humana):** roteie cada achado conforme as 4 Vias de `.agents/skills/ciclo-especificacao/SKILL.md §1` (`Via 1b style`, `Via 1a /fix`, `Via 1.5 refactor` ou `Via 2` em `openspec/roadmap.md`).
 5. **Próximo Passo Opcional na Esteira de Produto:** para diagnosticar lacunas de mercado, navegação, relatórios e dados ociosos reaproveitando este dossiê (rotas e prints), acione `/auditar-produto` (`auditoria-produto`); ou, para transformar os relatórios já gerados em lote de correções e próximas fatias, acione `/planejar-auditoria` (`planejar-auditoria`).
 
 ---

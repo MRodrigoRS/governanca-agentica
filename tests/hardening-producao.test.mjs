@@ -111,6 +111,9 @@ describe('Fatia 22: Hardening de Produção — Banco, Observabilidade, CI CVEs 
     const revisar = readFileSync(
       join(dirTemplate, '.agents', 'skills', 'revisar-fatia', 'SKILL.md'),
       'utf8'
+    ) + '\n' + readFileSync(
+      join(dirTemplate, '.agents', 'skills', 'revisar-fatia', 'references', 'roteiro-inspetor-forense.md'),
+      'utf8'
     );
     assert.match(revisar, /expand-and-contract/i, 'revisar-fatia deve auditar expand-and-contract');
     assert.match(revisar, /seeds idempotentes/i, 'revisar-fatia deve auditar seeds idempotentes');

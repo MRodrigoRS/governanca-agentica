@@ -1,6 +1,7 @@
 ---
 name: explorar-produto
-description: Ativa o Conselho Evolutivo de Produto (/explorar ou /evoluir) com 3 Subagentes Especialistas read-only em paralelo para propor inovações, ouro barato, refatorações do código entregue e novos capítulos no Livro (docs/conhecimento/), com congelamento estrito de código.
+description: Use quando o humano invocar /explorar ou /evoluir para ativar o Conselho Evolutivo de 3 Subagentes read-only em paralelo (inovação, ouro barato, refatoração e novos capítulos no livro) com código congelado. Não use para planejar a próxima fatia imediata (/fatiar) nem para editar código de produção.
+disable-model-invocation: true
 ---
 
 # Skill: Conselho Evolutivo de Produto (`explorar-produto`)

@@ -21,7 +21,8 @@ describe('Fatia 14: Mesa de Descoberta Contínua e Livro de Conhecimento', () =>
     );
     assert.ok(fs.existsSync(caminhoSkill), 'SKILL.md de mesa-de-descoberta deve existir');
 
-    const conteudo = fs.readFileSync(caminhoSkill, 'utf8');
+    const conteudo = fs.readFileSync(caminhoSkill, 'utf8')
+      + '\n' + fs.readFileSync(path.join(raiz, 'template', '.agents', 'skills', 'mesa-de-descoberta', 'references', 'molde-capitulo.md'), 'utf8');
 
     // Frontmatter YAML
     assert.match(conteudo, /^---\r?\n[\s\S]*name:\s*mesa-de-descoberta\b[\s\S]*description:/);

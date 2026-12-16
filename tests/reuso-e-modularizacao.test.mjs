@@ -367,7 +367,8 @@ test('deve_conter_catalogo_skill_comando_artigo_14_e_paridade_forense', () => {
   assert.match(conteudoConst, /Component-as-Asset/i);
   assert.match(conteudoConst, /Tokens de Movimento/i);
 
-  // 5. Auditoria Forense consolidada na skill universal revisar-fatia/SKILL.md
+  // 5. Auditoria Forense consolidada na skill universal revisar-fatia (SKILL.md + references)
   const camInspSkill = join(dirTemplate, '.agents', 'skills', 'revisar-fatia', 'SKILL.md');
-  assert.match(readFileSync(camInspSkill, 'utf8'), /reúso|monólito|catraca/i);
+  const camInspRef = join(dirTemplate, '.agents', 'skills', 'revisar-fatia', 'references', 'roteiro-inspetor-forense.md');
+  assert.match(readFileSync(camInspSkill, 'utf8') + '\n' + readFileSync(camInspRef, 'utf8'), /reúso|monólito|catraca/i);
 });

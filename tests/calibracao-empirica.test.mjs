@@ -223,6 +223,9 @@ describe('Fatia 23: Calibração Empírica e Anti-Diluição (v4.9.0 / D51)', ()
     const ciclo = readFileSync(
       join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'SKILL.md'),
       'utf8'
+    ) + '\n' + readFileSync(
+      join(dirTemplate, '.agents', 'skills', 'ciclo-especificacao', 'references', 'moldes-openspec-e-runtime.md'),
+      'utf8'
     );
     assert.match(ciclo, /E2E real/i, 'ciclo-especificacao deve reconhecer suíte E2E real na Prova de Runtime');
 

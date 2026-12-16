@@ -1,6 +1,7 @@
 ---
 name: auditar-governanca
 description: Use quando o humano invocar /auditar-governanca ou /evoluir-governanca (opcionalmente com [foco]) na matriz governanca-agentica para auditar o próprio protocolo com modelo de fronteira (pro) e 3 subagentes read-only. Não use em repositórios consumidores, nem para implementar código/fatias ou corrigir bugs diretamente.
+disable-model-invocation: true
 ---
 # Skill: Auto-Desenvolvimento e Auditoria da Matriz (`auditar-governanca`)
 
