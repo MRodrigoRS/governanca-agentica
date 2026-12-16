@@ -3,7 +3,7 @@
 > **Papel:** Registro centralizado de restrições de infraestrutura, portas locais, particularidades de hospedagem, limites de planos e regras de domínio não-óbvias deste projeto.
 > **Orientação para Agentes:** Consulte este documento sob demanda antes de modificar configurações de infraestrutura, portas de rede, scripts de inicialização, esquemas de banco ou integrações externas.
 > **Proteção Copier:** Este arquivo está listado em `_skip_if_exists` no `copier.yml` e é preservado integralmente em atualizações (`uvx copier update`).
-> **Zero Segredos (Artigo 3):** Nunca armazene senhas, chaves privadas ou tokens reais neste arquivo. Referencie apenas os nomes das variáveis de ambiente correspondentes (ex.: `$DATABASE_URL`, `$STRIPE_SECRET_KEY`).
+> **Zero Segredos (Artigo 4):** Nunca armazene senhas, chaves privadas ou tokens reais neste arquivo. Referencie apenas os nomes das variáveis de ambiente correspondentes (ex.: `$DATABASE_URL`, `$STRIPE_SECRET_KEY`).
 
 ---
 

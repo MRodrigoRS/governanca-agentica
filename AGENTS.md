@@ -1,6 +1,6 @@
 # Instruções Gerais para Agentes de IA — Repositório Matriz (`governanca-agentica`)
 
-> **Papel:** Fonte única da verdade para agentes de IA operando na evolução e manutenção do próprio protocolo da **Governança v4.0.0** (perfil `cli-biblioteca` + `Linear MCP`).
+> **Papel:** Fonte única da verdade para agentes de IA operando na evolução e manutenção do próprio protocolo da **Governança v4.25.1** (perfil `cli-biblioteca` + `Linear MCP`).
 > **Fonte Única Constitucional:** Obedeça integralmente a [template/constitution.md](template/constitution.md) — **não duplicada na raiz** para evitar deriva entre matriz e template. O enforcement determinístico é executado por [.agents/hooks.json](.agents/hooks.json) (`node ../template/scripts/hook-agente.mjs`), `Lefthook`, `verificar-governanca.mjs` e GitHub Actions.
 
 ---
@@ -39,7 +39,7 @@ Comandos validados no ambiente da matriz (Node.js ESM + Copier + OpenSpec CLI):
 - **Executar Arquivo Único de Teste:** `node --test tests/<arquivo>.test.mjs`
 - **Auditar Governança (Staged Local):** `node template/scripts/verificar-governanca.mjs`
 - **Auditar Governança (Modo CI / Último Commit):** `node template/scripts/verificar-governanca.mjs --ci`
-- **Checar Sintaxe dos Scripts:** `node --check template/scripts/verificar-governanca.mjs && node --check template/scripts/validar-commit-msg.mjs && node --check template/scripts/hook-agente.mjs`
+- **Checar Sintaxe dos Scripts:** `node --check template/scripts/verificar-governanca.mjs; if ($?) { node --check template/scripts/validar-commit-msg.mjs }; if ($?) { node --check template/scripts/hook-agente.mjs }`
 - **Validar Especificações OpenSpec:** `npx --yes @fission-ai/openspec validate --all --no-interactive`
 - **Testar Scaffolding Copier Local:** `uvx copier copy --defaults . <diretorio-temporario>`
 

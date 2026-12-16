@@ -23,7 +23,7 @@ Para publicar uma nova versão oficial ou pré-release do protocolo:
 Atualize a propriedade `version` no arquivo `package.json` da raiz:
 ```json
 {
-  "version": "4.0.0-alpha.1"
+  "version": "4.25.1"
 }
 ```
 
@@ -59,6 +59,6 @@ git tag vX.Y.Z
 ### Passo 6 — Publicação Remota
 Envie os commits e as tags para o repositório remoto:
 ```bash
-git push origin feat/planejamento-governanca-v4
+git push origin main
 git push --tags
 ```

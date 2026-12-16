@@ -95,7 +95,7 @@ Se a novidade complementar o trabalho de uma fatia existente (ex.: a ideia envol
 * **Não mande para o fim do roadmap!**
 * Crie uma **subfatia alfanumérica hierárquica** inserindo o bloco diretamente no arquivo único `openspec/roadmap.md` logo após a fatia-mãe (contendo as 4 âncoras auditadas pela governança):
   ```markdown
-  ### [ ] Pendente — `fatia-02a-<slug>`
+  ### [ ] fatia-02a-<slug>
   - **Depende de:** `fatia-02-<slug>`
   - **Objetivo de Valor:** [MVP cirúrgico do valor entregue ao usuário]
   - **Entidades/Contratos Tocados:** [Tabelas/APIs da fatia-02 reaproveitadas]
@@ -107,9 +107,9 @@ Se a novidade complementar o trabalho de uma fatia existente (ex.: a ideia envol
 * **Vantagem:** A subfatia `02a` será executada imediatamente após a `02`, aproveitando o contexto fresco de código sem exigir renomear as fatias posteriores (03, 04, etc.) e mantendo 100% de compatibilidade com o OpenSpec CLI e Conventional Commits.
 * **Matriz de Requisitos (`openspec/matriz-requisitos.md`):** Se o projeto mantiver `openspec/matriz-requisitos.md`, adicione os novos `REQ-XX` aprovados na subfatia ou nova fatia (ou marque como `[-] Descartado` com motivo curto caso um requisito existente seja cortado/substituído pelo humano).
 
-#### Caso B: Domínio Independente (Nova Fatia Inteira ao Fim da Fila)
+#### Caso B: Domínio Independente (Nova Capacidade no Mapa Macro)
 Se a novidade for um módulo novo e autônomo (ex.: um novo painel financeiro desconectado das fatias atuais):
-* Adicione o bloco da próxima fatia inteira na seção de onda apropriada no fim do arquivo `openspec/roadmap.md`: `### fatia-YY-<slug>`.
+* Registre a nova capacidade em `## 2. Mapa Macro de Capacidades` de `openspec/roadmap.md` (sem pré-fabricar blocos futuros no escuro — D44) e, se aplicável, adicione seus `REQ-XX` em `openspec/matriz-requisitos.md`. Quando chegar a vez dela, o `/fatiar` criará o bloco cirúrgico `### [ ] fatia-YY-<slug>` com base no código real.
 
 #### Caso C: Ideia Descartada ou Estacionada
 Se no polimento o humano concordar que a ideia não deve entrar no roadmap agora:

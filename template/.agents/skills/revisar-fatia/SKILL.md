@@ -92,8 +92,8 @@ O Agente Principal recebe o **Relatório Factual do Inspetor**, abre os artefato
 | **Spec / Regras de Negócio** | *Impedir e-mail duplicado por tenant* | *Validação no banco e na rota rejeitando duplicata com status 409* | ✅ Atendido |
 | **Tasks / Test-First & Mutação** | *Testes automatizados cobrindo caso de borda* | *Testes cobrem mutação mental de cálculo e erro sem asserções ocas* | ✅ Atendido |
 | **Prova de Runtime Visual + Interativa** | *Execução real + inspeção visual/botões em `web-ui` (ou limitação declarada)* | *Saída de runtime, botões e renderização desktop/mobile validados sem AI slop* | ✅ Atendido |
-| **Matriz de Requisitos (`REQ-XX`)** | *Todo `REQ-XX` da fatia marcado `[x] Entregue` com prova real* | *`openspec/matriz-requisitos.md` atualizada apontando para teste/spec real no disco* | ✅ Atendido |
-| **Documento de Entrega (`docs/entregas/`)** | *Resumo prático em linguagem natural (`fatia-XX-<slug>.md`)* | *`docs/entregas/fatia-XX-<slug>.md` preenchido com o que mudou, onde usar e como testar* | ✅ Atendido |
+| **Matriz de Requisitos (`REQ-XX`)** *(fechamento pós-aprovação)* | *Todo `REQ-XX` da fatia pronto para `[x] Entregue` com prova real* | *Caminho real de teste/spec pronto para gravar em `openspec/matriz-requisitos.md` no fechamento* | ✅ Atendido |
+| **Documento de Entrega (`docs/entregas/`)** *(fechamento pós-aprovação)* | *Resumo prático em linguagem natural (`fatia-XX-<slug>.md`)* | *Conteúdo prático (o que mudou, onde usar, como testar) pronto para gravar no fechamento* | ✅ Atendido |
 
 ---
 

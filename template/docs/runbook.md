@@ -1,7 +1,7 @@
 # Runbook Operacional (Deploy, Rollback, Logs e Go-Live)
 
 > **Papel:** Procedimentos reais e acionáveis para publicar, verificar, diagnosticar e reverter este sistema fora do `localhost`, evitando tentativa e erro entre sessões.
-> **Orientação para Agentes:** Consulte este documento antes de mexer em infraestrutura, pipelines de deploy, variáveis de ambiente de produção ou migrações críticas. **Regra de Zero Segredos (Artigo 3):** nunca registre senhas, tokens ou chaves reais aqui — cite apenas nomes de variáveis (ex.: `$DATABASE_URL`).
+> **Orientação para Agentes:** Consulte este documento antes de mexer em infraestrutura, pipelines de deploy, variáveis de ambiente de produção ou migrações críticas. **Regra de Zero Segredos (Artigo 4):** nunca registre senhas, tokens ou chaves reais aqui — cite apenas nomes de variáveis (ex.: `$DATABASE_URL`).
 > **Proteção Copier:** Este arquivo está listado em `_skip_if_exists` no `copier.yml` e é preservado integralmente em atualizações (`uvx copier update`).
 
 ---
@@ -57,7 +57,7 @@ Execute imediatamente após toda publicação em staging ou produção:
 
 ## 5. Checklist de Pré-Release (Go-Live)
 
-- [ ] Novas variáveis de ambiente cadastradas no painel do provedor (sem segredos em `NEXT_PUBLIC_` / `VITE_` / `EXPO_PUBLIC_` — Artigos 3 e 7)
+- [ ] Novas variáveis de ambiente cadastradas no painel do provedor (sem segredos em `NEXT_PUBLIC_` / `VITE_` / `EXPO_PUBLIC_` — Artigos 4 e 7)
 - [ ] Backup/snapshot validado e migrações revisadas segundo *expand-and-contract* (e seeds idempotentes)
 - [ ] Auditoria de CVEs críticas aprovada no CI (zero vulnerabilidades `critical` pendentes)
 - [ ] `CHANGELOG.md` atualizado, suíte de testes completa e `node scripts/verificar-governanca.mjs` aprovados

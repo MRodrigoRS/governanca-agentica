@@ -120,8 +120,8 @@ Antes de finalizar a tarefa ou commit:
 6. **Autorização Humana, Fechamento Atômico e Commit (Artigo 11):** Somente após a aprovação explícita humana, execute o fechamento atômico na ordem abaixo (**arquivar e atualizar status antes de comitar**, garantindo working tree limpo e disparo real das travas determinísticas de archive):
    1. Atualize os `REQ-XX` da fatia em `openspec/matriz-requisitos.md` (quando existir) para `[x] Entregue` com ao menos 1 caminho real em disco na coluna `Prova Real` (ou `[-] Descartado`);
    2. Gere o **Documento Persistente de Entrega** em `docs/entregas/fatia-XX-<slug>.md` (exigido deterministicamente por `verificar-governanca.mjs` ao arquivar) em **linguagem natural e prática** (zero jargão técnico) com as 3 seções obrigatórias: `## O que mudou na prática`, `## Onde encontrar e como usar` e `## Como testar na prática` (mínimo 8 linhas úteis);
-   3. Arquive o delta e marque `[x] Concluído` em `openspec/roadmap.md` + `Entregue` no Mapa Macro de Capacidades;
-   4. Realize o commit atômico da entrega:
+   3. Marque `[x] Concluído` em `openspec/roadmap.md` + `Entregue` no Mapa Macro de Capacidades;
+   4. Arquive o delta e realize o commit atômico da entrega:
       ```bash
       npx --yes @fission-ai/openspec archive fatia-XX-<slug> -y
       git add .

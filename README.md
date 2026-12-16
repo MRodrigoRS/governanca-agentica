@@ -136,11 +136,14 @@ seu-projeto/
 │   ├── specs/                        # Base viva de especificações por domínio
 │   └── changes/                      # Deltas ativos e arquivados (archive/)
 ├── docs/
-│   ├── guia-skills-e-documentos.md   # Guia humano das 18 skills, comandos, regras e documentos
-│   ├── arquitetura.md                # C4 Nível 1/2 Mermaid + erDiagram + Glossário
+│   ├── guia-skills-e-documentos.md   # Guia humano das 19 skills, comandos, regras e documentos
+│   ├── arquitetura.md                # C4 Nível 1/2 Mermaid + erDiagram + Glossário + Mapa Físico
 │   ├── catalogo-reuso.md             # Primitivos de UI, tokens e componentes reutilizáveis
 │   ├── particularidades.md           # Peculiaridades técnicas e regras locais do projeto
+│   ├── runbook.md                    # Deploy, rollback, logs, migrations e go-live
 │   ├── aprendizados.md               # Erros superados e lições aprendidas pela IA
+│   ├── conhecimento/                 # Livro vivo de descoberta (INDICE.md + capítulos + materiais/)
+│   ├── entregas/                     # Resumos práticos em linguagem natural por fatia entregue
 │   └── adr/                          # Registros de Decisão de Arquitetura (MADR)
 ├── scripts/
 │   ├── hook-agente.mjs               # Bridge determinística para Lifecycle Hooks e SessionStart
@@ -155,7 +158,7 @@ seu-projeto/
 
 Todas as decisões arquiteturais e metodológicas da Governança foram debatidas e formalizadas:
 
-* [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) — Índice geral e as 66 Decisões Fechadas (`D1` a `D66`).
+* [00_INDICE_E_DECISOES.md](00_INDICE_E_DECISOES.md) — Índice geral e as 67 Decisões Fechadas (`D1` a `D67`).
 * [template/docs/guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) — Guia vivo para humanos de todas as 19 skills, regras e documentos (propagado via `copier update`).
 * [docs/historico/](docs/historico/) — Documentação histórica da transição e pivots arquiteturais (v1 → v2 → v3 → v4).
 * [CHANGELOG.md](CHANGELOG.md) — Histórico detalhado de lançamentos e evolução por versão.

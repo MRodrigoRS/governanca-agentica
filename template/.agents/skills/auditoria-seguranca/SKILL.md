@@ -27,7 +27,7 @@ Quando o alvo for o projeto inteiro ou mais de 5 arquivos, o Agente Principal at
    - **Anti-SSRF:** confirmar bloqueio de IPs privados/loopback/metadata (`127.0.0.1`, `169.254.169.254`) em `fetch` para URLs externas.
 
 2. **Subagente 2 — Frente Frontend, Sessão, Tráfego e Linguagem Humana:**
-   - Ocultação de chaves no frontend e proibição estrita de credenciais privadas em prefixos públicos (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, `REACT_APP_`, `PUBLIC_`) (#02, #11).
+   - Ocultação de chaves no frontend e proibição estrita de credenciais privadas em prefixos públicos (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, `REACT_APP_`, `PUBLIC_`) (#02, #10).
    - HTTPS obrigatório / HSTS (#04), **Rate Limiting** em login/recuperação/endpoints caros (#12), **CORS** restritivo (#13) e cabeçalhos HTTP (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`) (#14).
    - **Defesa contra XSS** (`dangerouslySetInnerHTML`, `v-html`, `innerHTML` sem sanitização) (#07) e **Cookies de Sessão** com flags `HttpOnly`, `Secure` e `SameSite` (#15).
    - Desativação de `DEBUG` e stack traces em produção (#20).
@@ -40,7 +40,7 @@ Quando o alvo for o projeto inteiro ou mais de 5 arquivos, o Agente Principal at
    - Verificação de exposição pública (`.git`, `.bak`, `.sql`, logs) (#23), varredura de credenciais no histórico Git (#24) e indicação imediata de rotação/revogação para qualquer segredo comprometido (#25).
 
 ### Modo B — Auditoria Sob Medida / Escopo Focado (≤ 5 arquivos ou 1 módulo/rota)
-Quando o humano pedir auditoria de um fluxo pontual (ex.: *"audite só o checkout"* ou um único módulo ≤ 5 arquivos), execute **1 único subagente *read-only*** aplicando os checklists aplicáveis acima com profundidade máxima naquele recorte.
+Quando o humano pedir auditoria de um fluxo pontual (ex.: *"audite só o checkout"* ou um único módulo ≤ 5 arquivos), execute **1 único subagente *read-only*** aplicando os checklists aplicáveis acima com profundidade máxima naquele recorte. Em harnesses CLI sem subagentes, execute as 3 frentes em **fallback sequencial** com rigor equivalente.
 
 ---
 

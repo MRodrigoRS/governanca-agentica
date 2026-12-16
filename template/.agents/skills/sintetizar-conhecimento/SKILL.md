@@ -1,6 +1,6 @@
 ---
 name: sintetizar-conhecimento
-description: Sintetiza o livro vivo em docs/conhecimento/ e materiais externos de docs/conhecimento/materiais/ em Invariantes Globais e fatias incrementais em openspec/roadmap.md usando estratégia Map-Reduce anti-estouro de contexto, detector de contradições e rastreabilidade anti-alucinação.
+description: Sintetiza o livro vivo em docs/conhecimento/ e materiais externos de docs/conhecimento/materiais/ em Invariantes Globais, Mapa Macro de Capacidades e próxima fatia cirúrgica em openspec/roadmap.md usando estratégia Map-Reduce anti-estouro de contexto, detector de contradições e rastreabilidade anti-alucinação.
 ---
 
 # Skill: Síntese de Conhecimento em Escala (`sintetizar-conhecimento`)

@@ -1,6 +1,6 @@
 # Arquitetura do Sistema — Repositório Matriz (`governanca-agentica`)
 
-> **Papel:** Documentação viva da arquitetura do protocolo **Governança v4.0.0**, seus fluxos de distribuição via Copier, módulos determinísticos em Node.js ESM e mapa físico real do repositório matriz.
+> **Papel:** Documentação viva da arquitetura do protocolo **Governança v4.25.1**, seus fluxos de distribuição via Copier, módulos determinísticos em Node.js ESM e mapa físico real do repositório matriz.
 > **Nota sobre Banco de Dados:** Este repositório (`cli-biblioteca`) não possui banco de dados nem tabelas persistentes; o estado vivo reside em arquivos versionados (`openspec/`, `CHANGELOG.md`, `00_INDICE_E_DECISOES.md`).
 
 ---
@@ -28,7 +28,7 @@ flowchart TD
     Humano -->|Define decisões e aprova Gates| Matriz
     Agente -->|Lê AGENTS.md e executa specs| Matriz
     Matriz -->|Distribui template/| Copier
-    Copier -->|Injeta e atualiza v4.0.0| Consumidor
+    Copier -->|Injeta e atualiza v4.25.1| Consumidor
     Matriz -->|Sincroniza issues e Project Updates| Linear
     Matriz -->|Valida testes, --ci e Copier| Actions
 ```
@@ -59,7 +59,7 @@ flowchart TD
 
 Este repositório matriz é *stateless* e não opera banco relacional ou `erDiagram`. A persistência do estado arquitetural segue três estruturas em disco:
 - **Especificações e Roadmap Vivo (`openspec/`):** Fonte de planejamento macro (`openspec/roadmap.md`), deltas ativos (`openspec/changes/`) e especificações consolidadas (`openspec/specs/`).
-- **Registro Oficial de Decisões (`00_INDICE_E_DECISOES.md`):** Mantém as decisões `D1`–`D41` em formato consolidado, substituindo diretórios `docs/adr/` nesta matriz.
+- **Registro Oficial de Decisões (`00_INDICE_E_DECISOES.md`):** Mantém as decisões `D1`–`D67` em formato consolidado, substituindo diretórios `docs/adr/` nesta matriz.
 - **Estado Efêmero Local (`.agents/handoff.md`):** Arquivo gitignored utilizado opcionalmente entre sessões sem delta OpenSpec ativo.
 
 ---
@@ -109,7 +109,7 @@ Este repositório matriz é *stateless* e não opera banco relacional ou `erDiag
 | **Runtime de Hooks de Agente** | `template/scripts/hook-agente.mjs` | Orquestração `PreToolUse`, `PostToolUse` e `SessionStart` apoiada pelos guardas puros em `template/scripts/lib/hook-guards.mjs` | `tests/hook-agente.test.mjs` |
 | **Docs Modelo do Template** | `template/docs/` | Modelos vivos copiados aos consumidores (arquitetura, reúso, particularidades, runbook, aprendizados, entregas) | `tests/template-docs.test.mjs` |
 | **Auto-Specs e Roadmap da Matriz** | `openspec/` | Rolling Wave em `openspec/roadmap.md`, specs consolidadas e deltas da própria governança | `openspec/roadmap.md` |
-| **Decisões Históricas da Matriz** | `00_INDICE_E_DECISOES.md` | Registro canônico de decisões (`D1`–`D63`), sem pasta separada de ADRs na matriz | `tests/` |
+| **Decisões Históricas da Matriz** | `00_INDICE_E_DECISOES.md` | Registro canônico de decisões (`D1`–`D67`), sem pasta separada de ADRs na matriz | `tests/` |
 | **Painel Web Local de Métricas Git** | `template/scripts/painel-projeto.mjs` | Servidor HTTP efêmero local, CLI JSON e atalho Windows `abrir-painel.bat` | `tests/painel-projeto.test.mjs` |
 | **Motor de Métricas & HTML do Painel** | `template/scripts/lib/metricas-git.mjs` | Coleta git log e ls-files, estimativa de tokens e renderizador `template/scripts/lib/painel-html.mjs` | `tests/painel-projeto.test.mjs` |
 | **Gerador de Prompt UI Zero-Tokens** | `template/scripts/gerar-prompt-ui.mjs` | Empacota instruções + código literal de arquivos em `.agents/prompts-ui/<slug>.txt` | `tests/gerar-prompt-ui.test.mjs` |

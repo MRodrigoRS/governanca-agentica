@@ -35,8 +35,7 @@ O Copier verificará a versão registrada em `.copier-answers.yml`, baixará as 
 Se o projeto estiver migrando da Governança v3 para a v4, siga estes passos para adequar a estrutura sem quebrar fatias em andamento:
 
 1. **Criação de `openspec/roadmap.md`:**
-   - Crie o arquivo `openspec/roadmap.md` com a seção `## 1. Invariantes Globais do Gate 0` (tabela de isolamento, auth, filas, entidades e convenção de IDs).
-   - Adicione `## 2. Fila de Fatias Incrementais (Rolling Wave)`.
+   - Crie o arquivo `openspec/roadmap.md` com as 3 seções atuais (D44): `## 1. Invariantes Globais do Gate 0`, `## 2. Mapa Macro de Capacidades` e `## 3. Fila Executável de Fatias (Rolling Wave Cirúrgico)`.
 2. **Preservação de Fatias Legadas:**
    - Arquivos legados `openspec/roadmap/fatia-*.md` já existentes continuam protegidos e são auditados pela regra de retrocompatibilidade v3. Não é necessário apagá-los nem reescrevê-los.
 3. **Registro de Fatias Pendentes em Blocos:**
@@ -57,9 +56,9 @@ Se o projeto estiver migrando da Governança v3 para a v4, siga estes passos par
 
 Inspecione as alterações usando `git status` e `git diff`:
 
-* **Arquivos da Governança (Substituídos):** `scripts/` (incluindo `scripts/lib/`), `lefthook.yml`, `.github/workflows/ci.yml`, `.agents/rules/`, `.agents/skills/` e `.agents/hooks.json`. Devem receber as novidades oficiais no Padrão Universal (`AGENTS.md` + `.agents/`). Skills externas instaladas via `skills.sh` em `.agents/skills/` (como `grill-me`) devem ser preservadas após o merge.
+* **Arquivos da Governança (Substituídos):** `scripts/` (incluindo `scripts/lib/`), `lefthook.yml`, `.github/workflows/ci.yml`, `.gitattributes`, `abrir-painel.bat`, `docs/guia-skills-e-documentos.md`, `.agents/rules/`, `.agents/skills/` e `.agents/hooks.json`. Devem receber as novidades oficiais no Padrão Universal (`AGENTS.md` + `.agents/`). Skills externas instaladas via `skills.sh` em `.agents/skills/` (como `grill-me`) devem ser preservadas após o merge.
 * **Arquivos Mistos (Mesclados):** `AGENTS.md` e `constitution.md`. Verifique se o bloco `<!-- governanca:inicio ... -->` foi atualizado (com o novo Cartão de Invariantes e Emenda por Re-mapeamento) e se a seção `## Cláusulas Adicionais Deste Projeto` foi mantida intacta.
-* **Arquivos do Projeto (Intocados):** `openspec/`, `docs/adr/`, `CHANGELOG.md` e código-fonte. Não devem sofrer alterações involuntárias do template.
+* **Arquivos do Projeto (Intocados via `_skip_if_exists`):** `openspec/`, `docs/arquitetura.md`, `docs/catalogo-reuso.md`, `docs/particularidades.md`, `docs/runbook.md`, `docs/aprendizados.md`, `docs/conhecimento/`, `docs/entregas/*.md`, `docs/adr/`, `README.md`, `.env.example`, `.gitignore`, `CHANGELOG.md` e código-fonte. Não devem sofrer alterações involuntárias do template.
 
 ---
 
@@ -74,9 +73,9 @@ npm test # ou pytest / cargo test
 
 ---
 
-## 6. Commit de Atualização
+## 6. Commit de Atualização (Com Aprovação Humana — Artigo 11)
 
-Após validar que tudo está verde e funcionando perfeitamente:
+Após validar que tudo está verde, apresente o resumo das mudanças ao humano e, **somente após autorização explícita**, execute:
 
 ```bash
 git add .

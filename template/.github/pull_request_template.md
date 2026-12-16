@@ -1,10 +1,10 @@
 ## 1. O que foi entregue
 <!-- Descreva sucintamente a funcionalidade entregue e o valor funcional gerado para o usuário final -->
 
-## 2. Parecer Factual de Conformidade
-<!-- Registre o Duelo de Conformidade: cruze o parecer do Subagente Inspetor Forense (inspeção cega do diff) contra os requisitos e contratos físicos da fatia -->
-- [ ] Relatório cego do Inspetor Forense anexado
-- [ ] Duelo de Conformidade realizado contra o roadmap e delta
+## 2. Parecer Factual de Conformidade *(Opcional / sob demanda via `/revisar` — D38)*
+<!-- Caso tenha acionado /revisar, registre o Duelo de Conformidade cruzando o parecer do Inspetor Forense contra o roadmap e delta -->
+- [ ] *(Opcional)* Relatório cego do Inspetor Forense anexado
+- [ ] *(Opcional)* Duelo de Conformidade realizado contra o roadmap e delta
 
 ## 3. Roteiro de Teste Prático
 <!-- Forneça o passo a passo objetivo com dados prontos de teste e o comportamento visual esperado -->

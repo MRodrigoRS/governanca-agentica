@@ -1,7 +1,7 @@
 # Particularidades Operacionais e de Ambiente — Repositório Matriz
 
 > **Papel:** Restrições concretas do ambiente de desenvolvimento, regras meta-repositório e armadilhas operacionais específicas da matriz `governanca-agentica`.
-> **Zero Segredos (Artigo 3):** Não armazene chaves, tokens ou senhas reais neste documento.
+> **Zero Segredos (Artigo 4):** Não armazene chaves, tokens ou senhas reais neste documento.
 
 ---
 
