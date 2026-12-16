@@ -2,7 +2,7 @@
 
 > **Descrição:** Protocolo agêntico aberto para desenvolvimento de software com agentes de inteligência artificial.
 > **Responsável:** Rodrigo Rafael de Sousa <rodrigorafaeldesousa@gmail.com>
-> **Governança:** Governança v4.25.1 (Protocolo Agêntico Universal)
+> **Governança:** Governança v4.28.0 (Protocolo Agêntico Universal)
 
 ---
 
@@ -57,7 +57,7 @@
 
 ## 4. Mapa de Fatias Incrementais (`openspec/roadmap.md`)
 
-> **Modelo Rolling Wave (Governança v4.25.1):** O planejamento macro de todas as fatias vive exclusivamente em [openspec/roadmap.md](roadmap.md) (com Fatias 01 a 39 concluídas). A especificação técnica profunda nasce Just-in-Time diretamente em `openspec/changes/fatia-XX-<slug>/` na hora de implementar cada fatia (arquivos históricos da era v3 permanecem preservados em `openspec/roadmap/`).
+> **Modelo Rolling Wave (Governança v4.28.0):** O planejamento macro de todas as fatias vive exclusivamente em [openspec/roadmap.md](roadmap.md) (com Fatias 01 a 42 concluídas). A especificação técnica profunda nasce Just-in-Time diretamente em `openspec/changes/fatia-XX-<slug>/` na hora de implementar cada fatia (arquivos históricos da era v3 permanecem preservados em `openspec/roadmap/`).
 > Consulte a fonte única da verdade em: **[openspec/roadmap.md](roadmap.md)**.
 
 ---
