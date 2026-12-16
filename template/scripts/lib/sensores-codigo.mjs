@@ -7,6 +7,7 @@
  * ==============================================================================
  */
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -157,25 +158,40 @@ export function verificarIntegridadeDeTestes(cwd, listaArquivos, modoCi = false)
   return { erros, valvulas };
 }
 
+function lerArquivoEnvAlvo(cwd, modoCi) {
+  const candidatos = ['.env.example', '.env.template'];
+  const temGit = existsSync(join(cwd, '.git'));
+  for (const nome of candidatos) {
+    if (temGit) {
+      const ref = modoCi ? `HEAD:${nome}` : `:${nome}`;
+      try {
+        return execFileSync('git', ['-c', 'core.quotePath=false', 'show', ref], {
+          cwd,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        });
+      } catch {
+        continue;
+      }
+    }
+    const cam = join(cwd, nome);
+    if (existsSync(cam)) {
+      try {
+        return readFileSync(cam, 'utf8');
+      } catch {}
+    }
+  }
+  return '';
+}
+
 export function verificarVariaveisAmbiente(cwd, listaArquivos, modoCi = false) {
   const erros = [];
   const arquivosProducao = listaArquivos.filter(ehArquivoDeProducao);
-  const camEnvExample = existsSync(join(cwd, '.env.example'))
-    ? join(cwd, '.env.example')
-    : existsSync(join(cwd, '.env.template'))
-    ? join(cwd, '.env.template')
-    : null;
-
-  let conteudoEnvExample = '';
-  if (camEnvExample) {
-    try {
-      conteudoEnvExample = readFileSync(camEnvExample, 'utf8');
-    } catch {}
-  }
+  const conteudoEnvExample = lerArquivoEnvAlvo(cwd, modoCi);
 
   if (conteudoEnvExample) {
     const prefixosSegredoReal = ['sk_live_', 'sk_test_', 'ghp_', 'github_pat_', 'xox', 'AKIA', '-----BEGIN'];
-    const regexSegredoLongo = /=\s*([A-Za-z0-9_\-]{32,})/;
+    const regexSegredoLongo = /=\s*["']?([A-Za-z0-9_\-]{32,})["']?/;
     const palavrasPlaceholder = ['placeholder', 'exemplo', 'sample', 'chave', 'token', 'secret', 'sua-chave', 'changeme', 'sua_chave'];
 
     for (const linha of conteudoEnvExample.split('\n')) {

@@ -7,6 +7,7 @@
  * ==============================================================================
  */
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { extrairNomeFatiaCanonica } from './auditar-openspec.mjs';
@@ -19,12 +20,32 @@ const CABECALHOS_OBRIGATORIOS = [
 
 const MARCADORES_INCOMPLETOS = ['[preencher]', 'TODO:', 'TBD:'];
 
-export function auditarDocumentosDeEntrega({ cwd = process.cwd(), subpastasArchiveStaged = [] }) {
+function lerEntregaNoAlvoGit(cwd, caminhoRel, modoCi) {
+  const ref = modoCi ? `HEAD:${caminhoRel}` : `:${caminhoRel}`;
+  try {
+    return execFileSync('git', ['-c', 'core.quotePath=false', 'show', ref], {
+      cwd,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return null;
+  }
+}
+
+export function auditarDocumentosDeEntrega({
+  cwd = process.cwd(),
+  subpastasArchiveStaged = [],
+  modoCi = false,
+  validarNoGit = false,
+}) {
   const erros = [];
   const pastaEntregas = join(cwd, 'docs', 'entregas');
   if (!existsSync(pastaEntregas) || subpastasArchiveStaged.length === 0) {
     return erros;
   }
+
+  const usarGit = validarNoGit && existsSync(join(cwd, '.git'));
 
   for (const sub of subpastasArchiveStaged) {
     const nomeFatia = extrairNomeFatiaCanonica(sub);
@@ -33,17 +54,27 @@ export function auditarDocumentosDeEntrega({ cwd = process.cwd(), subpastasArchi
     const caminhoRel = `docs/entregas/${nomeFatia}.md`;
     const caminhoAbs = join(pastaEntregas, `${nomeFatia}.md`);
 
-    if (!existsSync(caminhoAbs)) {
+    let conteudo = null;
+    if (usarGit) {
+      conteudo = lerEntregaNoAlvoGit(cwd, caminhoRel, modoCi);
+    } else if (existsSync(caminhoAbs)) {
+      conteudo = readFileSync(caminhoAbs, 'utf8');
+    }
+
+    if (conteudo === null) {
+      const detalhe =
+        usarGit && existsSync(caminhoAbs)
+          ? `o arquivo '${caminhoRel}' existe no disco, mas não foi adicionado ao commit (staged)`
+          : `o arquivo '${caminhoRel}' não foi criado`;
       erros.push(
         `Documento Persistente de Entrega Ausente (Fatia 32 / D60):\n` +
-        `A fatia '${nomeFatia}' foi arquivada em 'openspec/changes/archive/${sub}', mas o arquivo '${caminhoRel}' não foi criado.\n\n` +
+        `A fatia '${nomeFatia}' foi arquivada em 'openspec/changes/archive/${sub}', mas ${detalhe}.\n\n` +
         `-> Solução: Crie '${caminhoRel}' em linguagem natural e prática com as seções:\n` +
         `   ${CABECALHOS_OBRIGATORIOS.join(', ')} (mínimo 8 linhas úteis) e execute 'git add ${caminhoRel}'.`
       );
       continue;
     }
 
-    const conteudo = readFileSync(caminhoAbs, 'utf8');
     const linhasUteis = conteudo
       .split(/\r?\n/)
       .map((l) => l.trim())

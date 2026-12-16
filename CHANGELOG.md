@@ -16,6 +16,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - [auditar-openspec.mjs](template/scripts/lib/auditar-openspec.mjs) passou a exigir fronteira de palavra em `\bRed\b`/`\bTDD\b` (impedindo palavras como `rede`/`redesign`/`reduzir` de burlarem Test-First), a reconhecer cabeçalhos ``### `[x] ...` — `fatia-XX` `` e a validar `\bENTRA\b` no roadmap.
   - [auditar-matriz-requisitos.mjs](template/scripts/lib/auditar-matriz-requisitos.mjs) passou a reutilizar `ehPonteiroDeDisco` na coluna `Prova Real`, eliminando falsos positivos com SemVer (`v4.3.0`), expressões (`res.status`), MIME types e rotas `/...`.
   - Nova suíte [fix-auditar-openspec-e-matriz.test.mjs](tests/fix-auditar-openspec-e-matriz.test.mjs).
+- **Leitura via Staging/CI em `auditar-entregas` e `.env.example`, além de CI Template Exato:**
+  - [auditar-entregas.mjs](template/scripts/lib/auditar-entregas.mjs) e [verificar-governanca.mjs](template/scripts/verificar-governanca.mjs) passaram a validar `docs/entregas/fatia-XX-*.md` no alvo Git (`:arquivo` / `HEAD:arquivo`), bloqueando falso verde quando o arquivo existe no disco sem `git add`.
+  - [sensores-codigo.mjs](template/scripts/lib/sensores-codigo.mjs) passou a ler `.env.example`/`.env.template` do alvo Git e a detectar segredos longos entre aspas.
+  - [template/.github/workflows/ci.yml](template/.github/workflows/ci.yml) substituiu `npm run | grep` por verificação exata de chaves em `package.json.scripts` (com `if/elif` em `typecheck`/`type-check`) e passou a detectar `.csproj` em subpastas (`find . -maxdepth 3`).
+  - Nova suíte [fix-entregas-env-e-ci-template.test.mjs](tests/fix-entregas-env-e-ci-template.test.mjs).
 
 ---
 

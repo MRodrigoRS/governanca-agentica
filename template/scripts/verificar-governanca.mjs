@@ -261,6 +261,8 @@ export function executarAuditoria(cwd = process.cwd()) {
       ...auditarDocumentosDeEntrega({
         cwd,
         subpastasArchiveStaged: [...subpastasArchiveStaged],
+        modoCi,
+        validarNoGit: true,
       })
     );
   }

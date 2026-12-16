@@ -76,10 +76,11 @@ jobs:
               echo "[CI ERRO] package.json encontrado, mas nenhum lockfile versionado (package-lock.json, pnpm-lock.yaml, yarn.lock, bun.lockb, bun.lock) foi comitado!"
               exit 1
             fi
-            if npm run | grep -E -q "typecheck|type-check"; then npm run typecheck || npm run type-check; fi
-            if npm run | grep -q "lint"; then npm run lint; fi
-            if npm run | grep -q "test"; then npm test; fi
-            if npm run | grep -q "build"; then npm run build; fi
+            HAS_SCRIPT() { node -e "const s=(JSON.parse(require('fs').readFileSync('package.json','utf8')).scripts||{}); process.exit(Object.prototype.hasOwnProperty.call(s,process.argv[1])?0:1)" "$1"; }
+            if HAS_SCRIPT typecheck; then npm run typecheck; elif HAS_SCRIPT type-check; then npm run type-check; fi
+            if HAS_SCRIPT lint; then npm run lint; fi
+            if HAS_SCRIPT test; then npm test; fi
+            if HAS_SCRIPT build; then npm run build; fi
             if [ -f "prisma/schema.prisma" ] && [ -n "$DATABASE_URL" ]; then npx prisma migrate status; fi
             if [ -f "package-lock.json" ]; then
               npm audit --omit=dev --audit-level=critical
@@ -124,7 +125,7 @@ jobs:
 
       - name: Executar Checagens .NET / C# (se *.sln ou *.csproj existir)
         run: |
-          if ls *.sln 1> /dev/null 2>&1 || ls *.csproj 1> /dev/null 2>&1; then
+          if find . -maxdepth 3 \( -name "*.sln" -o -name "*.csproj" \) -print -quit | grep -q .; then
             dotnet restore
             dotnet build --no-restore
             dotnet test --no-build
