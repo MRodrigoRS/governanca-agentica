@@ -246,7 +246,9 @@ describe('Fatia 19: Blindagem do Motor, Agregador de Erros e Fechamento Atômico
     assert.equal(typeof mod.ehArquivoIsentoDeTetoMonolito, 'function', 'verificar-governanca.mjs deve re-exportar ehArquivoIsentoDeTetoMonolito');
 
     const arquivosAuditar = [
-      join(dirTemplateScripts, 'verificar-governanca.mjs'),
+      ...readdirSync(dirTemplateScripts)
+        .filter((f) => f.endsWith('.mjs'))
+        .map((f) => join(dirTemplateScripts, f)),
       ...readdirSync(join(dirTemplateScripts, 'lib'))
         .filter((f) => f.endsWith('.mjs'))
         .map((f) => join(dirTemplateScripts, 'lib', f)),

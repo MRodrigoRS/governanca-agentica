@@ -428,8 +428,8 @@ test('deve_preservar_constituicao_com_tabela_de_re_mapeamento_e_cartao_de_invari
   const projectContent = readFileSync(projectPath, 'utf8');
   const hookContent = readFileSync(hookPath, 'utf8');
 
-  // 13 Artigos preservados
-  for (let i = 1; i <= 13; i++) {
+  // 14 Artigos preservados
+  for (let i = 1; i <= 14; i++) {
     assert.match(constContent, new RegExp(`## Artigo ${i} —`));
   }
 

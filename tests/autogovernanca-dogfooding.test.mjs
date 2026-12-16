@@ -190,5 +190,21 @@ describe('Auto-Governança da Matriz (Dogfooding em Fonte Única — Fatia 13)',
     assert.match(sensoresCodigo, /CLAUDE_PROJECT_DIR/, "sensores-codigo.mjs deve ignorar 'CLAUDE_PROJECT_DIR' em variaveisIgnoradas");
     assert.match(blocoPreCommit, /git-diff-helper\.mjs/, 'lefthook.yml pre-commit deve checar sintaxe de git-diff-helper.mjs');
     assert.match(ci, /sensores-codigo\.mjs/, '.github/workflows/ci.yml deve checar sintaxe de sensores-codigo.mjs');
+
+    const dirScripts = join(raiz, 'template', 'scripts');
+    const todosScripts = [
+      ...readdirSync(dirScripts).filter((f) => f.endsWith('.mjs')).map((f) => `template/scripts/${f}`),
+      ...readdirSync(join(dirScripts, 'lib')).filter((f) => f.endsWith('.mjs')).map((f) => `template/scripts/lib/${f}`),
+    ];
+    for (const rel of todosScripts) {
+      assert.ok(
+        blocoPreCommit.includes(rel),
+        `lefthook.yml pre-commit syntax-check deve incluir '${rel}'`
+      );
+      assert.ok(
+        ci.includes(rel),
+        `.github/workflows/ci.yml syntax-check deve incluir '${rel}'`
+      );
+    }
   });
 });

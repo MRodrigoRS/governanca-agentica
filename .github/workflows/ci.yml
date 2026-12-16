@@ -30,6 +30,7 @@ jobs:
           node --check template/scripts/validar-commit-msg.mjs
           node --check template/scripts/hook-agente.mjs
           node --check template/scripts/gerar-prompt-ui.mjs
+          node --check template/scripts/painel-projeto.mjs
           node --check template/scripts/lib/classificar-arquivos.mjs
           node --check template/scripts/lib/classificar-cerimonia.mjs
           node --check template/scripts/lib/lefthook-runner.mjs
@@ -40,6 +41,10 @@ jobs:
           node --check template/scripts/lib/sensores-indices.mjs
           node --check template/scripts/lib/sensores-maturidade.mjs
           node --check template/scripts/lib/auditar-entregas.mjs
+          node --check template/scripts/lib/metricas-git.mjs
+          node --check template/scripts/lib/painel-html.mjs
+          node --check template/scripts/lib/verificar-atualizacao.mjs
+          node --check template/scripts/lib/hook-guards.mjs
 
       - name: Executar bateria de testes unitários da Governança
         run: |

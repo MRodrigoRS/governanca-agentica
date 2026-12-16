@@ -73,7 +73,7 @@ Este repositório matriz é *stateless* e não opera banco relacional ou `erDiag
 | **Padrão Universal Puro (D40)** | Estrutura agnóstica (`AGENTS.md` + `.agents/`) sem wrappers proprietários redundantes. |
 | **Fatia / Rolling Wave** | Unidade incremental de entrega registrada em `openspec/roadmap.md` com especificação Just-in-Time em `openspec/changes/`. |
 | **Via 1a / 1b / 1.5 / 2** | Graus proporcionais de cerimônia validados por `classificar-cerimonia.mjs` no estágio `commit-msg` e `--ci`. |
-| **Catraca Anti-Monólito** | Bloqueio que impede arquivos legados > 350 linhas úteis (como `verificar-governanca.mjs`) de crescerem sem modularização em `lib/`. |
+| **Catraca Anti-Monólito** | Bloqueio que impede scripts de produção de excederem 350 linhas úteis sem modularização em `lib/`. |
 | **Tríade de Âncora** | Isolamento obrigatório no Linear MCP: Workspace (`rr-diario-agents`), Equipe (`RR`) e Projeto (`P-RR-2`). |
 
 ---
@@ -106,7 +106,7 @@ Este repositório matriz é *stateless* e não opera banco relacional ou `erDiag
 | **Auditor Matriz de Requisitos** | `template/scripts/lib/auditar-matriz-requisitos.mjs` | Auditoria *opt-in* de `template/openspec/matriz-requisitos.md.jinja` e resumo para `SessionStart` | `tests/auditar-matriz-requisitos.test.mjs` |
 | **Auditor de Entregas Persistentes** | `template/scripts/lib/auditar-entregas.mjs` | Trava determinística que exige `docs/entregas/fatia-XX-*.md` ao arquivar fatias `Via 2` | `tests/documento-entregas.test.mjs` |
 | **Validador de Commits** | `template/scripts/validar-commit-msg.mjs` | Hook `commit-msg` (Conventional Commits PT-BR + vínculo OpenSpec/CHANGELOG) | `tests/validar-commit-msg.test.mjs` |
-| **Runtime de Hooks de Agente** | `template/scripts/hook-agente.mjs` | Proteção `PreToolUse` (`--no-verify`, env protegido, `force_ask`) e resumo `SessionStart` | `tests/hook-agente.test.mjs` |
+| **Runtime de Hooks de Agente** | `template/scripts/hook-agente.mjs` | Orquestração `PreToolUse`, `PostToolUse` e `SessionStart` apoiada pelos guardas puros em `template/scripts/lib/hook-guards.mjs` | `tests/hook-agente.test.mjs` |
 | **Docs Modelo do Template** | `template/docs/` | Modelos vivos copiados aos consumidores (arquitetura, reúso, particularidades, runbook, aprendizados, entregas) | `tests/template-docs.test.mjs` |
 | **Auto-Specs e Roadmap da Matriz** | `openspec/` | Rolling Wave em `openspec/roadmap.md`, specs consolidadas e deltas da própria governança | `openspec/roadmap.md` |
 | **Decisões Históricas da Matriz** | `00_INDICE_E_DECISOES.md` | Registro canônico de decisões (`D1`–`D63`), sem pasta separada de ADRs na matriz | `tests/` |

@@ -20,7 +20,7 @@ description: "Regras específicas do repositório matriz governanca-agentica (Co
 ## 2. Scripts Determinísticos e Catraca Anti-Monólito
 - Todos os arquivos em `template/scripts/` e `tests/` devem usar JavaScript ESM puro sem dependências externas de `npm`.
 - `template/scripts/*.mjs` são classificados como código de produção nesta matriz (`classificar-arquivos.mjs`).
-- Como `template/scripts/verificar-governanca.mjs` excede 350 linhas úteis, novas regras/sensores devem ser extraídos em módulos dedicados sob `template/scripts/lib/` sem aumentar o monólito principal.
+- Todos os scripts em `template/scripts/` e `template/scripts/lib/` devem permanecer abaixo do teto de 350 linhas úteis (Artigo 14); novos sensores e guardas devem nascer em módulos dedicados sob `template/scripts/lib/`.
 - Variáveis exclusivas de ambiente/harness (como `CLAUDE_PROJECT_DIR`, `CI`, `PATH`) que não pertencem a `.env.example` devem estar em `variaveisIgnoradas` no verificador.
 
 ---

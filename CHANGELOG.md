@@ -22,6 +22,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - [template/.github/workflows/ci.yml](template/.github/workflows/ci.yml) substituiu `npm run | grep` por verificação exata de chaves em `package.json.scripts` (com `if/elif` em `typecheck`/`type-check`) e passou a detectar `.csproj` em subpastas (`find . -maxdepth 3`).
   - Nova suíte [fix-entregas-env-e-ci-template.test.mjs](tests/fix-entregas-env-e-ci-template.test.mjs).
 
+### Alterado
+- **Desmonolitização de `hook-agente.mjs` e Paridade Total de `syntax-check` / Anti-Monólito (Via 1.5):**
+  - Extração dos guardas puros de [hook-agente.mjs](template/scripts/hook-agente.mjs) para [hook-guards.mjs](template/scripts/lib/hook-guards.mjs), trazendo todos os scripts sob `template/scripts/` para ≤ 350 linhas úteis e ampliando a trava em [blindagem-motor-e-agregador.test.mjs](tests/blindagem-motor-e-agregador.test.mjs).
+  - Inclusão de todos os scripts `.mjs` no `syntax-check` de [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml) com guarda dinâmica em [autogovernanca-dogfooding.test.mjs](tests/autogovernanca-dogfooding.test.mjs), além de `bun.lock` em [metricas-git.mjs](template/scripts/lib/metricas-git.mjs), `Artigo 1..14` em [desburocratizacao-sdd-v4.test.mjs](tests/desburocratizacao-sdd-v4.test.mjs) e atualização das notas anti-monólito em [matriz-governanca.md](.agents/rules/matriz-governanca.md), [docs/particularidades.md](docs/particularidades.md) e [docs/arquitetura.md](docs/arquitetura.md).
+
 ---
 
 ## [4.25.1] - 2026-12-15
