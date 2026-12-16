@@ -5,6 +5,16 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ---
 
+## [Não publicado]
+
+### Corrigido
+- **Sensor Anti-Apodrecimento com `git mv`, Git UTF-8/`$id` e Falsos Positivos de Ponteiro:**
+  - [git-diff-helper.mjs](template/scripts/lib/git-diff-helper.mjs) passou a usar `execFileSync('git', ['-c', 'core.quotePath=false', ...])` (eliminando escape octal em acentos PT-BR e expansão de `$id` no shell Linux) e a expor `arquivoAnterior` em renomeações (`R...`).
+  - [sensores-indices.mjs](template/scripts/lib/sensores-indices.mjs) passou a comparar `arquivoAnterior` em `git mv` (fechando o falso negativo em `docs/catalogo-reuso.md` e `docs/arquitetura.md §5`) e a ignorar MIME types (`application/json`), datas (`DD/MM/AAAA`) e rotas/comandos iniciados por `/` (`/api/saude`) em `ehPonteiroDeDisco`.
+  - Nova suíte [fix-sensores-indices-e-git-diff.test.mjs](tests/fix-sensores-indices-e-git-diff.test.mjs).
+
+---
+
 ## [4.25.1] - 2026-12-15
 
 ### Alterado

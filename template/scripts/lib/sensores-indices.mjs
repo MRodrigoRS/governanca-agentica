@@ -62,8 +62,11 @@ function ehArquivoRaizConhecido(caminho) {
 export function ehPonteiroDeDisco(caminho, { cwd = null } = {}) {
   if (!caminho || /[\s*<>{}()]/.test(caminho) || caminho.startsWith('Ex.:')) return false;
   if (/^https?:\/\//i.test(caminho)) return false;
+  if (caminho.startsWith('/')) return false;
   if (/^@[a-z0-9_.-]+\/[a-z0-9_.-]+(?:\/[a-z0-9_.-]+)*(?:@[^\s]+)?$/i.test(caminho)) return false;
   if (/^v?\d+\.\d+(?:\.\d+)?(?:-[a-z0-9.-]+)?$/i.test(caminho)) return false;
+  if (/^(?:application|text|image|audio|video|font|multipart)\/[a-z0-9.+-]+$/i.test(caminho)) return false;
+  if (/^(?:(?:DD|MM|AA|AAAA|YY|YYYY|\d{1,4})\/)+(?:DD|MM|AA|AAAA|YY|YYYY|\d{1,4})$/i.test(caminho)) return false;
 
   if (caminho.includes('/')) return true;
   if (ehArquivoRaizConhecido(caminho)) return true;
@@ -127,7 +130,7 @@ function auditarPonteirosTabela({
     const status = item.status || '';
     if (status !== 'D' && !status.startsWith('R')) continue;
 
-    const arqRemovidoNorm = item.arquivo.replace(/\\/g, '/');
+    const arqRemovidoNorm = (item.arquivoAnterior || item.arquivo).replace(/\\/g, '/');
     for (const p of ponteiros) {
       const pNorm = p.caminho.replace(/\\/g, '/');
       const pPrefixo = pNorm.endsWith('/') ? pNorm : `${pNorm}/`;
