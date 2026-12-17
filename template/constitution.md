@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.28.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.29.0 — não edite este bloco; alterações no repositório da governança -->
 # Constituição do Projeto — Governança
 
 > **Papel:** Lei Suprema do repositório (agentes de IA e humanos).

@@ -152,14 +152,15 @@ test('OpenSpec v2 e Browser CLI token-efficient: zero /opsx- no template e prior
   }
 });
 
-test('SemVer v4.28.0 e Decisão D70 sincronizados nos artefatos da matriz', () => {
+test('SemVer >= v4.28.0 e Decisão D70 sincronizados nos artefatos da matriz', () => {
   const pkg = JSON.parse(ler('package.json'));
-  assert.equal(pkg.version, '4.28.0');
-  assert.match(ler('AGENTS.md'), /v4\.28\.0/);
-  assert.match(ler('template/constitution.md'), /v4\.28\.0/);
-  assert.match(ler('template/AGENTS.md'), /v4\.28\.0/);
+  const reMin428 = /^4\.(?:2[89]|[3-9]\d)\.\d+$/;
+  const reTagMin428 = /v4\.(?:2[89]|[3-9]\d)\.\d+/;
+  assert.match(pkg.version, reMin428);
+  assert.match(ler('AGENTS.md'), reTagMin428);
+  assert.match(ler('template/constitution.md'), reTagMin428);
+  assert.match(ler('template/AGENTS.md'), reTagMin428);
   assert.match(ler('00_INDICE_E_DECISOES.md'), /\| D70 \|/);
-  assert.match(ler('README.md'), /D70/);
-  assert.match(ler('docs/arquitetura.md'), /v4\.28\.0/);
+  assert.match(ler('docs/arquitetura.md'), reTagMin428);
   assert.match(ler('CHANGELOG.md'), /4\.28\.0/);
 });

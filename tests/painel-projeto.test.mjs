@@ -164,4 +164,211 @@ describe('Fatia 30: Painel Web Local de Métricas Git e Tokens (v4.16.0 / D58)',
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
     assert.match(changelog, /## \[4\.16\.0\]/, 'CHANGELOG.md deve conter seção ## [4.16.0]');
   });
+
+  test('4_coletor_metricas_governanca_roadmap_delta_handoff_contexto_e_fallback', async () => {
+    const { coletarMetricasGovernanca } = await import('../template/scripts/lib/metricas-governanca.mjs');
+
+    // Cenário A: repositório sem OpenSpec (graceful fallback)
+    const repoVazio = criarRepoTemporario();
+    try {
+      const govVazio = coletarMetricasGovernanca(repoVazio);
+      assert.equal(govVazio.roadmap.existe, false, 'Sem roadmap.md deve retornar existe=false');
+      assert.equal(govVazio.roadmap.total, 0);
+      assert.equal(govVazio.deltaAtivo, null, 'Sem delta ativo deve retornar null');
+      assert.equal(govVazio.handoff, null, 'Sem handoff deve retornar null');
+      assert.equal(govVazio.saude.matrizRequisitos, null);
+      assert.equal(govVazio.saude.atualizacao, null);
+      assert.equal(typeof govVazio.assinatura, 'string');
+      assert.ok(govVazio.assinatura.length > 0);
+    } finally {
+      rmSync(repoVazio, { recursive: true, force: true });
+    }
+
+    // Cenário B: repositório completo com roadmap, delta ativo, tasks, handoff, contexto, matriz e cache
+    const repo = criarRepoTemporario();
+    try {
+      mkdirSync(join(repo, 'openspec', 'changes', 'fatia-02-painel', 'specs', 'painel'), { recursive: true });
+      mkdirSync(join(repo, '.agents', 'rules'), { recursive: true });
+      writeFileSync(
+        join(repo, 'openspec', 'roadmap.md'),
+        [
+          '# Roadmap',
+          '### `[x] Concluído` — `fatia-01-fundacao`',
+          '- **Objetivo de Valor:** Base inicial.',
+          '### `[~] Em Andamento` — `fatia-02-painel`',
+          '- **Objetivo de Valor:** Painel ao vivo.',
+          '### `[ ] Pendente` — `fatia-03-extra`',
+          '- **Objetivo de Valor:** Futuro.',
+        ].join('\n'),
+        'utf8'
+      );
+      writeFileSync(join(repo, 'openspec', 'changes', 'fatia-02-painel', 'proposal.md'), '# Proposta\n', 'utf8');
+      writeFileSync(join(repo, 'openspec', 'changes', 'fatia-02-painel', 'design.md'), '# Design\n', 'utf8');
+      writeFileSync(join(repo, 'openspec', 'changes', 'fatia-02-painel', 'specs', 'painel', 'spec.md'), '# Spec\n', 'utf8');
+      const caminhoTasks = join(repo, 'openspec', 'changes', 'fatia-02-painel', 'tasks.md');
+      writeFileSync(
+        caminhoTasks,
+        '# Tarefas\n- [x] Tarefa 1 concluída\n- [x] Tarefa 2 concluída\n- [ ] Tarefa 3 pendente\n',
+        'utf8'
+      );
+      writeFileSync(
+        join(repo, '.agents', 'handoff.md'),
+        '**Status:** Em andamento\n**Próximo passo:** Finalizar tarefa 3.\n',
+        'utf8'
+      );
+      writeFileSync(join(repo, 'AGENTS.md'), '# AGENTS\nInstruções principais.\n', 'utf8');
+      writeFileSync(join(repo, 'constitution.md'), '# Constituição\nArtigos.\n', 'utf8');
+      writeFileSync(join(repo, '.agents', 'rules', 'web.md'), '# Regra Web\n', 'utf8');
+      writeFileSync(
+        join(repo, 'openspec', 'matriz-requisitos.md'),
+        '| ID | Status |\n|---|---|\n| REQ-01 | [x] Entregue |\n| REQ-02 | [~] Em andamento |\n| REQ-03 | [ ] Pendente |\n',
+        'utf8'
+      );
+      writeFileSync(join(repo, '.copier-answers.yml'), '_commit: v4.28.0\n_src_path: gh:MRodrigoRS/governanca-agentica\n', 'utf8');
+      writeFileSync(
+        join(repo, '.git', 'governanca-update-cache.json'),
+        JSON.stringify({ ultimaChecagemMs: Date.now(), ultimaTag: 'v4.29.0' }),
+        'utf8'
+      );
+
+      const gov1 = coletarMetricasGovernanca(repo);
+      assert.equal(gov1.roadmap.existe, true);
+      assert.equal(gov1.roadmap.total, 3);
+      assert.equal(gov1.roadmap.concluidas, 1);
+      assert.equal(gov1.roadmap.emAndamento, 1);
+      assert.equal(gov1.roadmap.pendentes, 1);
+      assert.equal(gov1.roadmap.percentual, 33);
+
+      assert.ok(gov1.deltaAtivo, 'Deve detectar delta ativo');
+      assert.equal(gov1.deltaAtivo.slug, 'fatia-02-painel');
+      assert.equal(gov1.deltaAtivo.estagioAtual, 'tasks');
+      assert.deepEqual(gov1.deltaAtivo.artefatos, { proposal: true, design: true, specs: true, tasks: true });
+      assert.equal(gov1.deltaAtivo.tarefas.total, 3);
+      assert.equal(gov1.deltaAtivo.tarefas.concluidas, 2);
+      assert.equal(gov1.deltaAtivo.tarefas.pendentes, 1);
+      assert.equal(gov1.deltaAtivo.tarefas.percentual, 67);
+
+      assert.ok(gov1.handoff, 'Deve ler handoff.md');
+      assert.equal(gov1.handoff.status, 'Em andamento');
+      assert.match(gov1.handoff.proximoPasso, /Finalizar tarefa 3/);
+
+      assert.ok(gov1.contextoAbertura.totalTokens > 0);
+      assert.ok(gov1.contextoAbertura.arquivos.length >= 3);
+
+      assert.deepEqual(gov1.saude.matrizRequisitos, { total: 3, entregues: 1, emAndamento: 1, pendentes: 1 });
+      assert.equal(gov1.saude.atualizacao.disponivel, true);
+      assert.equal(gov1.saude.atualizacao.versaoAtual, 'v4.28.0');
+      assert.equal(gov1.saude.atualizacao.versaoMaisRecente, 'v4.29.0');
+
+      // Marcar última tarefa como concluída deve mudar estágio para pronto_gate2 e alterar assinatura
+      writeFileSync(
+        caminhoTasks,
+        '# Tarefas\n- [x] Tarefa 1 concluída\n- [x] Tarefa 2 concluída\n- [x] Tarefa 3 pendente\n',
+        'utf8'
+      );
+      const gov2 = coletarMetricasGovernanca(repo);
+      assert.equal(gov2.deltaAtivo.tarefas.concluidas, 3);
+      assert.equal(gov2.deltaAtivo.estagioAtual, 'pronto_gate2');
+      assert.notEqual(gov2.assinatura, gov1.assinatura, 'Mudança em tasks.md deve alterar assinatura');
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
+  test('5_endpoint_api_governanca_em_tempo_real_e_retrocompatibilidade_json', async () => {
+    const repo = criarRepoTemporario();
+    try {
+      mkdirSync(join(repo, 'openspec', 'changes', 'fatia-10-live'), { recursive: true });
+      const caminhoTasks = join(repo, 'openspec', 'changes', 'fatia-10-live', 'tasks.md');
+      writeFileSync(caminhoTasks, '# Tarefas\n- [ ] Tarefa A\n- [ ] Tarefa B\n', 'utf8');
+
+      // --json deve manter campos Git e incluir objeto governanca
+      const saidaJson = execFileSync(
+        process.execPath,
+        [join(dirTemplate, 'scripts', 'painel-projeto.mjs'), '--json', '--cwd', repo],
+        { encoding: 'utf8' }
+      );
+      const parsed = JSON.parse(saidaJson);
+      assert.equal(parsed.resumo.totalCommits, 2);
+      assert.ok(parsed.governanca, '--json deve incluir campo governanca');
+      assert.equal(parsed.governanca.deltaAtivo.slug, 'fatia-10-live');
+      assert.equal(parsed.governanca.deltaAtivo.tarefas.concluidas, 0);
+
+      const proc = spawn(
+        process.execPath,
+        [join(dirTemplate, 'scripts', 'painel-projeto.mjs'), '--no-open', '--port', '0', '--cwd', repo],
+        { stdio: ['ignore', 'pipe', 'pipe'] }
+      );
+
+      const url = await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('Timeout aguardando servidor subir')), 5000);
+        let buffer = '';
+        proc.stdout.on('data', (chunk) => {
+          buffer += chunk.toString();
+          const m = buffer.match(/http:\/\/127\.0\.0\.1:\d+/);
+          if (m) {
+            clearTimeout(timeout);
+            resolve(m[0]);
+          }
+        });
+        proc.on('exit', (code) => {
+          clearTimeout(timeout);
+          reject(new Error(`Servidor encerrou prematuramente (${code}): ${buffer}`));
+        });
+      });
+
+      const r1 = await fetch(`${url}/api/governanca`);
+      assert.equal(r1.status, 200, 'GET /api/governanca deve retornar 200');
+      const g1 = await r1.json();
+      assert.equal(g1.deltaAtivo.tarefas.concluidas, 0);
+
+      // Edita tasks.md sem commit Git -> polling /api/governanca reflete na hora
+      writeFileSync(caminhoTasks, '# Tarefas\n- [x] Tarefa A\n- [ ] Tarefa B\n', 'utf8');
+      const r2 = await fetch(`${url}/api/governanca`);
+      assert.equal(r2.status, 200);
+      const g2 = await r2.json();
+      assert.equal(g2.deltaAtivo.tarefas.concluidas, 1);
+      assert.notEqual(g2.assinatura, g1.assinatura);
+
+      const rMet = await fetch(`${url}/api/metricas`);
+      const met = await rMet.json();
+      assert.ok(met.governanca, 'GET /api/metricas deve incluir governanca');
+      assert.equal(met.governanca.deltaAtivo.tarefas.concluidas, 1);
+
+      await fetch(`${url}/api/encerrar`, { method: 'POST' });
+      await new Promise((resolve) => proc.on('exit', resolve));
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
+  test('6_interface_modular_abas_animacoes_polling_e_limite_350_linhas', async () => {
+    const { renderizarHtmlPainel } = await import('../template/scripts/lib/painel-html.mjs');
+    const html = renderizarHtmlPainel();
+
+    assert.match(html, /Governança &amp; Fatias|Governança & Fatias/, 'Deve conter aba Governança & Fatias');
+    assert.match(html, /Métricas Git &amp; Código|Métricas Git & Código/, 'Deve conter aba Métricas Git & Código');
+    assert.match(html, /Ao vivo/i, 'Deve conter indicador Ao vivo');
+    assert.match(html, /btn-ao-vivo/, 'Deve conter botão Pausar/Retomar Ao vivo');
+    assert.match(html, /\/api\/governanca/, 'Script deve consultar /api/governanca');
+    assert.match(html, /\/api\/metricas/, 'Script deve consultar /api/metricas');
+    assert.match(html, /document\.hidden/, 'Polling deve pausar quando aba estiver oculta');
+    assert.match(html, /prefers-reduced-motion:\s*reduce/, 'CSS deve respeitar prefers-reduced-motion');
+    assert.match(html, /Evolução de Linhas/, 'Deve preservar bloco legado Evolução de Linhas');
+    assert.match(html, /Top Arquivos/, 'Deve preservar bloco legado Top Arquivos');
+    assert.match(html, /Commits Recentes/, 'Deve preservar bloco legado Commits Recentes');
+
+    const modulosPainel = [
+      join(dirTemplate, 'scripts', 'painel-projeto.mjs'),
+      join(dirTemplate, 'scripts', 'lib', 'metricas-governanca.mjs'),
+      join(dirTemplate, 'scripts', 'lib', 'painel-estilos.mjs'),
+      join(dirTemplate, 'scripts', 'lib', 'painel-script.mjs'),
+      join(dirTemplate, 'scripts', 'lib', 'painel-html.mjs'),
+    ];
+    for (const arq of modulosPainel) {
+      assert.ok(existsSync(arq), `Módulo modular do painel deve existir: ${arq}`);
+      const linhasUteis = readFileSync(arq, 'utf8').split(/\r?\n/).filter((l) => l.trim().length > 0).length;
+      assert.ok(linhasUteis <= 350, `${arq} excedeu 350 linhas úteis (${linhasUteis})`);
+    }
+  });
 });

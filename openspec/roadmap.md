@@ -531,6 +531,19 @@
   5. **Test-First (`tests/anti-diluicao-skills-e-openspec-v2.test.mjs`) + SemVer `v4.28.0` (`D70`):** validar orçamento de abertura, preservação de `@[constitution.md]`, `references/*.md` e teto de linhas nas 4 skills, frontmatter `agentskills.io` nas 20 skills, zero `/opsx-`, prioridade Browser CLI e sincronia `v4.28.0` / `D70`.
 - **O que FICA DE FORA:** Remoção de `@[constitution.md]` da abertura (rejeitada pelo humano), criação de `openspec/schemas/governanca-v4/schema.yaml` customizado e pipeline de *trigger evals* automatizados (registrados em `openspec/radar-oportunidades.md`).
 
+---
+
+### `[x] Concluído` — `fatia-43-painel-vivo-governanca`
+- **Depende de:** `fatia-42-anti-diluicao-agents-skills-e-openspec-v2`
+- **Objetivo de Valor:** Evoluir o painel local (`painel-projeto.mjs`) para um **Painel Vivo da Governança** com visual refeito, animações suaves e atualização automática em tempo real (polling inteligente leve via `GET /api/governanca`, sem locks de `fs.watch` no Windows), unindo o acompanhamento vivo do fluxo OpenSpec/Roadmap/Handoff/Orçamento de Contexto/Saúde à aba de Métricas Git & Código, mantendo zero dependências externas e teto anti-monólito ≤ 350 linhas (`v4.29.0` / `D71`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/metricas-governanca.mjs`, `template/scripts/lib/painel-estilos.mjs`, `template/scripts/lib/painel-script.mjs`, `template/scripts/lib/painel-html.mjs`, `template/scripts/painel-projeto.mjs`, `tests/painel-projeto.test.mjs`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `package.json`, `template/constitution.md`, `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D71`), `README.md`, `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Coletor Puro `template/scripts/lib/metricas-governanca.mjs` (ESM zero-deps, ≤ 350 linhas):** Lê o estado vivo em disco (`openspec/roadmap.md`, delta ativo em `openspec/changes/`, checklist `- [x]`/`- [ ]` de `tasks.md`, `.agents/handoff.md`, orçamento de tokens na abertura `AGENTS.md` + `constitution.md` + `.agents/rules/`, saúde opt-in de `openspec/matriz-requisitos.md` e status de atualização via leitura passiva do cache `.git/governanca-update-cache.json` sem rede) e calcula uma `assinatura` determinística para detecção de mudança.
+  2. **Endpoints Leves em `template/scripts/painel-projeto.mjs`:** Novo endpoint `GET /api/governanca` (rápido, sem `git log`) para polling inteligente a cada 2,5s; `GET /api/metricas` e `--json` passam a incluir o objeto `governanca` preservando 100% de retrocompatibilidade dos campos Git existentes.
+  3. **Visual Refeito, Animado e Modular (`painel-estilos.mjs` + `painel-script.mjs` + `painel-html.mjs`, todos ≤ 350 linhas):** Layout com cabeçalho fixo (`● Ao vivo`, botão Pausar/Retomar, Atualizar e Encerrar), 2 abas principais (`Governança & Fatias` como inicial + `Métricas Git & Código`), pipeline visual animado do Delta Ativo (`Roadmap → Proposal → Design → Specs → Tasks → Gate 2`), anéis/medidores SVG animados (progresso de tarefas, roadmap e orçamento de abertura), checklist ao vivo de `tasks.md` + card de handoff, lista filtrável do roadmap, cards de saúde rápida, destaque suave nos itens recém-alterados, pausa automática quando aba está oculta (`document.hidden`) e respeito a `prefers-reduced-motion`.
+  4. **Suíte Test-First, `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.29.0` (`D71`).**
+- **O que FICA DE FORA:** `fs.watch`/SSE (evitando locks `EBUSY`/`EPERM` no Windows em `openspec/changes/`), escrita ou mutação de arquivos pelo painel (estritamente somente-leitura), dependências npm externas, execução de rede no painel ou novo sensor em `template/scripts/verificar-governanca.mjs`.
+
 
 
 

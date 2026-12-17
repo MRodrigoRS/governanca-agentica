@@ -1,7 +1,18 @@
-# Changelog — Governança Agêntica (v4.28.0)
+# Changelog — Governança Agêntica (v4.29.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.29.0] - 2026-12-17
+
+### Adicionado
+- **Painel Vivo da Governança em Tempo Real (`fatia-43-painel-vivo-governanca`, D71):**
+  - Novo módulo puro ESM zero-dependências [metricas-governanca.mjs](template/scripts/lib/metricas-governanca.mjs) coletando `openspec/roadmap.md`, delta ativo em `openspec/changes/`, checklist `- [x]`/`- [ ]` de `tasks.md`, `.agents/handoff.md`, orçamento de tokens na abertura (`AGENTS.md` + `constitution.md` + `.agents/rules/`), `openspec/matriz-requisitos.md` (opt-in) e status passivo de atualização (`.git/governanca-update-cache.json`) com `assinatura` determinística.
+  - Novo endpoint ultraleve `GET /api/governanca` em [painel-projeto.mjs](template/scripts/painel-projeto.mjs) para polling inteligente a cada 2,5s (sem `git log` e sem locks `EBUSY`/`EPERM` de `fs.watch` no Windows), mantendo `GET /api/metricas` e `--json` 100% retrocompatíveis com a nova chave `governanca`.
+  - Refatoração visual modular e animada em [painel-estilos.mjs](template/scripts/lib/painel-estilos.mjs), [painel-script.mjs](template/scripts/lib/painel-script.mjs) e [painel-html.mjs](template/scripts/lib/painel-html.mjs) (todos `<= 350` linhas úteis) com cabeçalho fixo `● Ao vivo`, botão Pausar/Retomar, pausa automática em aba oculta (`document.hidden`), 2 abas (`Governança & Fatias` + `Métricas Git & Código`), pipeline animado do delta ativo, anéis SVG, destaque de mudança e respeito a `prefers-reduced-motion`.
+  - Ampliação da suíte Test-First [painel-projeto.test.mjs](tests/painel-projeto.test.mjs) e atualização de `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ---
 

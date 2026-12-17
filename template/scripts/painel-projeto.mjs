@@ -10,6 +10,7 @@
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { coletarMetricasProjeto } from './lib/metricas-git.mjs';
+import { coletarMetricasGovernanca } from './lib/metricas-governanca.mjs';
 import { renderizarHtmlPainel } from './lib/painel-html.mjs';
 
 function parseArgs(argv) {
@@ -65,9 +66,22 @@ export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = 
       return;
     }
 
+    if (req.method === 'GET' && url === '/api/governanca') {
+      try {
+        const governanca = coletarMetricasGovernanca(cwd);
+        responderJson(res, 200, governanca);
+      } catch (erro) {
+        responderJson(res, 500, { erro: erro.message || 'Falha ao ler estado da governança.' });
+      }
+      return;
+    }
+
     if (req.method === 'GET' && url === '/api/metricas') {
       try {
-        const metricas = coletarMetricasProjeto(cwd);
+        const metricas = {
+          ...coletarMetricasProjeto(cwd),
+          governanca: coletarMetricasGovernanca(cwd),
+        };
         responderJson(res, 200, metricas);
       } catch (erro) {
         responderJson(res, 500, { erro: erro.message || 'Falha ao ler repositório Git.' });
@@ -99,7 +113,10 @@ export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = 
 const opcoes = parseArgs(process.argv.slice(2));
 if (opcoes.json) {
   try {
-    const metricas = coletarMetricasProjeto(opcoes.cwd);
+    const metricas = {
+      ...coletarMetricasProjeto(opcoes.cwd),
+      governanca: coletarMetricasGovernanca(opcoes.cwd),
+    };
     console.log(JSON.stringify(metricas, null, 2));
   } catch (erro) {
     console.error(`[governanca] Erro: ${erro.message}`);

@@ -35,3 +35,6 @@ Thumbs.db
 
 # Prompts temporários de redesign UI
 .agents/prompts-ui/
+
+# Screenshots locais de prova visual Pré-Gate 2
+docs/relatorios/entregas/*/prints/
