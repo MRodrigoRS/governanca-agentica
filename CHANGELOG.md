@@ -1,7 +1,18 @@
-# Changelog — Governança Agêntica (v4.30.0)
+# Changelog — Governança Agêntica (v4.31.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.31.0] - 2026-12-17
+
+### Adicionado
+- **Aba `Documentos & Prints` e Paginação de 10 em 10 no Mapa de Fatias (`fatia-45-aba-documentos-prints-e-paginacao`, D73):**
+  - Novo módulo puro ESM zero-dependências [documentos-projeto.mjs](template/scripts/lib/documentos-projeto.mjs) indexando documentos `.md` por grupo (**Essenciais**, **Entregas**, **Conhecimento**, **Governança**) e prints (`.png/.jpg/.jpeg/.webp` exclusivamente sob `docs/relatorios/`), com validação por igualdade exata anti-path-traversal e bloqueio absoluto de `.env*`.
+  - Novas rotas seguras `GET /api/documentos`, `GET /api/documento?caminho=...` e `GET /api/imagem?caminho=...` em [painel-projeto.mjs](template/scripts/painel-projeto.mjs).
+  - Nova 3ª aba **`Documentos & Prints`** modularizada em [painel-script-docs.mjs](template/scripts/lib/painel-script-docs.mjs) (layout mestre-detalhe com busca rápida, leitor seguro e galeria de prints com lightbox `Escape`) e paginador de **10 itens por página** (`Anterior` / `Próxima`) no Mapa de Fatias em [painel-script.mjs](template/scripts/lib/painel-script.mjs), mantendo todos os módulos `<= 350` linhas úteis.
+  - Nova suíte Test-First [painel-documentos-e-paginacao.test.mjs](tests/painel-documentos-e-paginacao.test.mjs) e atualização de `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ---
 

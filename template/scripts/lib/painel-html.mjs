@@ -9,6 +9,7 @@
 
 import { obterEstilosPainel } from './painel-estilos.mjs';
 import { obterScriptPainel } from './painel-script.mjs';
+import { obterScriptDocumentosPainel } from './painel-script-docs.mjs';
 
 export function renderizarHtmlPainel() {
   return `<!DOCTYPE html>
@@ -44,6 +45,7 @@ export function renderizarHtmlPainel() {
 
   <nav class="tabs-bar" role="tablist" aria-label="Seções do painel">
     <button class="tab-btn" type="button" role="tab" data-aba="governanca" aria-selected="true">Governança &amp; Fatias</button>
+    <button class="tab-btn" type="button" role="tab" data-aba="documentos" aria-selected="false">Documentos &amp; Prints</button>
     <button class="tab-btn" type="button" role="tab" data-aba="git" aria-selected="false">Métricas Git &amp; Código</button>
   </nav>
 
@@ -74,7 +76,7 @@ export function renderizarHtmlPainel() {
     </div>
   </div>
 
-  <script>${obterScriptPainel()}</script>
+  <script>${obterScriptPainel()}\n${obterScriptDocumentosPainel()}</script>
 </body>
 </html>`;
 }

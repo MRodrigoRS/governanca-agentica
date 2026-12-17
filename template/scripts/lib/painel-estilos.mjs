@@ -254,6 +254,38 @@ export function obterEstilosPainel() {
       font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.79rem; line-height: 1.55; color: var(--text);
     }
+    .paginador {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .paginador-btns { display: flex; gap: 8px; }
+    .paginador button:disabled { opacity: 0.42; cursor: not-allowed; }
+    .docs-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .select-filtro, .input-busca {
+      min-height: 36px; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-low); color: var(--text); font-size: 0.83rem;
+    }
+    .select-filtro { min-width: 210px; cursor: pointer; }
+    .input-busca { flex: 1 1 240px; }
+    .docs-lista { display: flex; flex-direction: column; gap: 16px; }
+    .doc-grupo-titulo { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .docs-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+    .doc-item {
+      width: 100%; text-align: left; flex-direction: column; align-items: flex-start; gap: 4px;
+      padding: 11px 13px; background: var(--surface-low); min-height: auto; border-radius: 10px;
+    }
+    .doc-item:hover { border-color: var(--accent); background: var(--surface-high); transform: translateY(-1px); }
+    .doc-nome { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .doc-sub { font-size: 0.72rem; color: var(--muted); }
+    .grid-prints { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+    .card-print {
+      display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left;
+      background: var(--surface-low); border-radius: 10px; min-height: auto;
+    }
+    .card-print img { width: 100%; height: 140px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .print-meta { padding: 8px 10px; width: 100%; }
+    .print-nome { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+    .lightbox-img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); }
     @media (max-width: 720px) {
       .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       button { min-height: 36px; }

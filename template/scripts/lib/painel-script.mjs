@@ -19,9 +19,11 @@ export function obterScriptPainel() {
     const bannerErroEl = document.getElementById('banner-erro');
     const msgErroEl = document.getElementById('msg-erro');
 
+    const ITENS_POR_PAGINA = 10;
     const estado = {
       aba: 'governanca',
       filtroRoadmap: 'todas',
+      paginaRoadmap: 1,
       aoVivo: true,
       encerrado: false,
       ultimaAssinatura: null,
@@ -112,7 +114,12 @@ export function obterScriptPainel() {
       const matriz = gov.saude.matrizRequisitos;
       const upd = gov.saude.atualizacao;
 
-      const fatiasFiltradas = gov.roadmap.fatias.filter((f) => estado.filtroRoadmap === 'todas' || f.status === estado.filtroRoadmap);
+      const fatiasFiltradas = gov.roadmap.fatias.filter((f) => estado.filtroRoadmap === 'todas' || f.status === estado.filtroRoadmap).slice().reverse();
+      const totalPaginas = Math.max(1, Math.ceil(fatiasFiltradas.length / ITENS_POR_PAGINA));
+      if (estado.paginaRoadmap > totalPaginas) estado.paginaRoadmap = totalPaginas;
+      const inicioPag = (estado.paginaRoadmap - 1) * ITENS_POR_PAGINA;
+      const fatiasPagina = fatiasFiltradas.slice(inicioPag, inicioPag + ITENS_POR_PAGINA);
+      const fimPag = Math.min(fatiasFiltradas.length, inicioPag + fatiasPagina.length);
       const botoesFiltro = [
         ['todas', 'Todas (' + gov.roadmap.total + ')'],
         ['em_andamento', 'Ativas (' + gov.roadmap.emAndamento + ')'],
@@ -153,21 +160,28 @@ export function obterScriptPainel() {
             <div class="barra-topo"><span>Progresso acumulado do Roadmap</span><span>\${gov.roadmap.concluidas}/\${gov.roadmap.total} (\${gov.roadmap.percentual}%)</span></div>
             <div class="barra-trilho"><div class="barra-fill" style="width:\${gov.roadmap.percentual}%;background:#45dfa4"></div></div>
           </div>
-          \${fatiasFiltradas.length ? '<div class="tabela-wrap"><table><thead><tr><th>Fatia</th><th>Status</th><th>Objetivo</th></tr></thead><tbody>'
-            + fatiasFiltradas.slice().reverse().map((f) => {
+          \${fatiasPagina.length ? '<div class="tabela-wrap"><table><thead><tr><th>Fatia</th><th>Status</th><th>Objetivo</th></tr></thead><tbody>'
+            + fatiasPagina.map((f) => {
               const clsB = f.status === 'concluida' ? 'ok' : (f.status === 'em_andamento' ? 'ativo' : '');
               const txtB = f.status === 'concluida' ? 'Concluída' : (f.status === 'em_andamento' ? 'Em andamento' : 'Pendente');
               return '<tr><td class="mono">' + escaparHtml(f.id) + '</td><td><span class="badge ' + clsB + '">' + txtB + '</span></td><td>' + escaparHtml(f.resumo || '—') + '</td></tr>';
-            }).join('') + '</tbody></table></div>' : '<p class="meta">Nenhuma fatia encontrada para o filtro selecionado.</p>'}
+            }).join('') + '</tbody></table></div>'
+            + '<div class="paginador"><span class="meta">Mostrando ' + (inicioPag + 1) + '–' + fimPag + ' de ' + fatiasFiltradas.length + ' • Página ' + estado.paginaRoadmap + ' de ' + totalPaginas + '</span><div class="paginador-btns"><button type="button" id="btn-pag-ant"' + (estado.paginaRoadmap <= 1 ? ' disabled' : '') + '>Anterior</button><button type="button" id="btn-pag-prox"' + (estado.paginaRoadmap >= totalPaginas ? ' disabled' : '') + '>Próxima</button></div></div>'
+            : '<p class="meta">Nenhuma fatia encontrada para o filtro selecionado.</p>'}
         </section>
       \`;
 
       conteudoEl.querySelectorAll('[data-filtro]').forEach((btn) => {
         btn.addEventListener('click', () => {
           estado.filtroRoadmap = btn.getAttribute('data-filtro');
+          estado.paginaRoadmap = 1;
           renderizarAbaGovernanca();
         });
       });
+      const btnAnt = document.getElementById('btn-pag-ant');
+      const btnProx = document.getElementById('btn-pag-prox');
+      if (btnAnt) btnAnt.addEventListener('click', () => { if (estado.paginaRoadmap > 1) { estado.paginaRoadmap -= 1; renderizarAbaGovernanca(); } });
+      if (btnProx) btnProx.addEventListener('click', () => { if (estado.paginaRoadmap < totalPaginas) { estado.paginaRoadmap += 1; renderizarAbaGovernanca(); } });
       conteudoEl.querySelectorAll('[data-etapa]').forEach((btn) => {
         btn.addEventListener('click', () => abrirModalEtapa(btn.getAttribute('data-etapa')));
       });
@@ -267,6 +281,7 @@ export function obterScriptPainel() {
 
     function renderizarAbaAtual() {
       if (estado.aba === 'governanca') renderizarAbaGovernanca();
+      else if (estado.aba === 'documentos') renderizarAbaDocumentos();
       else renderizarAbaGit();
     }
 

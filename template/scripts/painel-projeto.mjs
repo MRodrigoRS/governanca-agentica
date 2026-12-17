@@ -11,6 +11,7 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { coletarMetricasProjeto } from './lib/metricas-git.mjs';
 import { coletarMetricasGovernanca, lerConteudoEtapaPipeline } from './lib/metricas-governanca.mjs';
+import { lerDocumentoSeguro, lerImagemSegura, listarDocumentosEPrints } from './lib/documentos-projeto.mjs';
 import { renderizarHtmlPainel } from './lib/painel-html.mjs';
 
 function parseArgs(argv) {
@@ -75,6 +76,38 @@ export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = 
         return;
       }
       responderJson(res, 200, etapa);
+      return;
+    }
+
+    if (req.method === 'GET' && url === '/api/documentos') {
+      try {
+        responderJson(res, 200, listarDocumentosEPrints(cwd));
+      } catch (erro) {
+        responderJson(res, 500, { erro: erro.message || 'Falha ao listar documentos.' });
+      }
+      return;
+    }
+
+    if (req.method === 'GET' && url === '/api/documento') {
+      const caminho = urlObj.searchParams.get('caminho') || '';
+      const doc = lerDocumentoSeguro(cwd, caminho);
+      if (!doc) {
+        responderJson(res, 400, { erro: 'Documento inválido ou fora da whitelist.' });
+        return;
+      }
+      responderJson(res, 200, doc);
+      return;
+    }
+
+    if (req.method === 'GET' && url === '/api/imagem') {
+      const caminho = urlObj.searchParams.get('caminho') || '';
+      const img = lerImagemSegura(cwd, caminho);
+      if (!img) {
+        responderJson(res, 400, { erro: 'Imagem inválida ou fora da whitelist.' });
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': img.mimeType, 'Cache-Control': 'no-store' });
+      res.end(img.buffer);
       return;
     }
 

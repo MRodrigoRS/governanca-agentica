@@ -557,6 +557,20 @@
   4. **Atalho `/preferencia`, Integridade Bidirecional, CI/Lefthook, SemVer `v4.30.0` (`D72`) e Suíte Test-First (`tests/preferencias-mantenedor.test.mjs`).**
 - **O que FICA DE FORA:** Criação de nova pasta de skill pesada (mantendo 19 skills no template), banco vetorial/grafo de memória, escrita automática sem consentimento humano ou bloqueio `exit 1` em `verificar-governanca.mjs` quando o arquivo exceder 50 linhas (alerta informativo).
 
+---
+
+### `[x] Concluído` — `fatia-45-aba-documentos-prints-e-paginacao`
+- **Depende de:** `fatia-44-preferencias-do-mantenedor`
+- **Objetivo de Valor:** Adicionar ao Painel Vivo a 3ª aba **`Documentos & Prints`** (leitor centralizado dos documentos vivos do projeto e galeria segura com lightbox dos prints de entregas/vistorias em `docs/relatorios/`) e paginar o **Mapa de Fatias** de 10 em 10 itens, mantendo zero dependências externas, whitelist estrita anti-path-traversal e teto anti-monólito ≤ 350 linhas (`v4.31.0` / `D73`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/documentos-projeto.mjs`, `template/scripts/lib/painel-script-docs.mjs`, `template/scripts/painel-projeto.mjs`, `template/scripts/lib/painel-html.mjs`, `template/scripts/lib/painel-estilos.mjs`, `template/scripts/lib/painel-script.mjs`, `tests/painel-documentos-e-paginacao.test.mjs`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `package.json`, `template/constitution.md`, `template/AGENTS.md`, `AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D73`), `README.md`, `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Módulo Puro `template/scripts/lib/documentos-projeto.mjs` (ESM zero-deps, ≤ 200 linhas):** Lista documentos `.md` dentro da whitelist fechada (`docs/`, `openspec/`, `README.md`, `CHANGELOG.md`, `AGENTS.md`, `constitution.md`) agrupados em **Essenciais**, **Entregas**, **Conhecimento** e **Governança** (com linhas e tokens), lista prints `.png/.jpg/.jpeg/.webp` exclusivamente sob `docs/relatorios/`, e provê `lerDocumentoSeguro` e `lerImagemSegura` validados contra o índice real (bloqueando `.env*` e `..`).
+  2. **3 Rotas Seguras em `template/scripts/painel-projeto.mjs`:** `GET /api/documentos` (índice de documentos e prints), `GET /api/documento?caminho=...` (leitura de `.md` whitelistado; HTTP 400/404 se fora da whitelist) e `GET /api/imagem?caminho=...` (streaming binário com `Content-Type` correto apenas para imagens em `docs/relatorios/`; HTTP 400/404 se fora da whitelist).
+  3. **3ª Aba `Documentos & Prints` (`painel-script-docs.mjs` + `painel-html.mjs` + `painel-estilos.mjs`):** Layout mestre-detalhe (lista lateral agrupada + busca rápida + leitor formatado seguro anti-XSS) e galeria de miniaturas dos prints com ampliação no modal (`Escape` / clique fora).
+  4. **Paginador de 10 em 10 no Mapa de Fatias (`painel-script.mjs`):** Exibe 10 fatias por página (`Mostrando X–Y de Z` + `Anterior` / `Próxima`), resetando para a página 1 ao alternar os filtros (`Todas`, `Ativas`, `Pendentes`, `Concluídas`).
+  5. **Suíte Test-First (`tests/painel-documentos-e-paginacao.test.mjs`), `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.31.0` (`D73`).**
+- **O que FICA DE FORA:** Edição/escrita de documentos ou exclusão de prints pelo painel (estritamente somente-leitura), parser Markdown externo via npm ou acesso a arquivos fora da whitelist fechada.
+
 
 
 

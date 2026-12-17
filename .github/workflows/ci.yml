@@ -46,7 +46,9 @@ jobs:
           node --check template/scripts/lib/metricas-governanca.mjs
           node --check template/scripts/lib/painel-estilos.mjs
           node --check template/scripts/lib/painel-script.mjs
+          node --check template/scripts/lib/painel-script-docs.mjs
           node --check template/scripts/lib/painel-html.mjs
+          node --check template/scripts/lib/documentos-projeto.mjs
           node --check template/scripts/lib/preferencias-mantenedor.mjs
           node --check template/scripts/lib/verificar-atualizacao.mjs
           node --check template/scripts/lib/hook-guards.mjs
