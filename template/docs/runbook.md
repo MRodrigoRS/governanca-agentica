@@ -62,3 +62,15 @@ Execute imediatamente após toda publicação em staging ou produção:
 - [ ] Auditoria de CVEs críticas aprovada no CI (zero vulnerabilidades `critical` pendentes)
 - [ ] `CHANGELOG.md` atualizado, suíte de testes completa e `node scripts/verificar-governanca.mjs` aprovados
 - [ ] *Smoke check* pós-deploy planejado para validar a versão publicada
+
+---
+
+## 6. Continuidade, Anti-Lock-In Operacional e Custos
+
+> **Preenchimento Evolutivo:** Enquanto o projeto estiver apenas em desenvolvimento local/MVP, mantenha esta seção como guia leve. Preencha os dados reais obrigatoriamente na fatia de deploy / Go-Live.
+
+- **Backup e Restauração Testada:** *(Frequência, retenção, comando real de restauração em banco/ambiente isolado — ex.: `pg_restore` — e data do último teste de restauração bem-sucedido)*
+- **Plano de Saída de Fornecedores (*Exit Strategy*) e Propriedade dos Dados:** *(Formato aberto de exportação — SQL/`pg_dump`/CSV/JSON — dependências proprietárias conhecidas e passos mínimos para migrar banco, auth ou hospedagem sem perda de dados)*
+- **Domínio, DNS e Certificados:** *(Registrador do domínio, provedor de DNS, conta proprietária e renovação automática de SSL/TLS)*
+- **Custos, Quotas e Alertas de Limite:** *(Plano atual de cada serviço, teto mensal de gasto e onde estão configurados alertas de faturamento/consumo de API/banco)*
+

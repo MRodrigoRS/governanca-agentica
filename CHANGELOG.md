@@ -1,9 +1,18 @@
-# Changelog — Governança Agêntica (v4.32.0)
+# Changelog — Governança Agêntica (v4.33.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
+
+## [4.33.0] - 2026-12-17
+
+### Adicionado
+- **Skills Seletivas de Stack, Arquitetura Proporcional e Reforço Operacional do Runbook (`fatia-47-skills-stack-seletivas-arquitetura-e-runbook`, D75):**
+  - Instalação seletiva (`--skill`), condicional e evolutiva via `skills.sh` em [inicializar-stack/SKILL.md](template/.agents/skills/inicializar-stack/SKILL.md) e [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md) (§9B): `supabase-postgres-best-practices` para qualquer PostgreSQL, `supabase` apenas para plataforma Supabase, `vercel-react-best-practices` para React/Next.js e `affaan-m/ecc --skill hexagonal-architecture` apenas sob demanda (Nível 3), preservando Segurança (AppSec) e Google Apps Script (GAS) sob autoridade interna.
+  - Rastreabilidade nativa via versionamento de `skills-lock.json` (sem gerenciador próprio), atualização deliberada (`skills check` → revisão → `skills update` / `skills install --frozen-lockfile`), tabela resumida em [project.md.jinja](template/openspec/project.md.jinja) (§2) e precedência explícita da governança (fakes unitários nunca substituem testes reais de banco do Artigo 2.6).
+  - Régua evolutiva de **Arquitetura Proporcional** em 3 níveis (CRUD simples → Monólito Modular com adaptadores nos serviços externos → Hexagonal sob demanda fatia a fatia) e nova **Seção 6** (*Fronteiras, Isolamento de Fornecedores e Portabilidade*) em [template/docs/arquitetura.md](template/docs/arquitetura.md).
+  - Nova **Seção 6** (*Continuidade, Anti-Lock-In Operacional e Custos*) em [template/docs/runbook.md](template/docs/runbook.md) cobrindo teste real de restauração de backup, plano de saída de fornecedores, domínio/DNS e tetos/alertas de custo.
 
 ## [4.32.0] - 2026-12-17
 

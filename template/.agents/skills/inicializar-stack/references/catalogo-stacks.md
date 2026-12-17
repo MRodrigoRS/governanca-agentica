@@ -1,4 +1,4 @@
-# Catálogo de Stacks Oficiais Robustas — Governança v4.32.0
+# Catálogo de Stacks Oficiais Robustas — Governança v4.33.0
 
 > **Papel:** Catálogo técnico consultado pelo agente como **ponto de partida vivo** para sugerir a stack tecnológica durante o Gate 0. É obrigatório validar versões atuais, CLI e recomendações vigentes via **Pesquisa Viva** (`context7`, `/llms.txt` ou busca web) antes de recomendar.
 > **Regra Anti-Brinquedo (Artigo 1):** Nenhuma aplicação interativa nasce com arquivos HTML/CSS/JS soltos. Toda base deve ter tipagem estrita, validação de schema e testes.
@@ -213,12 +213,31 @@ Para que o agente não trabalhe isolado nem invente convenções, toda base inic
   * Encaminha ideias despriorizadas pelo `refinar-ideia` para o Backlog/Triage do Linear.
   * *Ativação:* Selecione `integrar_linear: true` na inicialização do Copier ou conecte via `npx -y mcp-remote https://mcp.linear.app/mcp`.
 
-### B. Agent Skills Oficiais (`npx skills add <repositorio>`)
-Durante o Gate 0, o agente instala as skills oficiais mantidas pelos criadores das tecnologias adotadas:
-- **Ecossistema React / Next.js / TypeScript:** `npx --yes skills add vercel-labs/agent-skills`
-- **Ecossistema Backend / Supabase:** `npx --yes skills add supabase/agent-skills`
-- **Ecossistema de Testes E2E:** `npx --yes skills add microsoft/playwright`
-- **Descoberta Dinâmica para Demais Stacks (Python, Rust, Go, Tauri, Expo, Godot):** Execute `npx --yes skills find <tecnologia>` durante o Gate 0 para descobrir e instalar skills oficiais atualizadas do ecossistema adotado.
+### B. Agent Skills Oficiais Seletivas (`npx skills add <repo> --skill <nome>`) e Arquitetura Proporcional
+Durante o Gate 0 — ou de forma **evolutiva** em qualquer fatia futura quando o projeto adotar uma nova tecnologia — instale **somente** as skills oficiais pontuais que a stack usa agora (evitando pacotes inteiros com ruído ou metodologias concorrentes de processo):
+
+| Perfil / Gatilho | Comando Seletivo (`skills.sh`) | Fronteira de Autoridade |
+|---|---|---|
+| **Base (sempre)** | `npx --yes skills add mattpocock/skills --skill grill-me grilling -y` | Interrogatório estruturado em rodadas (`grill-me`). |
+| **PostgreSQL (qualquer host)** | `npx --yes skills add supabase/agent-skills --skill supabase-postgres-best-practices -y` | Schema, índices, RLS, pooling, concorrência e performance Postgres (mesmo fora do Supabase). |
+| **Plataforma Supabase** | `npx --yes skills add supabase/agent-skills --skill supabase -y` | Auth, `@supabase/ssr`, Storage, Realtime, Edge Functions e CLI/MCP Supabase (não substitui a skill de Postgres em schema/RLS). |
+| **React / Next.js** | `npx --yes skills add vercel-labs/agent-skills --skill vercel-react-best-practices -y` | Performance, data fetching e bundles React/Next (sem instalar `web-design-guidelines` ou `deploy-to-vercel`). |
+| **Testes E2E Playwright** | `npx --yes skills add microsoft/playwright -y` | Convenções oficiais Playwright quando o perfil `web-ui` adotar E2E. |
+| **Hexagonal (sob demanda)** | `npx --yes skills add affaan-m/ecc --skill hexagonal-architecture -y` | Portas & Adaptadores apenas no Nível 3 da régua abaixo (*instructions-only*). |
+| **Demais ecossistemas** | `npx --yes skills find <tecnologia>` | Descoberta sob demanda para Python, Rust, Go, Tauri, Expo, Godot, etc. |
+
+- **Autoridade Interna Preservada (Não Duplicar):**
+  - **Processo, Gates e Engenharia:** a Governança v4 é a autoridade máxima (não instale `obra/superpowers`, `addyosmani/agent-skills` nem catálogos genéricos em bloco).
+  - **Segurança (AppSec):** autoridade única interna via `auditoria-seguranca`, `.agents/rules/backend-seguranca-dados.md` e Artigo 7 (não instalar skill externa concorrente de segurança/OWASP).
+  - **Google Apps Script (GAS):** lacuna declarada no ecossistema oficial — mantenha regras específicas de GAS internamente no projeto (`AGENTS.md` / `.agents/rules/`).
+- **Rastreabilidade, Precedência e Atualização Deliberada:**
+  - Versione o `skills-lock.json` gerado nativamente pelo CLI (que grava `source`, `commit` e `computedHash` SHA-256) e registre a tabela resumida em `openspec/project.md` (§2). Nunca edite manualmente `.agents/skills/<skill-externa>/`.
+  - Atualizações são sempre deliberadas: `npx --yes skills check` → revisar diff → `npx --yes skills update` → revalidar testes (ou `npx --yes skills install --frozen-lockfile` para restaurar).
+  - **Precedência da Governança:** em qualquer conflito, a Constituição e as travas determinísticas vencem. Em especial, na skill `hexagonal-architecture`, fakes in-memory são permitidos apenas em testes unitários puros de domínio/use-case e **nunca** substituem os testes de integração reais dos adaptadores de banco exigidos pelo Artigo 2.6.
+- **Régua Evolutiva de Arquitetura Proporcional (Anti-Overengineering e Anti-Lock-In):**
+  1. **Nível 1 — CRUD Simples / MVP / Script / GAS:** camadas simples com validação na borda e funções puras (dispensa hexagonal).
+  2. **Nível 2 — SaaS / API com Integrações Externas (pagamento, e-mail, WhatsApp, LLM, Auth):** Monólito Modular com **Portas/Adaptadores apenas nos serviços externos** para permitir troca de fornecedor sem reescrever regra de negócio.
+  3. **Nível 3 — Domínio Complexo / Múltiplos Canais (HTTP + CLI + filas/workers) ou Alto Risco de Troca de Infra:** Arquitetura Hexagonal completa (instalar `affaan-m/ecc --skill hexagonal-architecture` sob demanda e migrar fatia a fatia se o projeto cresceu do Nível 1/2).
 
 ### C. Controle Leve de Complexidade via Linter Oficial (Zero Custo de Tokens)
 Em vez de criar scripts caseiros ou rodar mutadores físicos pesados (que consomem horas e dezenas de dólares em tokens lendo logs gigantescos), o controle de complexidade e duplicação é delegado exclusivamente a regras nativas do linter oficial da stack:

@@ -587,6 +587,20 @@
   4. **Suíte Test-First (`tests/painel-metricas-git-trade.test.mjs`), `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.32.0` (`D74`).**
 - **O que FICA DE FORA:** Bibliotecas externas de gráficos (Chart.js, Lightweight Charts, D3), `git blame` linha a linha para filtrar arquivos/tokens atuais por autor (mantendo claramente rotulados os KPIs globais do snapshot atual) ou escrita no repositório.
 
+---
+
+### `[x] Concluído` — `fatia-47-skills-stack-seletivas-arquitetura-e-runbook`
+- **Depende de:** `fatia-46-metricas-git-trade-autor-e-paginacao`
+- **Objetivo de Valor:** Incorporar cirurgicamente as lacunas reais de anti-lock-in e higiene de skills externas sem desmontar o núcleo da Governança v4: instalação seletiva e condicional por `--skill` no Gate 0 (e evolutiva sob demanda) com lockfile nativo `skills-lock.json`, precedência explícita da governança sobre skills externas, régua de Arquitetura Proporcional e Portas/Adaptadores (com `hexagonal-architecture` do `affaan-m/ECC` sob demanda), reforço do `template/docs/runbook.md` (restore de backup testado, plano de saída de fornecedores, DNS/domínio e custos) e preservação de Segurança/GAS internos (`v4.33.0` / `D75`).
+- **Entidades/Contratos Tocados:** `template/.agents/skills/inicializar-stack/SKILL.md`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `template/docs/arquitetura.md`, `template/docs/runbook.md`, `template/openspec/project.md.jinja`, `tests/skills-stack-arquitetura-runbook.test.mjs`, `package.json`, `template/constitution.md`, `template/AGENTS.md`, `AGENTS.md`, `README.md`, `00_INDICE_E_DECISOES.md` (`D75`), `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Instalação Seletiva (`--skill`), Condicional e Evolutiva no Gate 0 (`inicializar-stack` + `catalogo-stacks.md` + `project.md.jinja`):** Perfis explícitos (`mattpocock/skills` `grill-me`/`grilling`, `supabase/agent-skills` `supabase-postgres-best-practices` para qualquer Postgres e `supabase` apenas para plataforma Supabase, `vercel-labs/agent-skills` `vercel-react-best-practices` para React/Next, `affaan-m/ecc` `hexagonal-architecture` sob demanda); versionamento do `skills-lock.json` nativo sem gerenciador próprio; atualização deliberada (`skills check` → revisão → `skills update` / `skills install --frozen-lockfile`); precedência explícita da governança (resolvendo conflito de fakes em `hexagonal-architecture` vs. Artigo 2.6); segurança mantida como autoridade única interna e GAS declarado como lacuna interna; tabela de skills externas em `template/openspec/project.md.jinja`.
+  2. **Arquitetura Proporcional e Fronteiras de Fornecedores (`template/docs/arquitetura.md` + `inicializar-stack` + `catalogo-stacks.md`):** Régua evolutiva em 3 níveis (CRUD simples → Monólito Modular com adaptadores nos serviços externos → Hexagonal completa sob demanda via migração fatia a fatia), seção de fronteiras/isolamento de fornecedores preservando §§1–5, e nota de portabilidade aberta dos artefatos da própria governança.
+  3. **Reforço Operacional no Runbook (`template/docs/runbook.md`):** Nova Seção 6 (*Continuidade, Anti-Lock-In Operacional e Custos*) cobrindo teste real de restauração de backup, plano de saída de fornecedores e propriedade dos dados, domínio/DNS/certificados e tetos/alertas de custo — de preenchimento evolutivo até o Go-Live, preservando intactas as Seções 1–5.
+  4. **Suíte Test-First (`tests/skills-stack-arquitetura-runbook.test.mjs`), Prova de Runtime em Repositório Descartável (`copier copy`) e Sincronia SemVer `v4.33.0` (`D75`).**
+- **O que FICA DE FORA:** Substituição do núcleo por `obra/superpowers`, `addyosmani/agent-skills` ou `sickn33/agentic-awesome-skills`, criação de script gerenciador próprio de lockfile/hash, alteração do motor determinístico (`template/scripts/*.mjs`) ou criação de nova pasta de skill no template.
+
+
 
 
 

@@ -37,7 +37,7 @@ Com as respostas do Eixo 1 assentadas (aprofundadas em quantas rodadas forem nec
 ### Eixo 3: Tradução Invisível para Arquitetura, Stack, VPS e MCPs (com Pesquisa Viva)
 Com as decisões de produto fechadas, o agente conduz **Pesquisa Viva Obrigatória** (`context7`, `/llms.txt` ou busca web) usando [references/catalogo-stacks.md](references/catalogo-stacks.md) como **ponto de partida vivo** (nunca uma lista fechada ou resposta só de memória de treinamento):
 - **Validação de Versões, Segurança e Mercado:** Confirme versões estáveis atuais, recomendações recentes do ecossistema, postura de segurança e eventuais pré-requisitos de toolchain nativa (ex.: MSVC/WebView2/`webkit2gtk` no Tauri v2) antes de recomendar.
-- **Stack Recomendada e Alternativa:** Framework, banco de dados relacional (Postgres/SQLite), filas/tempo real e design system.
+- **Stack Recomendada e Alternativa:** Framework, banco de dados relacional (Postgres/SQLite), filas/tempo real, design system e **nível de arquitetura proporcional** (CRUD simples → Monólito Modular com adaptadores nos serviços externos → Hexagonal completa sob demanda, conforme [references/catalogo-stacks.md](references/catalogo-stacks.md) §9B e `docs/arquitetura.md` §6 — sempre de forma **evolutiva**, sem forçar infraestrutura pesada no dia 1).
 - **Operação Assistida e MCPs:** Hospedagem (Docker + Coolify/Dokploy via SSH ou Supabase/Railway) e ferramentas determinísticas de operação.
 - **Justificativa Anti-Brinquedo:** Demonstra conformidade estrita com o Artigo 1 da `constitution.md` e lista as fontes consultadas (ou declara ambiente offline).
 
@@ -98,14 +98,19 @@ Imediatamente após a instalação:
    ```bash
    npx --yes @fission-ai/openspec init --tools antigravity,agents --no-animation --no-copilot-cloud
    ```
-3. Instale as Agent Skills oficiais via padrão aberto da indústria (`skills.sh`), incluindo o interrogador canônico `grill-me` e skills específicas da stack escolhida (via `npx skills find <tecnologia>` para ecossistemas como Python, Rust, Tauri, Expo, Godot, etc.):
+3. Instale **seletivamente (`--skill`)** apenas as Agent Skills oficiais correspondentes à stack realmente adotada agora via `skills.sh` (com instalação **evolutiva**: novas skills de stack entram apenas nas fatias futuras em que a tecnologia for adotada; nunca instale pacotes inteiros com ruído ou metodologias concorrentes de processo/segurança):
    ```bash
-   # Instalação canônica do interrogador e descoberta dinâmica por stack
+   # Base obrigatória (sempre):
    npx --yes skills add mattpocock/skills --skill grill-me grilling -y
-   npx --yes skills find <tecnologia-da-stack>
-   # Exemplos web/TypeScript/Supabase/Playwright (quando aplicáveis):
-   npx --yes skills add vercel-labs/agent-skills -y
+   # Condicionais por perfil (instale SOMENTE o que o projeto usa agora — detalhes em references/catalogo-stacks.md §9B):
+   npx --yes skills add supabase/agent-skills --skill supabase-postgres-best-practices -y   # Qualquer PostgreSQL
+   npx --yes skills add supabase/agent-skills --skill supabase -y                           # Apenas plataforma Supabase
+   npx --yes skills add vercel-labs/agent-skills --skill vercel-react-best-practices -y     # Apenas React / Next.js
+   npx --yes skills add affaan-m/ecc --skill hexagonal-architecture -y                      # Apenas sob demanda (Nível 3)
+   npx --yes skills find <tecnologia-da-stack>                                              # Demais ecossistemas
    ```
+   - **Rastreabilidade & Atualização Deliberada:** versione no Git o `skills-lock.json` gerado nativamente pelo CLI (sem criar gerenciador próprio), registre o resumo na tabela *Skills Externas Instaladas* em `openspec/project.md`, **nunca edite** arquivos dentro de `.agents/skills/<skill-externa>/` e nunca atualize silenciosamente (`npx --yes skills check` → revisão → `npx --yes skills update`, ou `npx --yes skills install --frozen-lockfile` para restaurar).
+   - **Precedência Explícita:** a Governança é a autoridade suprema de processo, Gates e segurança; em qualquer conflito entre skill externa e a Constituição/travas determinísticas (ex.: fakes unitários de `hexagonal-architecture` nunca substituem testes reais de banco do Artigo 2.6), **a governança vence** e o conflito deve ser registrado em `docs/particularidades.md` ou `docs/aprendizados.md`.
 4. Ative os Git hooks determinísticos da governança executando `npx lefthook install`.
 5. Execute a suíte de testes padrão da stack para comprovar que a base nasceu 100% verde.
 6. Execute `node scripts/verificar-governanca.mjs` e o comando de build para assegurar que não há falhas estruturais nem violações.

@@ -97,3 +97,14 @@ Tabela canônica mapeando os conceitos de negócio, seus identificadores oficiai
 | Domínio / Camada | Pasta ou Ponto de Entrada | Responsabilidade Principal | Suíte de Testes Correspondente |
 |---|---|---|---|
 | *(A preencher no Gate 0 / Onboarding)* | *(Preencher com caminho real entre crases na inicialização)* | *(Responsabilidade do módulo no sistema)* | *(Diretório ou arquivo de testes)* |
+
+---
+
+## 6. Fronteiras, Isolamento de Fornecedores e Portabilidade
+
+> **Caráter Evolutivo (Anti-Overengineering):** Não construa infraestrutura ou abstrações pesadas no dia 1 se o projeto ainda é simples. Escolha o nível proporcional agora e evolua fatia a fatia apenas nos módulos que crescerem.
+
+- **Nível Arquitetural Atual:** *(Ex.: Nível 1 — CRUD simples em camadas | Nível 2 — Monólito Modular com Portas/Adaptadores em serviços externos | Nível 3 — Hexagonal completa sob demanda com `hexagonal-architecture`)*
+- **Serviços Externos Isolados por Adaptadores (Anti-Lock-In):** *(Liste SDKs/provedores encapsulados atrás de interfaces finas — ex.: pagamento, e-mail, WhatsApp, LLM, Auth — para evitar acoplamento direto na regra de negócio)*
+- **Portabilidade da Governança e Artefatos:** Especificações (`openspec/`), documentação viva (`docs/`), ADRs (`docs/adr/`), regras (`AGENTS.md`, `.agents/`) e registro de skills (`skills-lock.json`) permanecem em Markdown/JSON abertos, legíveis e exportáveis fora de qualquer harness ou IDE específica.
+
