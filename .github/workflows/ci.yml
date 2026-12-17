@@ -53,6 +53,7 @@ jobs:
           node --check template/scripts/lib/preferencias-mantenedor.mjs
           node --check template/scripts/lib/verificar-atualizacao.mjs
           node --check template/scripts/lib/hook-guards.mjs
+          node --check template/scripts/lib/certificado-local.mjs
 
       - name: Executar bateria de testes unitários da Governança
         run: |

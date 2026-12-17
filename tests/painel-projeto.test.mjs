@@ -145,7 +145,10 @@ describe('Fatia 30: Painel Web Local de Métricas Git e Tokens (v4.16.0 / D58)',
     assert.ok(existsSync(batRaiz), 'abrir-painel.bat na raiz deve existir');
 
     const conteudoBatTemplate = readFileSync(batTemplate, 'utf8');
+    const conteudoBatRaiz = readFileSync(batRaiz, 'utf8');
     assert.match(conteudoBatTemplate, /painel-projeto\.mjs/, 'template/abrir-painel.bat deve chamar painel-projeto.mjs');
+    assert.match(conteudoBatTemplate, /--lan/, 'template/abrir-painel.bat deve passar --lan para acesso Wi-Fi/HTTPS');
+    assert.match(conteudoBatRaiz, /--lan/, 'abrir-painel.bat da raiz deve passar --lan para acesso Wi-Fi/HTTPS');
 
     const gitattrs = readFileSync(join(dirTemplate, '.gitattributes'), 'utf8');
     assert.match(gitattrs, /\*\.bat\s+text eol=crlf/, 'template/.gitattributes deve garantir CRLF para .bat');
@@ -369,6 +372,85 @@ describe('Fatia 30: Painel Web Local de Métricas Git e Tokens (v4.16.0 / D58)',
       assert.ok(existsSync(arq), `Módulo modular do painel deve existir: ${arq}`);
       const linhasUteis = readFileSync(arq, 'utf8').split(/\r?\n/).filter((l) => l.trim().length > 0).length;
       assert.ok(linhasUteis <= 350, `${arq} excedeu 350 linhas úteis (${linhasUteis})`);
+    }
+  });
+
+  test('7_modo_lan_com_https_autoassinado_e_filtro_ip_virtual', async () => {
+    const { X509Certificate } = await import('node:crypto');
+    const https = await import('node:https');
+    const { gerarCertificadoAutoassinado, selecionarIpLan } = await import(
+      '../template/scripts/lib/certificado-local.mjs'
+    );
+
+    const ipEscolhido = selecionarIpLan({
+      'vEthernet (Default Switch)': [{ family: 'IPv4', internal: false, address: '192.168.16.1' }],
+      'Wi-Fi': [{ family: 'IPv4', internal: false, address: '192.168.3.42' }],
+    });
+    assert.equal(ipEscolhido, '192.168.3.42', 'Deve priorizar Wi-Fi/Ethernet real sobre adaptador virtual');
+
+    const { key, cert } = gerarCertificadoAutoassinado({ ips: ['127.0.0.1', '192.168.3.42'] });
+    assert.match(key, /BEGIN PRIVATE KEY/, 'Chave privada PEM deve ser gerada');
+    assert.match(cert, /BEGIN CERTIFICATE/, 'Certificado PEM deve ser gerado');
+    const x509 = new X509Certificate(cert);
+    assert.match(x509.subjectAltName || '', /IP Address:127\.0\.0\.1/, 'SAN deve incluir 127.0.0.1');
+    assert.match(x509.subjectAltName || '', /IP Address:192\.168\.3\.42/, 'SAN deve incluir IP da LAN');
+
+    const repoTmp = criarRepoTemporario();
+    try {
+      const proc = spawn(
+        process.execPath,
+        [join(dirTemplate, 'scripts', 'painel-projeto.mjs'), '--no-open', '--lan', '--port', '0', '--cwd', repoTmp],
+        { stdio: ['ignore', 'pipe', 'pipe'] }
+      );
+
+      const urlLocal = await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('Timeout aguardando servidor HTTPS LAN subir')), 5000);
+        let buffer = '';
+        proc.stdout.on('data', (chunk) => {
+          buffer += chunk.toString();
+          const m = buffer.match(/https:\/\/127\.0\.0\.1:\d+/);
+          if (m) {
+            clearTimeout(timeout);
+            resolve(m[0]);
+          }
+        });
+        proc.on('exit', (code) => {
+          clearTimeout(timeout);
+          reject(new Error(`Servidor encerrou prematuramente (${code}): ${buffer}`));
+        });
+      });
+
+      const respHttps = await new Promise((resolve, reject) => {
+        const req = https.get(
+          `${urlLocal}/api/metricas`,
+          { rejectUnauthorized: false, agent: false },
+          (res) => {
+            let body = '';
+            res.on('data', (d) => { body += d.toString(); });
+            res.on('end', () => resolve({ status: res.statusCode, body: JSON.parse(body) }));
+          }
+        );
+        req.on('error', reject);
+      });
+
+      assert.equal(respHttps.status, 200, 'HTTPS GET /api/metricas deve retornar 200');
+      assert.match(respHttps.body.redeLan || '', /^https:\/\//, 'redeLan deve usar protocolo https://');
+
+      await new Promise((resolve, reject) => {
+        const req = https.request(
+          `${urlLocal}/api/encerrar`,
+          { method: 'POST', rejectUnauthorized: false, agent: false },
+          (res) => {
+            res.resume();
+            res.on('end', resolve);
+          }
+        );
+        req.on('error', reject);
+        req.end();
+      });
+      await new Promise((resolve) => proc.on('exit', resolve));
+    } finally {
+      rmSync(repoTmp, { recursive: true, force: true });
     }
   });
 });

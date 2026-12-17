@@ -3,25 +3,29 @@
  * Painel Web Local de Métricas Git e Tokens — painel-projeto.mjs
  * ==============================================================================
  * Uso:
- *   node scripts/painel-projeto.mjs [--no-open] [--port=0] [--json] [--cwd=.]
+ *   node scripts/painel-projeto.mjs [--no-open] [--port=0] [--lan] [--https|--no-https] [--json] [--cwd=.]
  * ==============================================================================
  */
 
 import http from 'node:http';
+import https from 'node:https';
 import { spawn } from 'node:child_process';
 import { networkInterfaces } from 'node:os';
 import { coletarMetricasProjeto } from './lib/metricas-git.mjs';
 import { coletarMetricasGovernanca, lerConteudoEtapaPipeline } from './lib/metricas-governanca.mjs';
 import { lerDocumentoSeguro, lerImagemSegura, listarDocumentosEPrints } from './lib/documentos-projeto.mjs';
 import { renderizarHtmlPainel } from './lib/painel-html.mjs';
+import { gerarCertificadoAutoassinado, selecionarIpLan } from './lib/certificado-local.mjs';
 
 function parseArgs(argv) {
-  const opcoes = { abrir: true, porta: 0, json: false, lan: false, cwd: process.cwd() };
+  const opcoes = { abrir: true, porta: 0, json: false, lan: false, https: null, cwd: process.cwd() };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--no-open') opcoes.abrir = false;
     else if (arg === '--json') opcoes.json = true;
     else if (arg === '--lan') opcoes.lan = true;
+    else if (arg === '--https') opcoes.https = true;
+    else if (arg === '--no-https') opcoes.https = false;
     else if (arg.startsWith('--port=')) opcoes.porta = Number.parseInt(arg.slice(7), 10) || 0;
     else if (arg === '--port' && argv[i + 1]) {
       opcoes.porta = Number.parseInt(argv[i + 1], 10) || 0;
@@ -57,34 +61,26 @@ function responderJson(res, status, dados) {
   res.end(JSON.stringify(dados));
 }
 
-function detectarIpLan() {
-  try {
-    const ifaces = networkInterfaces();
-    for (const lista of Object.values(ifaces)) {
-      if (!Array.isArray(lista)) continue;
-      for (const item of lista) {
-        if (item.family === 'IPv4' && !item.internal && item.address) {
-          return item.address;
-        }
-      }
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
-
 function ehIpLoopback(ip = '') {
   const limpo = String(ip || '').replace(/^::ffff:/, '');
   return limpo === '127.0.0.1' || limpo === '::1' || limpo === 'localhost';
 }
 
-export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = true, lan = false } = {}) {
+export function iniciarServidorPainel({
+  cwd = process.cwd(),
+  porta = 0,
+  abrir = true,
+  lan = false,
+  https: usarHttpsOpt = null,
+} = {}) {
   const html = renderizarHtmlPainel();
   const hostBind = lan ? '0.0.0.0' : '127.0.0.1';
+  const usarHttps = usarHttpsOpt === null ? lan : Boolean(usarHttpsOpt);
+  const ipLan = lan ? selecionarIpLan(networkInterfaces()) : null;
   let urlLanAtiva = null;
+  let servidor = null;
 
-  const servidor = http.createServer((req, res) => {
+  const manipularRequisicao = (req, res) => {
     const urlObj = new URL(req.url || '/', 'http://127.0.0.1');
     const url = urlObj.pathname;
 
@@ -168,22 +164,49 @@ export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = 
         return;
       }
       responderJson(res, 200, { encerrando: true });
-      setTimeout(() => servidor.close(() => process.exit(0)), 50);
+      setTimeout(() => {
+        servidor?.closeAllConnections?.();
+        servidor?.close(() => process.exit(0));
+        setTimeout(() => process.exit(0), 150).unref();
+      }, 50);
       return;
     }
 
     responderJson(res, 404, { erro: 'Rota não encontrada.' });
+  };
+
+  if (usarHttps) {
+    const ipsCert = ['127.0.0.1'];
+    if (ipLan) ipsCert.push(ipLan);
+    const credenciais = gerarCertificadoAutoassinado({ ips: ipsCert });
+    servidor = https.createServer(credenciais, manipularRequisicao);
+  } else {
+    servidor = http.createServer(manipularRequisicao);
+  }
+
+  servidor.on('error', (erro) => {
+    if (erro?.code === 'EADDRINUSE' && porta !== 0) {
+      porta = 0;
+      servidor.listen(0, hostBind);
+      return;
+    }
+    throw erro;
   });
 
   servidor.listen(porta, hostBind, () => {
     const endereco = servidor.address();
     const portaReal = typeof endereco === 'object' && endereco ? endereco.port : porta;
-    const urlLocal = `http://127.0.0.1:${portaReal}`;
+    const protocolo = usarHttps ? 'https' : 'http';
+    const urlLocal = `${protocolo}://127.0.0.1:${portaReal}`;
     console.log(`[governanca] Painel do projeto ativo em ${urlLocal}`);
     if (lan) {
-      const ipLan = detectarIpLan();
-      urlLanAtiva = ipLan ? `http://${ipLan}:${portaReal}` : `http://0.0.0.0:${portaReal}`;
+      urlLanAtiva = ipLan ? `${protocolo}://${ipLan}:${portaReal}` : `${protocolo}://0.0.0.0:${portaReal}`;
       console.log(`[governanca] Acesso na rede local (Wi-Fi/celular): ${urlLanAtiva}`);
+      if (usarHttps) {
+        console.log(
+          '[governanca] Certificado local autoassinado ativo: no celular, aceite o aviso inicial ("Avançado -> Continuar").'
+        );
+      }
     }
     console.log('[governanca] Pressione Ctrl+C ou use o botão "Encerrar servidor" na página para sair.');
     if (abrir) abrirNavegador(urlLocal);

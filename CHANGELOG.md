@@ -15,6 +15,12 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - Botão **Copiar texto** (`#btn-copiar-modal`) na modal compartilhada `#modal-etapa` em [painel-html.mjs](template/scripts/lib/painel-html.mjs), [painel-script.mjs](template/scripts/lib/painel-script.mjs) e [painel-script-docs.mjs](template/scripts/lib/painel-script-docs.mjs), cobrindo todas as modais de leitura (etapas do pipeline e documentos) e oculto automaticamente no lightbox de prints.
   - Nova suíte Test-First [painel-metricas-git-trade.test.mjs](tests/painel-metricas-git-trade.test.mjs) e atualização de `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
+### Corrigido
+- **Acesso Wi-Fi/LAN no Painel Vivo (`painel-projeto.mjs`, `abrir-painel.bat`):**
+  - Adicionado módulo [certificado-local.mjs](template/scripts/lib/certificado-local.mjs) com filtro de adaptadores virtuais em `selecionarIpLan()` e suporte opcional a HTTPS local (`--https` / `--no-https`, ativo por padrão em `--lan`) com certificado ECDSA P-256 autoassinado em Node.js puro.
+  - Adicionado fallback automático para porta livre (`EADDRINUSE`) em [painel-projeto.mjs](template/scripts/painel-projeto.mjs) e configurados [abrir-painel.bat](abrir-painel.bat) e [template/abrir-painel.bat](template/abrir-painel.bat) com `--lan --no-https --port=4173` para acesso direto na rede local.
+  - Coberto pelo teste 7 em [painel-projeto.test.mjs](tests/painel-projeto.test.mjs) e `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
 ---
 
 ## [4.31.0] - 2026-12-17
