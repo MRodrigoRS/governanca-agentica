@@ -14,6 +14,9 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - Dois novos avisos leves não-bloqueantes (`[AVISO MATURIDADE]`) em [sensores-maturidade.mjs](template/scripts/lib/sensores-maturidade.mjs): detecção de placeholders da Seção 6 de `docs/runbook.md` quando há infraestrutura de deploy e aviso quando existir skill externa em `.agents/skills/` sem `skills-lock.json` na raiz.
   - Checagem não-destrutiva pós-`copier update` para novidades em arquivos protegidos por `_skip_if_exists` em [atualizar-governanca/SKILL.md](template/.agents/skills/atualizar-governanca/SKILL.md).
 
+### Corrigido
+- Removido `shell: 'cmd.exe'` hardcoded em [tests/blindagem-hooks-e-sensores.test.mjs](tests/blindagem-hooks-e-sensores.test.mjs) (teste da Fatia 40 T3), restaurando execução 100% portátil da suíte no GitHub Actions Linux (`279/279`).
+
 ## [4.33.0] - 2026-12-17
 
 ### Adicionado

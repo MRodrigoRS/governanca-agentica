@@ -200,7 +200,8 @@ test('Fatia 40 T3: pasta vazia em openspec/changes/ não aprova Via 2 e banco/ma
   const dir = criarRepoTemp('test-via2-bypass');
   try {
     writeFileSync(join(dir, 'CHANGELOG.md'), '# Changelog\n\n## [Não publicado]\n', 'utf8');
-    execSync('git add . && git commit -m "chore: init"', { cwd: dir, stdio: 'ignore', shell: 'cmd.exe' });
+    execSync('git add .', { cwd: dir, stdio: 'ignore' });
+    execSync('git commit -m "chore: init"', { cwd: dir, stdio: 'ignore' });
 
     // Cria pasta vazia em openspec/changes/ e altera schema.prisma
     mkdirSync(join(dir, 'openspec', 'changes', 'fatia-vazia'), { recursive: true });
