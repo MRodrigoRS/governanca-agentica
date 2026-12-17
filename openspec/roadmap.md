@@ -614,6 +614,33 @@
   5. **Suíte Test-First (`tests/sensores-anti-skip-ts-ignore-maturidade.test.mjs`), Teto Anti-Monólito (`<= 350` linhas úteis) e Sincronia SemVer `v4.34.0` (`D76`).**
 - **O que FICA DE FORA:** Proibição de `any` por regex, bloqueio de `console.log`, bloqueio rígido (`exit 1`) para `skills-lock.json` ou Runbook §6, ou fiscalização regex de arquitetura hexagonal.
 
+---
+
+### `[ ] Pendente` — `fatia-49-aba-skills-painel-vivo`
+- **Depende de:** `fatia-48-sensores-anti-skip-ts-ignore-e-maturidade`
+- **Objetivo de Valor:** Adicionar ao Painel Vivo a 4ª aba **`Skills`** (somente-leitura, zero dependências externas, todos os módulos `<= 350` linhas úteis), listando automaticamente todas as skills ativas no projeto agrupadas em **Nativas da Governança**, **OpenSpec (`/openspec-*`)** e **Externas (`skills.sh`)**, cruzando com `skills-lock.json` (fonte, commit, hash e alerta visual se alguma externa estiver sem lockfile), com busca rápida e abertura do `SKILL.md` na modal compartilhada com botão *Copiar texto* (`v4.35.0` / `D77`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/skills-projeto.mjs` (novo módulo puro ESM zero-deps), `template/scripts/lib/painel-script-skills.mjs` (novo módulo cliente), `template/scripts/painel-projeto.mjs` (`GET /api/skills` e `GET /api/skill?nome=...` com whitelist fechada anti-path-traversal), `template/scripts/lib/painel-html.mjs`, `template/scripts/lib/painel-estilos.mjs`, `template/scripts/lib/painel-script.mjs`, `tests/painel-aba-skills.test.mjs`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `package.json`, `00_INDICE_E_DECISOES.md` (`D77`), `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Coletor Puro `template/scripts/lib/skills-projeto.mjs` (`<= 220` linhas úteis):** Varre `.agents/skills/` (e `template/.agents/skills/` na matriz), parseia o frontmatter YAML (`name`, `description`, `disable-model-invocation`), classifica em 3 grupos (`nativa`, `openspec`, `externa`), lê `skills-lock.json` (quando existir) anexando `source`, `commit` e `computedHash`, sinaliza externas sem lockfile e provê `lerSkillSegura(cwd, nome)` validada contra o índice real.
+  2. **Rotas Seguras em `painel-projeto.mjs`:** `GET /api/skills` e `GET /api/skill?nome=<slug>` (HTTP 400/404 fora da whitelist; zero escrita).
+  3. **Aba `Skills` (`painel-script-skills.mjs` + `painel-html.mjs`):** KPIs rápidos (Total, Nativas, OpenSpec, Externas), filtro por grupo, busca por nome/descrição e clique no card abrindo o `SKILL.md` completo na modal compartilhada `#modal-etapa` (com *Copiar texto* e `Escape`).
+  4. **Suíte Test-First (`tests/painel-aba-skills.test.mjs`), `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.35.0` (`D77`).**
+- **O que FICA DE FORA:** Instalar, atualizar ou apagar skills pelo painel (estritamente somente-leitura), chamadas de rede ou dependências npm externas.
+
+---
+
+### `[ ] Pendente` — `fatia-50-aba-grafo-e-diagramas-sistema`
+- **Depende de:** `fatia-49-aba-skills-painel-vivo`
+- **Objetivo de Valor:** Adicionar ao Painel Vivo a 5ª aba **`Mapa & Grafo`** com duas visões complementares e 100% determinísticas (zero tokens de IA): (1) **Grafo do Sistema** automático gerado em Node.js puro a partir dos imports reais do código (JS/TS e Python), atualizado automaticamente apenas quando a aba está aberta e há mudança em disco, com visão agrupada por módulos/pastas e visão por arquivos, destaque de hubs, órfãos e dependências circulares; e (2) **Diagramas do Sistema**, extraindo automaticamente os blocos `mermaid` já presentes em `docs/arquitetura.md` (C4 Nível 1/2 e `erDiagram`) e `docs/conhecimento/INDICE.md` para visualização estruturada e cópia/exportação rápida (`v4.36.0` / `D78`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/grafo-sistema.mjs` (novo módulo puro ESM zero-deps: parser leve de imports JS/TS/Python + detecção de ciclos/órfãos + extração de blocos Mermaid de `docs/arquitetura.md`), `template/scripts/lib/painel-script-grafo.mjs` (novo módulo cliente SVG interativo com pan/zoom/filtro + sub-aba Diagramas), `template/scripts/painel-projeto.mjs` (`GET /api/grafo`), `template/scripts/lib/painel-html.mjs`, `template/scripts/lib/painel-estilos.mjs`, `template/scripts/lib/painel-script.mjs`, `tests/painel-grafo-e-diagramas.test.mjs`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `package.json`, `00_INDICE_E_DECISOES.md` (`D78`), `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Extrator Determinístico `template/scripts/lib/grafo-sistema.mjs` (`<= 300` linhas úteis):** Varre arquivos de código ignorando `node_modules`/`.git`/`dist`/`build`, resolve imports relativos JS/TS (`.js`, `.mjs`, `.ts`, `.tsx`, `.jsx`) e Python (`.py`), monta grafo de nós/arestas + agrupamento por pasta/módulo, detecta **hubs** (maior `in-degree`), **órfãos** (`in-degree === 0`) e **dependências circulares** (DFS), calcula assinatura leve de mtime para recálculo automático sem pesar no polling, e extrai os blocos `mermaid` de `docs/arquitetura.md` (C4/ER) e `docs/conhecimento/INDICE.md`.
+  2. **Rota `GET /api/grafo` em `painel-projeto.mjs`:** Sob demanda / cache por assinatura de mtime quando a aba `Mapa & Grafo` estiver ativa.
+  3. **Visualizador Interativo (`painel-script-grafo.mjs`):** Alternância **Módulos vs. Arquivos**, busca/filtro por pasta, painel lateral ao clicar no nó (*Importado por* / *Importa* / alerta de ciclo) e sub-visão **Diagramas do Sistema** exibindo os diagramas C4/ER extraídos do projeto (com renderização visual offline em SVG para `flowchart`/`erDiagram` básicos ou preview estruturado + botão *Copiar Mermaid*).
+  4. **Suíte Test-First (`tests/painel-grafo-e-diagramas.test.mjs`), `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.36.0` (`D78`).**
+- **O que FICA DE FORA:** Uso de LLM/tokens para desenhar grafo, dependências npm externas (D3/Cytoscape/Mermaid CDN obrigatória), ou varredura de código em segundo plano quando outra aba está ativa.
+
+
 
 
 
