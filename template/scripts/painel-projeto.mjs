@@ -10,7 +10,7 @@
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { coletarMetricasProjeto } from './lib/metricas-git.mjs';
-import { coletarMetricasGovernanca } from './lib/metricas-governanca.mjs';
+import { coletarMetricasGovernanca, lerConteudoEtapaPipeline } from './lib/metricas-governanca.mjs';
 import { renderizarHtmlPainel } from './lib/painel-html.mjs';
 
 function parseArgs(argv) {
@@ -58,11 +58,23 @@ export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = 
   const html = renderizarHtmlPainel();
 
   const servidor = http.createServer((req, res) => {
-    const url = (req.url || '/').split('?')[0];
+    const urlObj = new URL(req.url || '/', 'http://127.0.0.1');
+    const url = urlObj.pathname;
 
     if (req.method === 'GET' && url === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(html);
+      return;
+    }
+
+    if (req.method === 'GET' && url === '/api/etapa') {
+      const nome = urlObj.searchParams.get('nome') || '';
+      const etapa = lerConteudoEtapaPipeline(cwd, nome);
+      if (!etapa) {
+        responderJson(res, 400, { erro: 'Etapa inválida. Use: roadmap, proposal, design, specs, tasks ou gate2.' });
+        return;
+      }
+      responderJson(res, 200, etapa);
       return;
     }
 

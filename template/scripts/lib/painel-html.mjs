@@ -61,6 +61,19 @@ export function renderizarHtmlPainel() {
     </section>
   </main>
 
+  <div class="modal-backdrop" id="modal-etapa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caixa">
+      <div class="modal-topo">
+        <div>
+          <h3 id="modal-titulo">Documento da Etapa</h3>
+          <div class="meta mono" id="modal-caminho"></div>
+        </div>
+        <button type="button" id="btn-fechar-modal" aria-label="Fechar modal">Fechar (Esc)</button>
+      </div>
+      <div class="modal-corpo" id="modal-corpo"></div>
+    </div>
+  </div>
+
   <script>${obterScriptPainel()}</script>
 </body>
 </html>`;

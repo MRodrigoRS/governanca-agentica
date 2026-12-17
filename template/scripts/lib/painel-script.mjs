@@ -49,17 +49,17 @@ export function obterScriptPainel() {
 
     function renderizarPipeline(delta) {
       const etapas = [
-        { id: 'roadmap', nome: 'Roadmap', ok: true },
-        { id: 'proposal', nome: 'Proposal', ok: delta.artefatos.proposal },
-        { id: 'design', nome: 'Design', ok: delta.artefatos.design },
-        { id: 'specs', nome: 'Specs', ok: delta.artefatos.specs },
-        { id: 'tasks', nome: 'Tasks', ok: delta.artefatos.tasks && delta.tarefas.total > 0 && delta.tarefas.pendentes === 0 },
-        { id: 'pronto_gate2', nome: 'Gate 2', ok: false },
+        { id: 'roadmap', etapa: 'roadmap', nome: 'Roadmap', ok: true },
+        { id: 'proposal', etapa: 'proposal', nome: 'Proposal', ok: delta.artefatos.proposal },
+        { id: 'design', etapa: 'design', nome: 'Design', ok: delta.artefatos.design },
+        { id: 'specs', etapa: 'specs', nome: 'Specs', ok: delta.artefatos.specs },
+        { id: 'tasks', etapa: 'tasks', nome: 'Tasks', ok: delta.artefatos.tasks && delta.tarefas.total > 0 && delta.tarefas.pendentes === 0 },
+        { id: 'pronto_gate2', etapa: 'gate2', nome: 'Gate 2', ok: false },
       ];
       return '<div class="pipeline">' + etapas.map((e) => {
         const ehAtivo = delta.estagioAtual === e.id;
         const cls = ehAtivo ? 'no-stage ativo' : (e.ok ? 'no-stage feito' : 'no-stage');
-        return '<div class="' + cls + '"><div class="bolinha"></div><div class="nome-stage">' + e.nome + '</div></div>';
+        return '<button type="button" class="' + cls + '" data-etapa="' + e.etapa + '" title="Clique para ver o documento de ' + e.nome + '"><div class="bolinha"></div><div class="nome-stage">' + e.nome + '</div></button>';
       }).join('') + '</div>';
     }
 
@@ -168,7 +168,43 @@ export function obterScriptPainel() {
           renderizarAbaGovernanca();
         });
       });
+      conteudoEl.querySelectorAll('[data-etapa]').forEach((btn) => {
+        btn.addEventListener('click', () => abrirModalEtapa(btn.getAttribute('data-etapa')));
+      });
     }
+
+    const modalEl = document.getElementById('modal-etapa');
+    const modalTituloEl = document.getElementById('modal-titulo');
+    const modalCaminhoEl = document.getElementById('modal-caminho');
+    const modalCorpoEl = document.getElementById('modal-corpo');
+
+    function fecharModalEtapa() {
+      modalEl.classList.remove('aberto');
+    }
+
+    async function abrirModalEtapa(nome) {
+      modalTituloEl.textContent = 'Carregando ' + nome + '...';
+      modalCaminhoEl.textContent = '';
+      modalCorpoEl.innerHTML = '<p class="meta">Lendo documento em disco...</p>';
+      modalEl.classList.add('aberto');
+      try {
+        const res = await fetch('/api/etapa?nome=' + encodeURIComponent(nome), { cache: 'no-store' });
+        if (!res.ok) throw new Error('Etapa indisponível.');
+        const dados = await res.json();
+        modalTituloEl.textContent = dados.titulo;
+        modalCaminhoEl.textContent = dados.caminho;
+        modalCorpoEl.innerHTML = dados.existe
+          ? '<pre class="modal-pre">' + escaparHtml(dados.conteudo) + '</pre>'
+          : '<p class="meta">Este documento ainda não foi gerado para a etapa <strong>' + escaparHtml(nome) + '</strong>.</p>';
+      } catch {
+        modalTituloEl.textContent = 'Não foi possível carregar a etapa';
+        modalCorpoEl.innerHTML = '<p class="meta">Verifique se o servidor local está ativo e tente novamente.</p>';
+      }
+    }
+
+    document.getElementById('btn-fechar-modal').addEventListener('click', fecharModalEtapa);
+    modalEl.addEventListener('click', (ev) => { if (ev.target === modalEl) fecharModalEtapa(); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fecharModalEtapa(); });
 
     function renderizarGraficoLinhas(serie) {
       if (!serie.length) return '<p class="meta">Sem histórico de commits para exibir.</p>';

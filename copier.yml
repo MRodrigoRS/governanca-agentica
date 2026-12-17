@@ -33,6 +33,7 @@ _skip_if_exists:
   - "docs/particularidades.md"
   - "docs/runbook.md"
   - "docs/aprendizados.md"
+  - "docs/preferencias.md"
   - "docs/catalogo-reuso.md"
   - "docs/entregas/*.md"
   - "docs/conhecimento/**"

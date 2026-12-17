@@ -147,8 +147,12 @@ export function obterEstilosPainel() {
     }
     .no-stage {
       background: var(--surface-low); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 8px; text-align: center; transition: border-color 0.25s ease, transform 0.2s ease;
+      padding: 10px 8px; text-align: center; transition: border-color 0.25s ease, transform 0.2s ease, background 0.2s ease;
+      width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 58px; cursor: pointer;
     }
+    .no-stage:hover { border-color: var(--accent); transform: translateY(-2px); background: var(--surface-high); }
+    .no-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .no-stage .bolinha {
       width: 11px; height: 11px; border-radius: 50%; margin: 0 auto 6px;
       background: var(--border); transition: background 0.25s ease;
@@ -228,6 +232,28 @@ export function obterEstilosPainel() {
     .estado h2 { margin: 0 0 8px; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 1.05rem; }
     svg.grafico { width: 100%; height: 170px; display: block; }
     .barra-svg { transition: height 0.35s ease, y 0.35s ease; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 40; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+      background: rgba(4, 9, 14, 0.74); backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.aberto { display: flex; animation: entrada-suave 0.18s ease; }
+    .modal-caixa {
+      width: min(860px, 100%); max-height: 85vh; display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55); overflow: hidden;
+    }
+    .modal-topo {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface-low);
+    }
+    .modal-topo h3 { margin: 0; font-size: 0.96rem; font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--accent); }
+    .modal-corpo { padding: 16px 18px; overflow: auto; }
+    .modal-pre {
+      margin: 0; white-space: pre-wrap; word-break: break-word;
+      font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.79rem; line-height: 1.55; color: var(--text);
+    }
     @media (max-width: 720px) {
       .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       button { min-height: 36px; }

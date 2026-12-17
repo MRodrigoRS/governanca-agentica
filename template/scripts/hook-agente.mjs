@@ -17,6 +17,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { formatarTelemetriaMatriz } from './lib/auditar-matriz-requisitos.mjs';
+import { formatarResumoPreferenciasSessao } from './lib/preferencias-mantenedor.mjs';
 import { verificarAtualizacaoGovernanca } from './lib/verificar-atualizacao.mjs';
 import {
   FERRAMENTAS_LEITURA,
@@ -245,6 +246,8 @@ function obterMensagemSessao(raiz) {
   } catch {
     // Falha silenciosa em SessionStart
   }
+
+  mensagemStatus += formatarResumoPreferenciasSessao(raiz);
 
   let possuiMudancaAtiva = false;
 

@@ -544,6 +544,19 @@
   4. **Suíte Test-First, `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.29.0` (`D71`).**
 - **O que FICA DE FORA:** `fs.watch`/SSE (evitando locks `EBUSY`/`EPERM` no Windows em `openspec/changes/`), escrita ou mutação de arquivos pelo painel (estritamente somente-leitura), dependências npm externas, execução de rede no painel ou novo sensor em `template/scripts/verificar-governanca.mjs`.
 
+---
+
+### `[x] Concluído` — `fatia-44-preferencias-do-mantenedor`
+- **Depende de:** `fatia-43-painel-vivo-governanca`
+- **Objetivo de Valor:** Instituir uma memória enxuta e portátil de **Preferências do Mantenedor** (`docs/preferencias.md`, teto ≤ 50 linhas úteis, protegida em `_skip_if_exists` no Copier), preenchível via atalho `/preferencia` (micro-entrevista opcional de 4–5 perguntas no 1º uso ou registro pontual sob confirmação), com resumo compacto no `SessionStart` (`hook-agente.mjs`) e visibilidade no Painel Vivo (`metricas-governanca.mjs`), permitindo que qualquer agente (Antigravity, Claude Code, Codex, Cursor) herde o estilo operacional e estético do dono sem reintroduzir diluição de contexto (`v4.30.0` / `D72`).
+- **Entidades/Contratos Tocados:** `template/docs/preferencias.md`, `docs/preferencias.md`, `template/scripts/lib/preferencias-mantenedor.mjs`, `template/scripts/hook-agente.mjs`, `template/scripts/lib/metricas-governanca.mjs`, `copier.yml`, `template/AGENTS.md`, `AGENTS.md`, `template/README.md.jinja`, `template/docs/guia-skills-e-documentos.md`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `package.json`, `template/constitution.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D72`), `README.md`, `CHANGELOG.md`, `tests/preferencias-mantenedor.test.mjs`.
+- **O que ENTRA:**
+  1. **Modelo Enxuto `template/docs/preferencias.md` (e dogfooding `docs/preferencias.md` na matriz) + Proteção `_skip_if_exists` no `copier.yml`:** Estrutura objetiva em 4 blocos (Comunicação & Revisão, Arquitetura & Stack, Interface & Ergonomia, Fluxo & Autonomia), regra anti-lixo (preferências curtas e observáveis, teto recomendado ≤ 50 linhas úteis) e roteiro embutido da micro-entrevista opcional de 4–5 perguntas para `/preferencia`.
+  2. **Módulo Puro `template/scripts/lib/preferencias-mantenedor.mjs` (ESM zero-deps, ≤ 150 linhas):** Lê `docs/preferencias.md`, conta linhas úteis e itens ativos (ignorando comentários HTML/placeholders), sinaliza se ultrapassou o teto de 50 linhas úteis e gera um aviso compacto (`formatarResumoPreferenciasSessao`) para `SessionStart`.
+  3. **Integração `hook-agente.mjs` (`SessionStart`) + Painel Vivo Interativo (`metricas-governanca.mjs` + `/api/etapa` + modal):** `SessionStart` sinaliza preferências ativas (e alerta se > 50 linhas) respeitando o teto de 600 chars; `metricas-governanca.mjs` inclui `docs/preferencias.md` no `contextoAbertura`, expõe `saude.preferencias` e lê o conteúdo seguro das 6 etapas do pipeline (`roadmap | proposal | design | specs | tasks | gate2`); `painel-projeto.mjs` expõe `GET /api/etapa?nome=...` (somente enum fixo, sem path traversal) e os 6 cards do pipeline abrem um modal de leitura fechável com `Escape` ou clique fora.
+  4. **Atalho `/preferencia`, Integridade Bidirecional, CI/Lefthook, SemVer `v4.30.0` (`D72`) e Suíte Test-First (`tests/preferencias-mantenedor.test.mjs`).**
+- **O que FICA DE FORA:** Criação de nova pasta de skill pesada (mantendo 19 skills no template), banco vetorial/grafo de memória, escrita automática sem consentimento humano ou bloqueio `exit 1` em `verificar-governanca.mjs` quando o arquivo exceder 50 linhas (alerta informativo).
+
 
 
 

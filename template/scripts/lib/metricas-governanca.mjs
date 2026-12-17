@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { estimarTokens } from './metricas-git.mjs';
+import { analisarPreferenciasMantenedor } from './preferencias-mantenedor.mjs';
 import { compararSemVer, parsearCopierAnswers } from './verificar-atualizacao.mjs';
 
 function lerTextoSeguro(caminho) {
@@ -205,6 +206,7 @@ function coletarContextoAbertura(raiz) {
   if (existsSync(join(raiz, 'AGENTS.md'))) candidatos.push('AGENTS.md');
   if (existsSync(join(raiz, 'constitution.md'))) candidatos.push('constitution.md');
   else if (existsSync(join(raiz, 'template', 'constitution.md'))) candidatos.push('template/constitution.md');
+  if (existsSync(join(raiz, 'docs', 'preferencias.md'))) candidatos.push('docs/preferencias.md');
 
   const dirRules = join(raiz, '.agents', 'rules');
   if (existsSync(dirRules)) {
@@ -300,6 +302,7 @@ export function coletarMetricasGovernanca(cwd = process.cwd()) {
     saude: {
       matrizRequisitos: coletarMatrizRequisitos(raiz),
       atualizacao: coletarAtualizacaoPassiva(raiz),
+      preferencias: analisarPreferenciasMantenedor(raiz),
     },
   };
 
@@ -309,4 +312,64 @@ export function coletarMetricasGovernanca(cwd = process.cwd()) {
     assinatura,
     ...payload,
   };
+}
+
+const ETAPAS_VALIDAS = new Set(['roadmap', 'proposal', 'design', 'specs', 'tasks', 'gate2']);
+
+function listarSpecsTexto(dirSpecs, prefixo = '') {
+  if (!existsSync(dirSpecs)) return [];
+  const partes = [];
+  for (const nome of readdirSync(dirSpecs).sort()) {
+    const full = join(dirSpecs, nome);
+    const st = statSync(full);
+    if (st.isDirectory()) {
+      partes.push(...listarSpecsTexto(full, prefixo ? `${prefixo}/${nome}` : nome));
+    } else if (st.isFile() && nome.endsWith('.md')) {
+      const rel = prefixo ? `${prefixo}/${nome}` : nome;
+      partes.push(`=== specs/${rel} ===\n\n${lerTextoSeguro(full) || ''}`);
+    }
+  }
+  return partes;
+}
+
+export function lerConteudoEtapaPipeline(cwd = process.cwd(), nomeEtapa = '') {
+  if (!ETAPAS_VALIDAS.has(nomeEtapa)) return null;
+  const raiz = resolve(cwd);
+  const delta = coletarDeltaAtivo(raiz);
+  const slug = delta ? delta.slug : null;
+
+  if (nomeEtapa === 'roadmap') {
+    const texto = lerTextoSeguro(join(raiz, 'openspec', 'roadmap.md'));
+    if (!texto) return { etapa: 'roadmap', titulo: 'Roadmap', caminho: 'openspec/roadmap.md', existe: false, conteudo: '' };
+    if (slug) {
+      const idx = texto.indexOf(slug);
+      if (idx !== -1) {
+        const inicio = Math.max(0, texto.lastIndexOf('###', idx));
+        const prox = texto.indexOf('\n---', idx);
+        const trecho = (prox !== -1 ? texto.slice(inicio, prox) : texto.slice(inicio)).trim();
+        return { etapa: 'roadmap', titulo: `Roadmap — ${slug}`, caminho: 'openspec/roadmap.md', existe: true, conteudo: trecho };
+      }
+    }
+    return { etapa: 'roadmap', titulo: 'Roadmap', caminho: 'openspec/roadmap.md', existe: true, conteudo: texto.slice(0, 6000) };
+  }
+
+  if (!slug) {
+    return { etapa: nomeEtapa, titulo: nomeEtapa.toUpperCase(), caminho: 'openspec/changes/', existe: false, conteudo: '' };
+  }
+
+  const base = join(raiz, 'openspec', 'changes', slug);
+  if (nomeEtapa === 'proposal' || nomeEtapa === 'design' || nomeEtapa === 'tasks') {
+    const rel = `openspec/changes/${slug}/${nomeEtapa}.md`;
+    const conteudo = lerTextoSeguro(join(base, `${nomeEtapa}.md`));
+    return { etapa: nomeEtapa, titulo: `${nomeEtapa.toUpperCase()} — ${slug}`, caminho: rel, existe: conteudo !== null, conteudo: conteudo || '' };
+  }
+
+  if (nomeEtapa === 'specs') {
+    const blocos = listarSpecsTexto(join(base, 'specs'));
+    return { etapa: 'specs', titulo: `SPECS — ${slug}`, caminho: `openspec/changes/${slug}/specs/`, existe: blocos.length > 0, conteudo: blocos.join('\n\n') };
+  }
+
+  const relEntrega = `docs/entregas/${slug}.md`;
+  const conteudoEntrega = lerTextoSeguro(join(raiz, 'docs', 'entregas', `${slug}.md`));
+  return { etapa: 'gate2', titulo: `Gate 2 / Entrega — ${slug}`, caminho: relEntrega, existe: conteudoEntrega !== null, conteudo: conteudoEntrega || '' };
 }

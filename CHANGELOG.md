@@ -1,7 +1,18 @@
-# Changelog — Governança Agêntica (v4.29.0)
+# Changelog — Governança Agêntica (v4.30.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.30.0] - 2026-12-17
+
+### Adicionado
+- **Memória Enxuta de Preferências do Mantenedor & Cards Interativos do Pipeline (`fatia-44-preferencias-do-mantenedor`, D72):**
+  - Novo modelo [template/docs/preferencias.md](template/docs/preferencias.md) (e dogfooding em [docs/preferencias.md](docs/preferencias.md)), protegido em `_skip_if_exists` no [copier.yml](copier.yml), com 4 blocos objetivos, teto anti-diluição de `<= 50` linhas úteis e atalho `/preferencia` (micro-entrevista opcional de 4 perguntas no 1º uso + registro pontual sob confirmação humana).
+  - Novo módulo puro ESM zero-dependências [preferencias-mantenedor.mjs](template/scripts/lib/preferencias-mantenedor.mjs) integrado ao `SessionStart` em [hook-agente.mjs](template/scripts/hook-agente.mjs) e ao Painel Vivo em [metricas-governanca.mjs](template/scripts/lib/metricas-governanca.mjs) (`contextoAbertura` + `saude.preferencias`).
+  - Cards clicáveis no Pipeline do Painel Vivo (`Roadmap`, `Proposal`, `Design`, `Specs`, `Tasks`, `Gate 2`) com novo endpoint seguro `GET /api/etapa?nome=...` (whitelist estrita, zero path traversal) em [painel-projeto.mjs](template/scripts/painel-projeto.mjs) e modal de leitura fechável com `Escape` ou clique fora em [painel-html.mjs](template/scripts/lib/painel-html.mjs), [painel-estilos.mjs](template/scripts/lib/painel-estilos.mjs) e [painel-script.mjs](template/scripts/lib/painel-script.mjs).
+  - Nova suíte Test-First [preferencias-mantenedor.test.mjs](tests/preferencias-mantenedor.test.mjs) e sincronia de índices, `lefthook.yml` e `.github/workflows/ci.yml`.
 
 ---
 

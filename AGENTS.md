@@ -1,6 +1,6 @@
 # Instruções Gerais para Agentes de IA — Repositório Matriz (`governanca-agentica`)
 
-> **Papel:** Fonte única da verdade para agentes de IA operando na evolução e manutenção do próprio protocolo da **Governança v4.29.0** (perfil `cli-biblioteca` + `Linear MCP`).
+> **Papel:** Fonte única da verdade para agentes de IA operando na evolução e manutenção do próprio protocolo da **Governança v4.30.0** (perfil `cli-biblioteca` + `Linear MCP`).
 > **Fonte Única Constitucional:** Obedeça integralmente a [template/constitution.md](template/constitution.md) — **não duplicada na raiz** para evitar deriva entre matriz e template. O enforcement determinístico é executado por [.agents/hooks.json](.agents/hooks.json) (`node ../template/scripts/hook-agente.mjs`), `Lefthook`, `verificar-governanca.mjs` e GitHub Actions.
 
 ---
@@ -65,6 +65,7 @@ As skills oficiais residem exclusivamente em `template/.agents/skills/` (sem dup
 | `/revisar-conhecimento` | `template/.agents/skills/revisar-conhecimento/SKILL.md` | Auditoria crítica do livro vivo (modelo `pro`, 3 especialistas, viabilidade e concorrência) |
 | `/sintetizar` | `template/.agents/skills/sintetizar-conhecimento/SKILL.md` | Síntese *Map-Reduce* anti-alucinação de livros extensos e materiais externos (`template/docs/conhecimento/materiais/`) para o roadmap |
 | `/aprendizado` | `docs/aprendizados.md` | Registrar cicatriz empírica ou bug recorrente superado na matriz |
+| `/preferencia` | `docs/preferencias.md` | Registrar ou entrevistar preferências operacionais do mantenedor (≤ 50 linhas) |
 | `/auditar-governanca` / `/evoluir-governanca` | `.agents/skills/auditar-governanca/SKILL.md` | Auto-desenvolvimento exclusivo da matriz (`pro`, 3 subagentes *read-only*, pesquisa viva e coerência) |
 | **Skills distribuídas mantidas aqui** | `template/.agents/skills/inicializar-stack/SKILL.md`, `template/.agents/skills/mapear-brownfield/SKILL.md`, `template/.agents/skills/atualizar-governanca/SKILL.md`, `template/.agents/skills/reuso-e-modularizacao/SKILL.md`, `template/.agents/skills/vistoria-ui/SKILL.md`, `template/.agents/skills/preparar-prompt-ui/SKILL.md`, `template/.agents/skills/auditoria-produto/SKILL.md`, `template/.agents/skills/planejar-auditoria/SKILL.md`, `template/.agents/skills/auditoria-seguranca/SKILL.md`, `template/.agents/skills/auditoria-ux-analytics/SKILL.md` | Skills evoluídas dentro de `template/` e cobertas pelos testes em `tests/` |
 
@@ -78,6 +79,7 @@ As skills oficiais residem exclusivamente em `template/.agents/skills/` (sem dup
 - **Particularidades de Ambiente e Regras:** `docs/particularidades.md`
 - **Runbook de Testes, Copier e Releases:** `docs/runbook.md` (ritual SemVer complementando `CONTRIBUTING.md`)
 - **Diário de Aprendizados e Cicatrizes:** `docs/aprendizados.md`
+- **Preferências do Mantenedor:** `docs/preferencias.md` (teto ≤ 50 linhas úteis; atualizado via `/preferencia` com confirmação humana)
 - **Registro Oficial de Decisões (ADRs):** `00_INDICE_E_DECISOES.md` (registro consolidado de decisões na raiz; sem diretório paralelo de ADRs)
 - **OpenSpec da Matriz:** `openspec/project.md`, `openspec/roadmap.md`, `openspec/radar-oportunidades.md`, `openspec/config.yaml`, `openspec/specs/` e `openspec/changes/`
 - **Changelog:** `CHANGELOG.md`
