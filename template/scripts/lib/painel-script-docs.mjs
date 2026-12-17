@@ -38,6 +38,7 @@ export function obterScriptDocumentosPainel() {
       modalTituloEl.textContent = 'Carregando documento...';
       modalCaminhoEl.textContent = caminho;
       modalCorpoEl.innerHTML = '<p class="meta">Lendo arquivo em disco...</p>';
+      definirTextoModal('');
       modalEl.classList.add('aberto');
       try {
         const res = await fetch('/api/documento?caminho=' + encodeURIComponent(caminho), { cache: 'no-store' });
@@ -46,6 +47,7 @@ export function obterScriptDocumentosPainel() {
         modalTituloEl.textContent = doc.titulo;
         modalCaminhoEl.textContent = doc.caminho + ' • ' + fmt.format(doc.linhas || 0) + ' linhas • ' + fmt.format(doc.tokens || 0) + ' tk';
         modalCorpoEl.innerHTML = '<pre class="modal-pre">' + escaparHtml(doc.conteudo) + '</pre>';
+        definirTextoModal(doc.conteudo);
       } catch {
         modalTituloEl.textContent = 'Não foi possível abrir o documento';
         modalCorpoEl.innerHTML = '<p class="meta">Verifique se o servidor local está ativo e tente novamente.</p>';
@@ -55,6 +57,7 @@ export function obterScriptDocumentosPainel() {
     function abrirLightboxPrint(caminho, nome) {
       modalTituloEl.textContent = nome;
       modalCaminhoEl.textContent = caminho;
+      definirTextoModal('');
       modalCorpoEl.innerHTML = '<img class="lightbox-img" src="/api/imagem?caminho=' + encodeURIComponent(caminho) + '" alt="' + escaparHtml(nome) + '" />';
       modalEl.classList.add('aberto');
     }

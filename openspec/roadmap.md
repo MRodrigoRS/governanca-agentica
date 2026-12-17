@@ -571,6 +571,22 @@
   5. **Suíte Test-First (`tests/painel-documentos-e-paginacao.test.mjs`), `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.31.0` (`D73`).**
 - **O que FICA DE FORA:** Edição/escrita de documentos ou exclusão de prints pelo painel (estritamente somente-leitura), parser Markdown externo via npm ou acesso a arquivos fora da whitelist fechada.
 
+---
+
+### `[x] Concluído` — `fatia-46-metricas-git-trade-autor-e-paginacao`
+- **Depende de:** `fatia-45-aba-documentos-prints-e-paginacao`
+- **Objetivo de Valor:** Evoluir a aba **Métricas Git & Código** do Painel Vivo com histórico completo desde o 1º commit (sem corte de 30 dias/20 commits), gráfico de evolução de linhas estilo **ações/trade** (subindo em verde quando o saldo do commit é positivo e descendo em vermelho quando é negativo, com paginação), **filtro por autor** recalculando KPIs de histórico, gráfico, Hotspots e lista de commits, e **paginação de 20 em 20** na tabela de commits, mantendo zero dependências externas e todos os módulos ≤ 350 linhas úteis (`v4.32.0` / `D74`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/metricas-git.mjs`, `template/scripts/painel-projeto.mjs`, `template/scripts/lib/painel-script-git.mjs`, `template/scripts/lib/painel-script.mjs`, `template/scripts/lib/painel-html.mjs`, `template/scripts/lib/painel-estilos.mjs`, `tests/painel-metricas-git-trade.test.mjs`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `package.json`, `template/constitution.md`, `template/AGENTS.md`, `AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `00_INDICE_E_DECISOES.md` (`D74`), `README.md`, `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Histórico Completo, Série Trade e Filtro por Autor em `template/scripts/lib/metricas-git.mjs`:** Leitura completa do histórico (`limiteCommits = 0` por padrão), parâmetro opcional `{ autor }`, lista completa `autores: [{ nome, commits }]`, série cronológica `evolucaoTrade` (commit #1 até o mais recente com `aberto`, `fechado`, `delta`, `adicoes`, `remocoes`) e `commitsRecentes` contendo todos os commits do filtro (sem `slice(0, 20)`), recalculando `totalCommits`, `adicoesTotais`, `remocoesTotais`, `hotspots` e `evolucaoTrade` pelo autor filtrado.
+  2. **Suporte a `?autor=` em `template/scripts/painel-projeto.mjs`:** `GET /api/metricas?autor=<nome>` passa `{ autor }` para `coletarMetricasProjeto(cwd, { autor })`.
+  3. **Novo Módulo Cliente `template/scripts/lib/painel-script-git.mjs` (≤ 250 linhas) + Refatoração de `painel-script.mjs` / `painel-html.mjs`:**
+     - Combobox `<select id="filtro-autor-git">` no topo da aba **Métricas Git & Código** (`Todos os autores` + autores com contagem de commits);
+     - Gráfico SVG estilo **ações/trade** com segmentos coloridos (verde `#45dfa4` quando sobe, vermelho `#ff7d8a` quando desce), barras de variação/candles e tooltip detalhado por commit, com paginação de janela (`30` commits por página, começando na página mais recente, com botões `Anterior` / `Próxima`);
+     - Tabela de commits renomeada para **Histórico de Commits** com **paginação de 20 em 20** (`Mostrando X–Y de Z` + `Anterior` / `Próxima`), exibindo todos os commits desde o início.
+  4. **Suíte Test-First (`tests/painel-metricas-git-trade.test.mjs`), `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.32.0` (`D74`).**
+- **O que FICA DE FORA:** Bibliotecas externas de gráficos (Chart.js, Lightweight Charts, D3), `git blame` linha a linha para filtrar arquivos/tokens atuais por autor (mantendo claramente rotulados os KPIs globais do snapshot atual) ou escrita no repositório.
+
 
 
 

@@ -90,50 +90,57 @@ function executarGit(args, cwd) {
   });
 }
 
-function analisarHistoricoCommits(raizRepo, limiteCommits) {
+function analisarHistoricoCommits(raizRepo, limiteCommits, autorFiltro = '') {
+  const argsLog = ['log', '--no-merges'];
+  if (limiteCommits > 0) argsLog.push('-n', String(limiteCommits));
+  argsLog.push('--numstat', '--format=@@@%H|%aI|%an|%s');
+
   let saida = '';
   try {
-    saida = executarGit(
-      ['log', '--no-merges', `-n`, String(limiteCommits), '--numstat', '--format=@@@%H|%aI|%an|%s'],
-      raizRepo
-    );
+    saida = executarGit(argsLog, raizRepo);
   } catch {
-    // Repositório recém-inicializado sem commits
     return {
       totalCommits: 0,
       totalAutores: 0,
+      autores: [],
       adicoesTotais: 0,
       remocoesTotais: 0,
       serieTemporal: [],
+      evolucaoTrade: [],
       hotspots: [],
       commitsRecentes: [],
     };
   }
 
-  const autores = new Set();
+  const autoresMap = new Map();
   const porDia = new Map();
   const porArquivo = new Map();
   const commits = [];
   let atual = null;
+  let incluirAtual = false;
   let adicoesTotais = 0;
   let remocoesTotais = 0;
 
   for (const linha of saida.split(/\r?\n/)) {
     if (linha.startsWith('@@@')) {
-      if (atual) commits.push(atual);
-      const [hash, dataIso, autor, ...rest] = linha.slice(3).split('|');
+      if (atual && incluirAtual) commits.push(atual);
+      const [hash, dataIso, autorBruto, ...rest] = linha.slice(3).split('|');
+      const autor = autorBruto || 'Desconhecido';
       const mensagem = rest.join('|');
       const dia = (dataIso || '').slice(0, 10) || 'sem-data';
-      autores.add(autor || 'Desconhecido');
-      atual = { hash, data: dataIso, dia, autor, mensagem, adicoes: 0, remocoes: 0 };
-      if (!porDia.has(dia)) {
-        porDia.set(dia, { data: dia, commits: 0, adicoes: 0, remocoes: 0, saldo: 0 });
+      autoresMap.set(autor, (autoresMap.get(autor) || 0) + 1);
+      incluirAtual = !autorFiltro || autor === autorFiltro;
+      atual = incluirAtual ? { hash, data: dataIso, dia, autor, mensagem, adicoes: 0, remocoes: 0 } : null;
+      if (incluirAtual) {
+        if (!porDia.has(dia)) {
+          porDia.set(dia, { data: dia, commits: 0, adicoes: 0, remocoes: 0, saldo: 0 });
+        }
+        porDia.get(dia).commits += 1;
       }
-      porDia.get(dia).commits += 1;
       continue;
     }
 
-    if (!atual || !linha.trim()) continue;
+    if (!atual || !incluirAtual || !linha.trim()) continue;
     const partes = linha.split('\t');
     if (partes.length < 3) continue;
     const [addRaw, delRaw, ...caminhoPartes] = partes;
@@ -161,21 +168,49 @@ function analisarHistoricoCommits(raizRepo, limiteCommits) {
     regArq.remocoes += del;
   }
 
-  if (atual) commits.push(atual);
+  if (atual && incluirAtual) commits.push(atual);
 
+  const autores = Array.from(autoresMap.entries())
+    .map(([nome, qtd]) => ({ nome, commits: qtd }))
+    .sort((a, b) => b.commits - a.commits || a.nome.localeCompare(b.nome));
   const serieTemporal = Array.from(porDia.values()).sort((a, b) => a.data.localeCompare(b.data));
   const hotspots = Array.from(porArquivo.values())
     .sort((a, b) => b.alteracoes - a.alteracoes || b.adicoes + b.remocoes - (a.adicoes + a.remocoes))
     .slice(0, 15);
 
+  let acumulado = 0;
+  const evolucaoTrade = commits
+    .slice()
+    .reverse()
+    .map((c, idx) => {
+      const aberto = acumulado;
+      const delta = c.adicoes - c.remocoes;
+      const fechado = aberto + delta;
+      acumulado = fechado;
+      return {
+        indice: idx + 1,
+        hash: c.hash,
+        data: c.data,
+        autor: c.autor,
+        mensagem: c.mensagem,
+        adicoes: c.adicoes,
+        remocoes: c.remocoes,
+        delta,
+        aberto,
+        fechado,
+      };
+    });
+
   return {
     totalCommits: commits.length,
-    totalAutores: autores.size,
+    totalAutores: autorFiltro ? (commits.length > 0 ? 1 : 0) : autores.length,
+    autores,
     adicoesTotais,
     remocoesTotais,
     serieTemporal,
+    evolucaoTrade,
     hotspots,
-    commitsRecentes: commits.slice(0, 20).map(({ dia: _dia, ...c }) => c),
+    commitsRecentes: commits.map(({ dia: _dia, ...c }) => c),
   };
 }
 
@@ -243,7 +278,7 @@ function analisarArquivosAtuais(raizRepo) {
   };
 }
 
-export function coletarMetricasProjeto(cwd = process.cwd(), { limiteCommits = 500 } = {}) {
+export function coletarMetricasProjeto(cwd = process.cwd(), { limiteCommits = 0, autor = '' } = {}) {
   let raizRepo;
   try {
     raizRepo = executarGit(['rev-parse', '--show-toplevel'], cwd).trim();
@@ -258,11 +293,14 @@ export function coletarMetricasProjeto(cwd = process.cwd(), { limiteCommits = 50
     branch = 'HEAD';
   }
 
-  const historico = analisarHistoricoCommits(raizRepo, limiteCommits);
+  const autorLimpo = typeof autor === 'string' ? autor.trim() : '';
+  const historico = analisarHistoricoCommits(raizRepo, limiteCommits, autorLimpo);
   const snapshot = analisarArquivosAtuais(raizRepo);
 
   return {
     geradoEm: new Date().toISOString(),
+    autorFiltrado: autorLimpo || null,
+    autores: historico.autores,
     projeto: {
       nome: basename(raizRepo),
       raiz: raizRepo,
@@ -279,6 +317,7 @@ export function coletarMetricasProjeto(cwd = process.cwd(), { limiteCommits = 50
     },
     categorias: snapshot.categorias,
     serieTemporal: historico.serieTemporal,
+    evolucaoTrade: historico.evolucaoTrade,
     topArquivos: snapshot.topArquivos,
     hotspots: historico.hotspots,
     commitsRecentes: historico.commitsRecentes,

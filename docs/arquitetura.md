@@ -1,6 +1,6 @@
 # Arquitetura do Sistema — Repositório Matriz (`governanca-agentica`)
 
-> **Papel:** Documentação viva da arquitetura do protocolo **Governança v4.31.0**, seus fluxos de distribuição via Copier, módulos determinísticos em Node.js ESM e mapa físico real do repositório matriz.
+> **Papel:** Documentação viva da arquitetura do protocolo **Governança v4.32.0**, seus fluxos de distribuição via Copier, módulos determinísticos em Node.js ESM e mapa físico real do repositório matriz.
 > **Nota sobre Banco de Dados:** Este repositório (`cli-biblioteca`) não possui banco de dados nem tabelas persistentes; o estado vivo reside em arquivos versionados (`openspec/`, `CHANGELOG.md`, `00_INDICE_E_DECISOES.md`).
 
 ---
@@ -28,7 +28,7 @@ flowchart TD
     Humano -->|Define decisões e aprova Gates| Matriz
     Agente -->|Lê AGENTS.md e executa specs| Matriz
     Matriz -->|Distribui template/| Copier
-    Copier -->|Injeta e atualiza v4.31.0| Consumidor
+    Copier -->|Injeta e atualiza v4.32.0| Consumidor
     Matriz -->|Sincroniza issues e Project Updates| Linear
     Matriz -->|Valida testes, --ci e Copier| Actions
 ```
@@ -109,10 +109,10 @@ Este repositório matriz é *stateless* e não opera banco relacional ou `erDiag
 | **Runtime de Hooks de Agente** | `template/scripts/hook-agente.mjs` | Orquestração `PreToolUse`, `PostToolUse` e `SessionStart` apoiada pelos guardas puros em `template/scripts/lib/hook-guards.mjs` | `tests/hook-agente.test.mjs` |
 | **Docs Modelo do Template** | `template/docs/` | Modelos vivos copiados aos consumidores (arquitetura, reúso, particularidades, runbook, aprendizados, entregas) | `tests/template-docs.test.mjs` |
 | **Auto-Specs e Roadmap da Matriz** | `openspec/` | Rolling Wave em `openspec/roadmap.md`, specs consolidadas e deltas da própria governança | `openspec/roadmap.md` |
-| **Decisões Históricas da Matriz** | `00_INDICE_E_DECISOES.md` | Registro canônico de decisões (`D1`–`D73`), sem pasta separada de ADRs na matriz | `tests/` |
+| **Decisões Históricas da Matriz** | `00_INDICE_E_DECISOES.md` | Registro canônico de decisões (`D1`–`D74`), sem pasta separada de ADRs na matriz | `tests/` |
 | **Leitor de Preferências do Mantenedor** | `template/scripts/lib/preferencias-mantenedor.mjs` | Analisa `docs/preferencias.md` (teto ≤ 50 linhas úteis) para `SessionStart` e Painel Vivo | `tests/preferencias-mantenedor.test.mjs` |
 | **Leitor Seguro de Documentos & Prints** | `template/scripts/lib/documentos-projeto.mjs` | Whitelist fechada de arquivos Markdown e prints de relatórios + aba `template/scripts/lib/painel-script-docs.mjs` | `tests/painel-documentos-e-paginacao.test.mjs` |
 | **Painel Web Local (Governança & Git)** | `template/scripts/painel-projeto.mjs` | Servidor HTTP efêmero local (rotas de governança e métricas), CLI `--json` e atalho Windows `abrir-painel.bat` | `tests/painel-projeto.test.mjs` |
-| **Coletores & UI Modular do Painel** | `template/scripts/lib/metricas-git.mjs` | Métricas Git/tokens, coletor vivo `template/scripts/lib/metricas-governanca.mjs` e UI modular (`template/scripts/lib/painel-html.mjs`, `template/scripts/lib/painel-estilos.mjs`, `template/scripts/lib/painel-script.mjs`) | `tests/painel-projeto.test.mjs` |
+| **Coletores & UI Modular do Painel** | `template/scripts/lib/metricas-git.mjs` | Métricas Git/trade/autor, coletor vivo `template/scripts/lib/metricas-governanca.mjs` e UI modular (`template/scripts/lib/painel-html.mjs`, `template/scripts/lib/painel-estilos.mjs`, `template/scripts/lib/painel-script.mjs`, `template/scripts/lib/painel-script-git.mjs`) | `tests/painel-metricas-git-trade.test.mjs` |
 | **Gerador de Prompt UI Zero-Tokens** | `template/scripts/gerar-prompt-ui.mjs` | Empacota instruções + código literal de arquivos em `.agents/prompts-ui/<slug>.txt` | `tests/gerar-prompt-ui.test.mjs` |
 | **Verificador de Atualização da Governança** | `template/scripts/lib/verificar-atualizacao.mjs` | Checa novas tags da matriz via `git ls-remote` com cache de 24h em `.git/` para `post-commit` e `SessionStart` | `tests/notificacao-atualizacao.test.mjs` |

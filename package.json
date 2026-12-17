@@ -1,11 +1,12 @@
 {
   "name": "governanca-agentica",
-  "version": "4.31.0",
+  "version": "4.32.0",
   "description": "Protocolo agêntico aberto para desenvolvimento de software com agentes de inteligência artificial.",
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "painel": "node template/scripts/painel-projeto.mjs"
+    "painel": "node template/scripts/painel-projeto.mjs",
+    "painel:lan": "node template/scripts/painel-projeto.mjs --lan"
   },
   "license": "MIT"
 }

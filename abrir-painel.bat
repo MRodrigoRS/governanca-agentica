@@ -7,4 +7,4 @@ if errorlevel 1 (
   exit /b 1
 )
 
-node "%~dp0template\scripts\painel-projeto.mjs" --cwd "%~dp0."
+node "%~dp0template\scripts\painel-projeto.mjs" --cwd "%~dp0." %*

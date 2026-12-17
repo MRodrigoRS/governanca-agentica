@@ -1,7 +1,19 @@
-# Changelog — Governança Agêntica (v4.31.0)
+# Changelog — Governança Agêntica (v4.32.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.32.0] - 2026-12-17
+
+### Adicionado
+- **Métricas Git Estilo Trade, Filtro por Autor, Paginação 20x e Copiar Texto na Modal (`fatia-46-metricas-git-trade-autor-e-paginacao`, D74):**
+  - Histórico completo desde o 1º commit em [metricas-git.mjs](template/scripts/lib/metricas-git.mjs) (sem corte em 20 commits), série cronológica `evolucaoTrade` (`aberto`, `fechado`, `delta`), lista completa de `autores` e suporte a filtro `{ autor }` recalculando commits, adições/remoções, `evolucaoTrade` e `hotspots`.
+  - Suporte a `?autor=` em `GET /api/metricas` no [painel-projeto.mjs](template/scripts/painel-projeto.mjs).
+  - Novo módulo cliente [painel-script-git.mjs](template/scripts/lib/painel-script-git.mjs) com combobox `filtro-autor-git`, gráfico SVG estilo **ações/trade** (subindo em verde `#45dfa4` e descendo em vermelho `#ff7d8a`, paginado de 30 em 30 desde o início) e tabela de histórico completo de commits paginada de **20 em 20**.
+  - Botão **Copiar texto** (`#btn-copiar-modal`) na modal compartilhada `#modal-etapa` em [painel-html.mjs](template/scripts/lib/painel-html.mjs), [painel-script.mjs](template/scripts/lib/painel-script.mjs) e [painel-script-docs.mjs](template/scripts/lib/painel-script-docs.mjs), cobrindo todas as modais de leitura (etapas do pipeline e documentos) e oculto automaticamente no lightbox de prints.
+  - Nova suíte Test-First [painel-metricas-git-trade.test.mjs](tests/painel-metricas-git-trade.test.mjs) e atualização de `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ---
 

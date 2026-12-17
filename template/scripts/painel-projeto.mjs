@@ -9,17 +9,19 @@
 
 import http from 'node:http';
 import { spawn } from 'node:child_process';
+import { networkInterfaces } from 'node:os';
 import { coletarMetricasProjeto } from './lib/metricas-git.mjs';
 import { coletarMetricasGovernanca, lerConteudoEtapaPipeline } from './lib/metricas-governanca.mjs';
 import { lerDocumentoSeguro, lerImagemSegura, listarDocumentosEPrints } from './lib/documentos-projeto.mjs';
 import { renderizarHtmlPainel } from './lib/painel-html.mjs';
 
 function parseArgs(argv) {
-  const opcoes = { abrir: true, porta: 0, json: false, cwd: process.cwd() };
+  const opcoes = { abrir: true, porta: 0, json: false, lan: false, cwd: process.cwd() };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--no-open') opcoes.abrir = false;
     else if (arg === '--json') opcoes.json = true;
+    else if (arg === '--lan') opcoes.lan = true;
     else if (arg.startsWith('--port=')) opcoes.porta = Number.parseInt(arg.slice(7), 10) || 0;
     else if (arg === '--port' && argv[i + 1]) {
       opcoes.porta = Number.parseInt(argv[i + 1], 10) || 0;
@@ -55,8 +57,32 @@ function responderJson(res, status, dados) {
   res.end(JSON.stringify(dados));
 }
 
-export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = true } = {}) {
+function detectarIpLan() {
+  try {
+    const ifaces = networkInterfaces();
+    for (const lista of Object.values(ifaces)) {
+      if (!Array.isArray(lista)) continue;
+      for (const item of lista) {
+        if (item.family === 'IPv4' && !item.internal && item.address) {
+          return item.address;
+        }
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function ehIpLoopback(ip = '') {
+  const limpo = String(ip || '').replace(/^::ffff:/, '');
+  return limpo === '127.0.0.1' || limpo === '::1' || limpo === 'localhost';
+}
+
+export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = true, lan = false } = {}) {
   const html = renderizarHtmlPainel();
+  const hostBind = lan ? '0.0.0.0' : '127.0.0.1';
+  let urlLanAtiva = null;
 
   const servidor = http.createServer((req, res) => {
     const urlObj = new URL(req.url || '/', 'http://127.0.0.1');
@@ -123,9 +149,11 @@ export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = 
 
     if (req.method === 'GET' && url === '/api/metricas') {
       try {
+        const autor = urlObj.searchParams.get('autor') || '';
         const metricas = {
-          ...coletarMetricasProjeto(cwd),
+          ...coletarMetricasProjeto(cwd, { autor }),
           governanca: coletarMetricasGovernanca(cwd),
+          redeLan: urlLanAtiva,
         };
         responderJson(res, 200, metricas);
       } catch (erro) {
@@ -135,6 +163,10 @@ export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = 
     }
 
     if (req.method === 'POST' && url === '/api/encerrar') {
+      if (lan && !ehIpLoopback(req.socket?.remoteAddress)) {
+        responderJson(res, 403, { erro: 'Encerramento remoto bloqueado. Encerre apenas a partir do computador local.' });
+        return;
+      }
       responderJson(res, 200, { encerrando: true });
       setTimeout(() => servidor.close(() => process.exit(0)), 50);
       return;
@@ -143,11 +175,16 @@ export function iniciarServidorPainel({ cwd = process.cwd(), porta = 0, abrir = 
     responderJson(res, 404, { erro: 'Rota não encontrada.' });
   });
 
-  servidor.listen(porta, '127.0.0.1', () => {
+  servidor.listen(porta, hostBind, () => {
     const endereco = servidor.address();
     const portaReal = typeof endereco === 'object' && endereco ? endereco.port : porta;
     const urlLocal = `http://127.0.0.1:${portaReal}`;
     console.log(`[governanca] Painel do projeto ativo em ${urlLocal}`);
+    if (lan) {
+      const ipLan = detectarIpLan();
+      urlLanAtiva = ipLan ? `http://${ipLan}:${portaReal}` : `http://0.0.0.0:${portaReal}`;
+      console.log(`[governanca] Acesso na rede local (Wi-Fi/celular): ${urlLanAtiva}`);
+    }
     console.log('[governanca] Pressione Ctrl+C ou use o botão "Encerrar servidor" na página para sair.');
     if (abrir) abrirNavegador(urlLocal);
   });

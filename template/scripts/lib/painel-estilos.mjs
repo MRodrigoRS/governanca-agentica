@@ -231,6 +231,21 @@ export function obterEstilosPainel() {
     .estado { text-align: center; padding: 40px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
     .estado h2 { margin: 0 0 8px; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 1.05rem; }
     svg.grafico { width: 100%; height: 170px; display: block; }
+    svg.grafico-trade { width: 100%; height: 215px; display: block; }
+    .ponto-commit { cursor: pointer; }
+    .ponto-commit .bolinha { transition: r 0.14s ease, stroke-width 0.14s ease; }
+    .ponto-commit:hover .bolinha { r: 6; }
+    .legenda-commit {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-low); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .legenda-commit-topo {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted);
+    }
+    .legenda-commit-msg { font-size: 0.84rem; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+    .modal-acoes { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
     .barra-svg { transition: height 0.35s ease, y 0.35s ease; }
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 40; display: none;

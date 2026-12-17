@@ -191,15 +191,26 @@ export function obterScriptPainel() {
     const modalTituloEl = document.getElementById('modal-titulo');
     const modalCaminhoEl = document.getElementById('modal-caminho');
     const modalCorpoEl = document.getElementById('modal-corpo');
+    const btnCopiarModalEl = document.getElementById('btn-copiar-modal');
+    let textoAtualModal = '';
+
+    function definirTextoModal(texto) {
+      textoAtualModal = typeof texto === 'string' ? texto : '';
+      if (!btnCopiarModalEl) return;
+      btnCopiarModalEl.style.display = textoAtualModal ? 'inline-flex' : 'none';
+      btnCopiarModalEl.textContent = 'Copiar texto';
+    }
 
     function fecharModalEtapa() {
       modalEl.classList.remove('aberto');
+      definirTextoModal('');
     }
 
     async function abrirModalEtapa(nome) {
       modalTituloEl.textContent = 'Carregando ' + nome + '...';
       modalCaminhoEl.textContent = '';
       modalCorpoEl.innerHTML = '<p class="meta">Lendo documento em disco...</p>';
+      definirTextoModal('');
       modalEl.classList.add('aberto');
       try {
         const res = await fetch('/api/etapa?nome=' + encodeURIComponent(nome), { cache: 'no-store' });
@@ -207,77 +218,43 @@ export function obterScriptPainel() {
         const dados = await res.json();
         modalTituloEl.textContent = dados.titulo;
         modalCaminhoEl.textContent = dados.caminho;
-        modalCorpoEl.innerHTML = dados.existe
-          ? '<pre class="modal-pre">' + escaparHtml(dados.conteudo) + '</pre>'
-          : '<p class="meta">Este documento ainda não foi gerado para a etapa <strong>' + escaparHtml(nome) + '</strong>.</p>';
+        if (dados.existe) {
+          modalCorpoEl.innerHTML = '<pre class="modal-pre">' + escaparHtml(dados.conteudo) + '</pre>';
+          definirTextoModal(dados.conteudo);
+        } else {
+          modalCorpoEl.innerHTML = '<p class="meta">Este documento ainda não foi gerado para a etapa <strong>' + escaparHtml(nome) + '</strong>.</p>';
+        }
       } catch {
         modalTituloEl.textContent = 'Não foi possível carregar a etapa';
         modalCorpoEl.innerHTML = '<p class="meta">Verifique se o servidor local está ativo e tente novamente.</p>';
       }
     }
 
+    if (btnCopiarModalEl) {
+      btnCopiarModalEl.addEventListener('click', async () => {
+        if (!textoAtualModal) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(textoAtualModal);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = textoAtualModal;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          btnCopiarModalEl.textContent = 'Copiado!';
+          setTimeout(() => { if (btnCopiarModalEl) btnCopiarModalEl.textContent = 'Copiar texto'; }, 1800);
+        } catch {
+          btnCopiarModalEl.textContent = 'Falha ao copiar';
+        }
+      });
+    }
+
     document.getElementById('btn-fechar-modal').addEventListener('click', fecharModalEtapa);
     modalEl.addEventListener('click', (ev) => { if (ev.target === modalEl) fecharModalEtapa(); });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fecharModalEtapa(); });
-
-    function renderizarGraficoLinhas(serie) {
-      if (!serie.length) return '<p class="meta">Sem histórico de commits para exibir.</p>';
-      const ultimos = serie.slice(-30);
-      const maxVal = Math.max(1, ...ultimos.map((d) => Math.max(d.adicoes, d.remocoes)));
-      const largura = 640;
-      const altura = 156;
-      const passo = largura / ultimos.length;
-      const barras = ultimos.map((d, i) => {
-        const x = i * passo + 2;
-        const w = Math.max(3, (passo - 6) / 2);
-        const hAdd = Math.max(2, (d.adicoes / maxVal) * (altura - 16));
-        const hDel = Math.max(2, (d.remocoes / maxVal) * (altura - 16));
-        return '<rect class="barra-svg" rx="2" x="' + x + '" y="' + (altura - hAdd) + '" width="' + w + '" height="' + hAdd + '" fill="#45dfa4"><title>' + escaparHtml(d.data) + ': +' + d.adicoes + '</title></rect>'
-          + '<rect class="barra-svg" rx="2" x="' + (x + w + 1) + '" y="' + (altura - hDel) + '" width="' + w + '" height="' + hDel + '" fill="#ff7d8a"><title>' + escaparHtml(d.data) + ': -' + d.remocoes + '</title></rect>';
-      }).join('');
-      return '<svg class="grafico" viewBox="0 0 ' + largura + ' ' + altura + '" role="img" aria-label="Adições e remoções por dia">' + barras + '</svg>'
-        + '<div class="meta">Últimos ' + ultimos.length + ' dias com commits (<span class="pos">verde: +linhas</span> | <span class="neg">vermelho: -linhas</span>)</div>';
-    }
-
-    function renderizarAbaGit() {
-      const dados = estado.git;
-      if (!dados) {
-        conteudoEl.innerHTML = '<div class="estado"><h2>Carregando métricas Git</h2><p class="meta">Analisando histórico de commits e arquivos rastreados...</p></div>';
-        return;
-      }
-      if (!dados.resumo.totalCommits && !dados.resumo.totalArquivos) {
-        conteudoEl.innerHTML = '<div class="estado"><h2>Repositório vazio</h2><p class="meta">Faça o primeiro commit para visualizar commits, linhas e tokens.</p></div>';
-        return;
-      }
-      const saldo = dados.resumo.adicoesTotais - dados.resumo.remocoesTotais;
-      const totalTokens = Math.max(1, dados.resumo.tokensEstimados);
-      const cats = [
-        { nome: 'Produção', d: dados.categorias.producao, cor: '#4df3d7' },
-        { nome: 'Testes', d: dados.categorias.testes, cor: '#45dfa4' },
-        { nome: 'Docs & Governança', d: dados.categorias.documentacao, cor: '#b8a4ff' },
-      ];
-      conteudoEl.innerHTML = \`
-        <section class="grid-cards">
-          <article class="card"><div class="rotulo">Commits analisados</div><div class="valor">\${fmt.format(dados.resumo.totalCommits)}</div><div class="detalhe">\${fmt.format(dados.resumo.totalAutores)} autor(es)</div></article>
-          <article class="card"><div class="rotulo">Arquivos rastreados</div><div class="valor">\${fmt.format(dados.resumo.totalArquivos)}</div><div class="detalhe">Lockfiles e binários filtrados</div></article>
-          <article class="card"><div class="rotulo">Linhas úteis atuais</div><div class="valor">\${fmt.format(dados.resumo.linhasUteis)}</div><div class="detalhe">Sem linhas em branco</div></article>
-          <article class="card"><div class="rotulo">Tokens estimados</div><div class="valor">\${fmt.format(dados.resumo.tokensEstimados)}</div><div class="detalhe">Heurística ~4 chars/token</div></article>
-          <article class="card"><div class="rotulo">Movimentação histórica</div><div class="valor"><span class="pos">+\${fmt.format(dados.resumo.adicoesTotais)}</span> / <span class="neg">-\${fmt.format(dados.resumo.remocoesTotais)}</span></div><div class="detalhe">Saldo líquido: \${saldo >= 0 ? '+' : ''}\${fmt.format(saldo)}</div></article>
-        </section>
-        <section class="grid-2">
-          <article class="painel"><h2>Evolução de Linhas (+ / -)</h2>\${renderizarGraficoLinhas(dados.serieTemporal)}</article>
-          <article class="painel"><h2>Distribuição por Categoria (Tokens)</h2>\${cats.map((c) => {
-            const pct = Math.round((c.d.tokens / totalTokens) * 100);
-            return '<div class="barra-wrap"><div class="barra-topo"><span>' + c.nome + ' (' + fmt.format(c.d.arquivos) + ' arqs • ' + fmt.format(c.d.linhas) + ' linhas)</span><span>' + fmt.format(c.d.tokens) + ' tk (' + pct + '%)</span></div><div class="barra-trilho"><div class="barra-fill" style="width:' + pct + '%;background:' + c.cor + '"></div></div></div>';
-          }).join('')}</article>
-        </section>
-        <section class="grid-2">
-          <article class="painel"><h2>Top Arquivos por Tokens &amp; Saúde (Artigo 14)</h2><div class="tabela-wrap"><table><thead><tr><th>Arquivo</th><th>Linhas</th><th>Tokens</th><th>Status</th></tr></thead><tbody>\${dados.topArquivos.map((a) => '<tr><td class="mono">' + escaparHtml(a.caminho) + '</td><td>' + fmt.format(a.linhasUteis) + '</td><td>' + fmt.format(a.tokensEstimados) + '</td><td>' + (a.acimaLimite350 ? '<span class="badge alerta">&gt; 350 linhas</span>' : '<span class="badge">' + escaparHtml(a.categoria) + '</span>') + '</td></tr>').join('')}</tbody></table></div></article>
-          <article class="painel"><h2>Hotspots (Arquivos Mais Alterados)</h2><div class="tabela-wrap"><table><thead><tr><th>Arquivo</th><th>Edições</th><th>+ / -</th></tr></thead><tbody>\${dados.hotspots.map((h) => '<tr><td class="mono">' + escaparHtml(h.caminho) + '</td><td>' + fmt.format(h.alteracoes) + '</td><td><span class="pos">+' + fmt.format(h.adicoes) + '</span> <span class="neg">-' + fmt.format(h.remocoes) + '</span></td></tr>').join('')}</tbody></table></div></article>
-        </section>
-        <section class="painel"><h2>Commits Recentes</h2><div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Autor</th><th>Mensagem</th><th>+ / -</th></tr></thead><tbody>\${dados.commitsRecentes.map((c) => '<tr><td>' + escaparHtml(new Date(c.data).toLocaleDateString('pt-BR')) + '</td><td>' + escaparHtml(c.autor) + '</td><td>' + escaparHtml(c.mensagem) + '</td><td><span class="pos">+' + fmt.format(c.adicoes) + '</span> <span class="neg">-' + fmt.format(c.remocoes) + '</span></td></tr>').join('')}</tbody></table></div></section>
-      \`;
-    }
 
     function renderizarAbaAtual() {
       if (estado.aba === 'governanca') renderizarAbaGovernanca();
@@ -288,7 +265,8 @@ export function obterScriptPainel() {
     function atualizarCabecalho(horaIso) {
       if (estado.git && estado.git.projeto) {
         tituloEl.textContent = 'Painel do Projeto — ' + estado.git.projeto.nome;
-        metaEl.textContent = 'Branch: ' + estado.git.projeto.branch + ' • Atualizado em ' + new Date(horaIso).toLocaleTimeString('pt-BR');
+        const lanInfo = estado.git.redeLan ? ' • Wi-Fi: ' + estado.git.redeLan : '';
+        metaEl.textContent = 'Branch: ' + estado.git.projeto.branch + lanInfo + ' • Atualizado em ' + new Date(horaIso).toLocaleTimeString('pt-BR');
       } else {
         metaEl.textContent = 'Atualizado em ' + new Date(horaIso).toLocaleTimeString('pt-BR');
       }
@@ -297,7 +275,8 @@ export function obterScriptPainel() {
     async function carregarTudo() {
       if (estado.encerrado) return;
       try {
-        const res = await fetch('/api/metricas', { cache: 'no-store' });
+        const autorAtivo = typeof estadoGit !== 'undefined' && estadoGit.autor ? '?autor=' + encodeURIComponent(estadoGit.autor) : '';
+        const res = await fetch('/api/metricas' + autorAtivo, { cache: 'no-store' });
         if (!res.ok) throw new Error('Falha ao consultar métricas.');
         const dados = await res.json();
         estado.git = dados;
@@ -362,7 +341,9 @@ export function obterScriptPainel() {
       if (!document.hidden && estado.aoVivo) pollingGovernanca();
     });
 
-    carregarTudo();
-    setInterval(pollingGovernanca, 2500);
+    function iniciarPainel() {
+      carregarTudo();
+      setInterval(pollingGovernanca, 2500);
+    }
   `;
 }

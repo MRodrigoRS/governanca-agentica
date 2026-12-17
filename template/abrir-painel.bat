@@ -8,9 +8,9 @@ if errorlevel 1 (
 )
 
 if exist "%~dp0scripts\painel-projeto.mjs" (
-  node "%~dp0scripts\painel-projeto.mjs" --cwd "%~dp0."
+  node "%~dp0scripts\painel-projeto.mjs" --cwd "%~dp0." %*
 ) else if exist "%~dp0template\scripts\painel-projeto.mjs" (
-  node "%~dp0template\scripts\painel-projeto.mjs" --cwd "%~dp0."
+  node "%~dp0template\scripts\painel-projeto.mjs" --cwd "%~dp0." %*
 ) else (
   echo [governanca] Script painel-projeto.mjs nao encontrado em "%~dp0".
   pause

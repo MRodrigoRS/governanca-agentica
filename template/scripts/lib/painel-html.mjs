@@ -10,6 +10,7 @@
 import { obterEstilosPainel } from './painel-estilos.mjs';
 import { obterScriptPainel } from './painel-script.mjs';
 import { obterScriptDocumentosPainel } from './painel-script-docs.mjs';
+import { obterScriptGitPainel } from './painel-script-git.mjs';
 
 export function renderizarHtmlPainel() {
   return `<!DOCTYPE html>
@@ -70,13 +71,16 @@ export function renderizarHtmlPainel() {
           <h3 id="modal-titulo">Documento da Etapa</h3>
           <div class="meta mono" id="modal-caminho"></div>
         </div>
-        <button type="button" id="btn-fechar-modal" aria-label="Fechar modal">Fechar (Esc)</button>
+        <div class="modal-acoes">
+          <button type="button" class="primario" id="btn-copiar-modal" style="display:none">Copiar texto</button>
+          <button type="button" id="btn-fechar-modal" aria-label="Fechar modal">Fechar (Esc)</button>
+        </div>
       </div>
       <div class="modal-corpo" id="modal-corpo"></div>
     </div>
   </div>
 
-  <script>${obterScriptPainel()}\n${obterScriptDocumentosPainel()}</script>
+  <script>${obterScriptPainel()}\n${obterScriptDocumentosPainel()}\n${obterScriptGitPainel()}\niniciarPainel();</script>
 </body>
 </html>`;
 }
