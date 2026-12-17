@@ -54,3 +54,8 @@ test('validar-commit-msg: rejeita descrição iniciada em inglês', () => {
   const res = testarMensagem('feat(ui): add new dark mode theme');
   assert.equal(res.exitCode, 1);
 });
+
+test('validar-commit-msg: aceita verbo remove em PT-BR sem falso positivo de inglês', () => {
+  const res = testarMensagem('fix(tests): remove dependencia exclusiva de windows no teste');
+  assert.equal(res.exitCode, 0);
+});

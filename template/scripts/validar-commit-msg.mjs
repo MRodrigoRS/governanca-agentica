@@ -92,7 +92,6 @@ const INICIOS_EM_INGLES = [
   'fixed ',
   'update ',
   'updated ',
-  'remove ',
   'removed ',
   'delete ',
   'deleted ',
@@ -114,7 +113,7 @@ if (INICIOS_EM_INGLES.some((prefixo) => descricaoMinuscula.startsWith(prefixo)))
     `  "adiciona..." em vez de "add..."\n` +
     `  "corrige..." em vez de "fix..."\n` +
     `  "atualiza..." em vez de "update..."\n` +
-    `  "remove..." em vez de "remove..." ou "delete..."\n`
+    `  "remove..." em vez de "removed..." ou "delete..."\n`
   );
   process.exit(1);
 }

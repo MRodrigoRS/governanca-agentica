@@ -16,6 +16,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ### Corrigido
 - Removido `shell: 'cmd.exe'` hardcoded em [tests/blindagem-hooks-e-sensores.test.mjs](tests/blindagem-hooks-e-sensores.test.mjs) (teste da Fatia 40 T3), restaurando execução 100% portátil da suíte no GitHub Actions Linux (`279/279`).
+- Corrigido falso positivo do verbo `"remove"` em PT-BR no [validar-commit-msg.mjs](template/scripts/validar-commit-msg.mjs), coberto por teste unitário em [tests/validar-commit-msg.test.mjs](tests/validar-commit-msg.test.mjs).
 
 ## [4.33.0] - 2026-12-17
 
