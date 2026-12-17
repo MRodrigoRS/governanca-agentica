@@ -105,6 +105,28 @@ export function verificarLocationReload(cwd, listaArquivos, modoCi = false) {
   return { erros };
 }
 
+export function verificarSupressaoTipagem(cwd, listaArquivos, modoCi = false) {
+  const erros = [];
+  const extensoesJsTs = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx'];
+  for (const arq of listaArquivos) {
+    const min = (arq || '').toLowerCase().replace(/\\/g, '/');
+    if (ehArquivoDeTeste(arq) || min.endsWith('.d.ts')) continue;
+    if (min.startsWith('template/scripts/') || min.startsWith('scripts/')) continue;
+    if (!ehArquivoDeProducao(arq) || !extensoesJsTs.some((ext) => min.endsWith(ext))) continue;
+
+    const conteudo = lerConteudoAlvo(cwd, arq, modoCi);
+    if (!conteudo) continue;
+    if (/(?:\/\/|\/\*)\s*@ts-(?:nocheck|ignore)\b/.test(conteudo)) {
+      erros.push(
+        `Supressão Cega de Tipagem Detectada (Artigo 1 — Tipagem Estrita):\n` +
+        `O arquivo de produção '${arq}' contém '@ts-nocheck' ou '@ts-ignore', silenciando o verificador de tipos.\n\n` +
+        `-> Solução: Corrija a tipagem na origem ou, se estritamente necessário em borda tipada, utilize '@ts-expect-error' com justificativa.`
+      );
+    }
+  }
+  return { erros };
+}
+
 export function verificarIntegridadeDeTestes(cwd, listaArquivos, modoCi = false) {
   const erros = [];
   const valvulas = [];
@@ -127,7 +149,6 @@ export function verificarIntegridadeDeTestes(cwd, listaArquivos, modoCi = false)
     if (
       conteudo.includes('.only(') ||
       conteudo.includes('.only`') ||
-      conteudo.includes('@unittest.skip') ||
       /\{\s*only\s*:\s*true\s*\}/.test(conteudo)
     ) {
       erros.push(
@@ -135,6 +156,19 @@ export function verificarIntegridadeDeTestes(cwd, listaArquivos, modoCi = false)
         `O arquivo de teste '${arq}' contém marcador de foco exclusivo ('.only(').\n` +
         `Isso faz o executor ignorar silenciosamente os demais testes da suíte, gerando falso positivo verde.\n\n` +
         `-> Solução: Remova '.only' antes de submeter o commit.`
+      );
+    }
+
+    if (
+      /\.skip\s*\(|\.skip`|\b(?:xit|xdescribe|xtest)\s*\(|\{\s*skip\s*:\s*true\s*\}|@(?:unittest\.skip|pytest\.mark\.skip)\b/.test(
+        conteudo
+      )
+    ) {
+      erros.push(
+        `Teste Desativado Detectado (Artigo 2 — Proibição de Testes Mentirosos):\n` +
+        `O arquivo de teste '${arq}' contém marcador de desativação ('.skip', 'xit', 'xdescribe', '{ skip: true }' ou '@pytest.mark.skip').\n` +
+        `Desativar testes mascaram falhas reais e geram falsos positivos verdes.\n\n` +
+        `-> Solução: Corrija o código ou remova o marcador de skip antes de commitar.`
       );
     }
 

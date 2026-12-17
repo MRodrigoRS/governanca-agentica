@@ -39,6 +39,7 @@ import {
   ehArquivoIsentoDeTetoMonolito,
   verificarLocationReload,
   verificarIntegridadeDeTestes,
+  verificarSupressaoTipagem,
   verificarVariaveisAmbiente,
   verificarSensorAntiMonolitoComCatraca,
 } from './lib/sensores-codigo.mjs';
@@ -230,6 +231,7 @@ export function executarAuditoria(cwd = process.cwd()) {
   valvulas.push(...resTestes.valvulas);
 
   erros.push(...verificarVariaveisAmbiente(cwd, listaArquivos, modoCi).erros);
+  erros.push(...verificarSupressaoTipagem(cwd, listaArquivos, modoCi).erros);
 
   if (arquivosProducao.length > 0) {
     const resMonolito = verificarSensorAntiMonolitoComCatraca(cwd, arquivosProducao, modoCi);

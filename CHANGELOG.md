@@ -1,9 +1,18 @@
-# Changelog — Governança Agêntica (v4.33.0)
+# Changelog — Governança Agêntica (v4.34.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
+
+## [4.34.0] - 2026-12-17
+
+### Adicionado
+- **Sensores Anti-Skip, Anti-`@ts-ignore`, Maturidade (`Runbook §6` / `skills-lock.json`) e Checagem Pós-Update (`fatia-48-sensores-anti-skip-ts-ignore-e-maturidade`, D76):**
+  - Bloqueio determinístico contra testes desativados (`.skip(`, `.skip\``, `xit(`, `xdescribe(`, `xtest(`, `{ skip: true }`, `@pytest.mark.skip`, `@unittest.skip`) em [sensores-codigo.mjs](template/scripts/lib/sensores-codigo.mjs) e [hook-guards.mjs](template/scripts/lib/hook-guards.mjs).
+  - Nova função `verificarSupressaoTipagem` em [sensores-codigo.mjs](template/scripts/lib/sensores-codigo.mjs) (integrada a [verificar-governanca.mjs](template/scripts/verificar-governanca.mjs) e [hook-guards.mjs](template/scripts/lib/hook-guards.mjs)) bloqueando `@ts-nocheck` e `@ts-ignore` em produção JS/TS, preservando `@ts-expect-error`, arquivos de teste e `.d.ts`.
+  - Dois novos avisos leves não-bloqueantes (`[AVISO MATURIDADE]`) em [sensores-maturidade.mjs](template/scripts/lib/sensores-maturidade.mjs): detecção de placeholders da Seção 6 de `docs/runbook.md` quando há infraestrutura de deploy e aviso quando existir skill externa em `.agents/skills/` sem `skills-lock.json` na raiz.
+  - Checagem não-destrutiva pós-`copier update` para novidades em arquivos protegidos por `_skip_if_exists` em [atualizar-governanca/SKILL.md](template/.agents/skills/atualizar-governanca/SKILL.md).
 
 ## [4.33.0] - 2026-12-17
 

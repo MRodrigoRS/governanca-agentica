@@ -600,6 +600,21 @@
   4. **Suíte Test-First (`tests/skills-stack-arquitetura-runbook.test.mjs`), Prova de Runtime em Repositório Descartável (`copier copy`) e Sincronia SemVer `v4.33.0` (`D75`).**
 - **O que FICA DE FORA:** Substituição do núcleo por `obra/superpowers`, `addyosmani/agent-skills` ou `sickn33/agentic-awesome-skills`, criação de script gerenciador próprio de lockfile/hash, alteração do motor determinístico (`template/scripts/*.mjs`) ou criação de nova pasta de skill no template.
 
+---
+
+### `[x] Concluído` — `fatia-48-sensores-anti-skip-ts-ignore-e-maturidade`
+- **Depende de:** `fatia-47-skills-stack-seletivas-arquitetura-e-runbook`
+- **Objetivo de Valor:** Fechar duas brechas reais de atalhos de LLM com travas determinísticas bloqueantes de quase zero falso positivo (`.skip`/`xit`/`@pytest.mark.skip` em testes e `@ts-nocheck`/`@ts-ignore` em produção), adicionar dois avisos leves não-bloqueantes de maturidade (`Runbook §6` no deploy e skill externa sem `skills-lock.json`) e orientar a checagem não-destrutiva de seções novas em arquivos `_skip_if_exists` após `copier update` (`v4.34.0` / `D76`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/sensores-codigo.mjs`, `template/scripts/verificar-governanca.mjs`, `template/scripts/lib/hook-guards.mjs`, `template/scripts/lib/sensores-maturidade.mjs`, `template/.agents/skills/atualizar-governanca/SKILL.md`, `tests/sensores-anti-skip-ts-ignore-maturidade.test.mjs`, `package.json`, `template/constitution.md`, `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `AGENTS.md`, `README.md`, `00_INDICE_E_DECISOES.md` (`D76`), `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Bloqueio Anti-`.skip` em Testes (`sensores-codigo.mjs` + `hook-guards.mjs`):** Bloquear `.skip(`, `.skip\``, `xit(`, `xdescribe(`, `xtest(`, `{ skip: true }` e `@pytest.mark.skip` (além de `@unittest.skip`) em arquivos de teste no commit, no CI e em tempo real no hook de escrita.
+  2. **Bloqueio Anti-`@ts-nocheck`/`@ts-ignore` em Produção (`sensores-codigo.mjs` + `verificar-governanca.mjs` + `hook-guards.mjs`):** Nova função pura `verificarSupressaoTipagem` bloqueando `// @ts-nocheck`, `/* @ts-nocheck */`, `// @ts-ignore` e `/* @ts-ignore */` em código de produção JS/TS, mantendo `@ts-expect-error`, testes e `.d.ts` permitidos.
+  3. **2 Novos Avisos Não-Bloqueantes (`sensores-maturidade.mjs`):** Estender `verificarSensorRunbook` para detectar placeholders da Seção 6 quando há infraestrutura de deploy e criar `verificarSensorSkillsLock` avisando quando existir skill externa em `.agents/skills/` (fora das 19 nativas e `openspec-*`) sem `skills-lock.json` na raiz.
+  4. **Checagem Pós-Update em `_skip_if_exists` (`atualizar-governanca/SKILL.md`):** Orientar inspeção não-destrutiva de novidades no `CHANGELOG` da governança para arquivos protegidos (ex.: `.gitignore`, `docs/runbook.md` §6, `docs/arquitetura.md` §6) após `copier update`.
+  5. **Suíte Test-First (`tests/sensores-anti-skip-ts-ignore-maturidade.test.mjs`), Teto Anti-Monólito (`<= 350` linhas úteis) e Sincronia SemVer `v4.34.0` (`D76`).**
+- **O que FICA DE FORA:** Proibição de `any` por regex, bloqueio de `console.log`, bloqueio rígido (`exit 1`) para `skills-lock.json` ou Runbook §6, ou fiscalização regex de arquitetura hexagonal.
+
+
 
 
 

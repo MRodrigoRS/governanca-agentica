@@ -160,8 +160,8 @@ export function validarMutacaoConteudoArquivo(caminhoArquivo, conteudo) {
     minusculo.includes('scripts/hook-agente.mjs') ||
     minusculo.includes('scripts/lib/');
 
-  // 1. Frontend e JS/TS de app: proibido location.reload/assign/replace (Artigo 6)
-  const ehFrontendOuJs = ['.tsx', '.jsx', '.vue', '.svelte', '.html', '.ts', '.js'].some((ext) =>
+  // 1. Frontend e JS/TS de app: proibido location.reload/assign/replace (Artigo 6) e @ts-nocheck/@ts-ignore (Artigo 1)
+  const ehFrontendOuJs = ['.tsx', '.jsx', '.vue', '.svelte', '.html', '.ts', '.js', '.mts', '.cts'].some((ext) =>
     minusculo.endsWith(ext)
   );
   if (ehFrontendOuJs && !ehArquivoDeTeste(caminhoArquivo) && !ehScriptGovernanca) {
@@ -171,17 +171,26 @@ export function validarMutacaoConteudoArquivo(caminhoArquivo, conteudo) {
     ) {
       return 'Violação de Padrões Frontend (Artigo 6 — Reatividade Limpa): proibido location.reload, location.assign, location.replace ou atualizações forçadas de tela.';
     }
+    if (!minusculo.endsWith('.d.ts') && /(?:\/\/|\/\*)\s*@ts-(?:nocheck|ignore)\b/.test(conteudo)) {
+      return 'Supressão Cega de Tipagem (Artigo 1 — Tipagem Estrita): proibido @ts-nocheck ou @ts-ignore em código de produção. Corrija o tipo ou use @ts-expect-error com justificativa quando aplicável.';
+    }
   }
 
-  // 2. Testes: proibido .only ou { only: true } (Artigo 2)
+  // 2. Testes: proibido .only, .skip ou equivalentes (Artigo 2)
   if (ehArquivoDeTeste(caminhoArquivo)) {
     if (
       conteudo.includes('.only(') ||
       conteudo.includes('.only`') ||
-      conteudo.includes('@unittest.skip') ||
       /\{\s*only\s*:\s*true\s*\}/.test(conteudo)
     ) {
       return 'Foco Exclusivo Esquecido (Artigo 2 — Test-First): proibido usar .only ou { only: true } em arquivos de teste.';
+    }
+    if (
+      /\.skip\s*\(|\.skip`|\b(?:xit|xdescribe|xtest)\s*\(|\{\s*skip\s*:\s*true\s*\}|@(?:unittest\.skip|pytest\.mark\.skip)\b/.test(
+        conteudo
+      )
+    ) {
+      return 'Teste Desativado (Artigo 2 — Proibição de Testes Mentirosos): proibido usar .skip, xit, xdescribe, { skip: true } ou @pytest.mark.skip em arquivos de teste.';
     }
   }
 

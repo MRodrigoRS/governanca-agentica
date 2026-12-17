@@ -27,6 +27,7 @@ Caso o projeto esteja migrando da Governança v3 para a v4 (Rolling Wave), carre
 - **Arquivos da Governança (Substituídos):** `scripts/` (incluindo `scripts/lib/`), `lefthook.yml`, `.github/workflows/ci.yml`, `.gitattributes`, `abrir-painel.bat`, `docs/guia-skills-e-documentos.md`, `.agents/rules/`, `.agents/skills/` e `.agents/hooks.json`. Skills externas instaladas via `skills.sh` em `.agents/skills/` (como `grill-me`) devem ser preservadas após o merge.
 - **Arquivos Mistos (Mesclados):** `AGENTS.md` e `constitution.md`. Confirme atualização do bloco `<!-- governanca:inicio ... -->` e preservação de `## Cláusulas Adicionais Deste Projeto` / `## Regras Específicas Deste Projeto`.
 - **Arquivos do Projeto (Intocados via `_skip_if_exists`):** `openspec/`, `.mcp.json`, `docs/arquitetura.md`, `docs/catalogo-reuso.md`, `docs/particularidades.md`, `docs/runbook.md`, `docs/aprendizados.md`, `docs/conhecimento/`, `docs/entregas/*.md`, `docs/adr/`, `README.md`, `.env.example`, `.gitignore`, `CHANGELOG.md` e código-fonte.
+- **Checagem Não-Destrutiva de Novidades em `_skip_if_exists`:** Após o `copier update`, consulte brevemente o `CHANGELOG` da nova versão da governança para verificar se entraram trechos novos em arquivos protegidos (ex.: novas linhas em `.gitignore`, Seção 6 de `docs/runbook.md`, Seção 6 de `docs/arquitetura.md` ou subbloco em `openspec/project.md`). Se houver novidades relevantes, apresente-as ao humano e ofereça adicionar **somente os trechos novos**, sem sobrescrever o conteúdo existente.
 
 ## 5. Prova de Saúde Pós-Atualização
 ```bash

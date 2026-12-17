@@ -140,15 +140,40 @@ function possuiInfraDeploy(cwd) {
   return false;
 }
 
+const SKILLS_NATIVAS_GOVERNANCA = new Set([
+  'atualizar-governanca', 'auditar-governanca', 'auditoria-produto', 'auditoria-seguranca', 'auditoria-ux-analytics',
+  'ciclo-especificacao', 'depuracao-sistematica', 'explorar-produto', 'inicializar-stack',
+  'mapear-brownfield', 'mesa-de-descoberta', 'planejar-auditoria', 'planejar-proxima-fatia',
+  'preparar-prompt-ui', 'refinar-ideia', 'reuso-e-modularizacao', 'revisar-conhecimento',
+  'revisar-fatia', 'sintetizar-conhecimento', 'vistoria-ui',
+]);
+
 function verificarSensorRunbook(cwd) {
   const camRunbook = join(cwd, 'docs', 'runbook.md');
   if (!existsSync(camRunbook) || !possuiInfraDeploy(cwd)) return null;
 
   try {
     const conteudo = readFileSync(camRunbook, 'utf8');
-    const matchesPlaceholder = conteudo.match(/\*\(Ex\.:/g) || [];
-    if (matchesPlaceholder.length >= 2) {
-      return `[AVISO MATURIDADE] Arquivos de deploy/infraestrutura detectados no repositório, mas 'docs/runbook.md' ainda contém placeholders de exemplo. Documente os procedimentos reais de publicação, migrations e rollback.`;
+    const matchesSecoesBase = conteudo.match(/\*\(Ex\.:/g) || [];
+    const matchesSecao6 = conteudo.match(/\*\((?:Frequência,|Formato aberto|Registrador do|Plano atual)/g) || [];
+    if (matchesSecoesBase.length + matchesSecao6.length >= 2) {
+      return `[AVISO MATURIDADE] Arquivos de deploy/infraestrutura detectados no repositório, mas 'docs/runbook.md' ainda contém placeholders de exemplo (incluindo continuidade/restore/saída/custos na Seção 6). Documente os procedimentos reais antes do Go-Live.`;
+    }
+  } catch {}
+  return null;
+}
+
+function verificarSensorSkillsLock(cwd) {
+  const dirSkills = join(cwd, '.agents', 'skills');
+  if (!existsSync(dirSkills) || existsSync(join(cwd, 'skills-lock.json'))) return null;
+
+  try {
+    const externas = readdirSync(dirSkills, { withFileTypes: true })
+      .filter((ent) => ent.isDirectory() && !ent.name.startsWith('.'))
+      .map((ent) => ent.name)
+      .filter((nome) => !SKILLS_NATIVAS_GOVERNANCA.has(nome) && !nome.startsWith('openspec-'));
+    if (externas.length > 0) {
+      return `[AVISO MATURIDADE] Detectada(s) skill(s) externa(s) em '.agents/skills/' (${externas.join(', ')}) sem 'skills-lock.json' na raiz. Versione o 'skills-lock.json' gerado pelo 'npx skills add' para manter rastreabilidade e restauração determinística.`;
     }
   } catch {}
   return null;
@@ -161,6 +186,7 @@ export function coletarAvisosMaturidade(cwd = process.cwd(), ehFundacao = false)
     verificarSensorCatalogoReuso(cwd),
     verificarSensorMatrizRequisitos(cwd),
     verificarSensorRunbook(cwd),
+    verificarSensorSkillsLock(cwd),
   ]) {
     if (aviso) avisos.push(aviso);
   }
