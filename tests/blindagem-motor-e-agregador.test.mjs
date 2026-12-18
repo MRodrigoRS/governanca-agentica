@@ -108,14 +108,32 @@ describe('Fatia 19: Blindagem do Motor, Agregador de Erros e Fechamento Atômico
       encoding: 'utf8',
     });
     assert.equal(resEnv.status, 0);
-    assert.equal(JSON.parse(resEnv.stdout).decision, 'deny');
+    assert.equal(JSON.parse(resEnv.stdout).decision, 'allow');
 
     const resView = spawnSync(process.execPath, [hookScript, 'pre-tool'], {
       input: JSON.stringify({ toolCall: { name: 'view_file', args: { AbsolutePath: '/tmp/app/.env.local' } } }),
       encoding: 'utf8',
     });
     assert.equal(resView.status, 0);
-    assert.equal(JSON.parse(resView.stdout).decision, 'deny');
+    assert.equal(JSON.parse(resView.stdout).decision, 'allow');
+
+    const resWriteEnv = spawnSync(process.execPath, [hookScript, 'pre-tool'], {
+      input: JSON.stringify({
+        toolCall: { name: 'write_to_file', args: { TargetFile: '/tmp/app/.env', CodeContent: 'PORT=3000\n' } },
+      }),
+      encoding: 'utf8',
+    });
+    assert.equal(resWriteEnv.status, 0);
+    assert.equal(JSON.parse(resWriteEnv.stdout).decision, 'force_ask');
+
+    const resWriteExample = spawnSync(process.execPath, [hookScript, 'pre-tool'], {
+      input: JSON.stringify({
+        toolCall: { name: 'write_to_file', args: { TargetFile: '/tmp/app/.env.example', CodeContent: 'PORT=3000\n' } },
+      }),
+      encoding: 'utf8',
+    });
+    assert.equal(resWriteExample.status, 0);
+    assert.equal(JSON.parse(resWriteExample.stdout).decision, 'allow');
 
     const resExample = spawnSync(process.execPath, [hookScript, 'pre-tool'], {
       input: JSON.stringify({ toolCall: { name: 'read_file', args: { Path: '.env.example' } } }),

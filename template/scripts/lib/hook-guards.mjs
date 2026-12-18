@@ -23,8 +23,8 @@ export const FERRAMENTAS_MUTACAO = new Set([
   'Write',
   'Edit',
 ]);
-export const MSG_BLOQUEIO_ENV =
-  'A governança proíbe a leitura direta de arquivos de segredos (.env). Consulte o arquivo .env.example para obter a lista de variáveis esperadas.';
+export const MSG_CONFIRMACAO_ESCRITA_ENV =
+  'A governança exige autorização humana explícita antes de criar ou editar arquivos de ambiente/segredos (.env*).';
 
 const GIT_PREFIXO = String.raw`(?:^|\s)git(?:\.exe)?(?:\s+(?:-[Cc]\s+\S+|--git-dir(?:=\S+|\s+\S+)|--work-tree(?:=\S+|\s+\S+)))*\s+`;
 const REGEX_GIT_COMMIT = new RegExp(`${GIT_PREFIXO}commit(?:\\s|$)`, 'i');
@@ -32,7 +32,7 @@ const REGEX_GIT_SENSIVEL = new RegExp(`${GIT_PREFIXO}(?:commit|push|tag|reset\\s
 const REGEX_GIT_CLEAN = new RegExp(`${GIT_PREFIXO}clean\\s+(?:-[a-zA-Z]*f|--force)`, 'i');
 const REGEX_GIT_RESTORE = new RegExp(`${GIT_PREFIXO}restore\\s+(?:\\.|--staged\\s+\\.)`, 'i');
 const REGEX_GIT_CHECKOUT = new RegExp(`${GIT_PREFIXO}checkout\\s+(?:--\\s+)?\\.`, 'i');
-const REGEX_LEITOR_ENV = /^\s*(cat|type|Get-Content|gc|more|head|tail|less|grep|sed|awk|bat)\s+(.+)$/i;
+const REGEX_ESCRITA_SHELL_ENV = /(?:>{1,2}|\btee(?:\s+-a)?\b|\bsed\s+-i\b|\b(?:cp|mv|install|truncate)\b)[^\n]*(?:^|[\s"'/=\\])(\.env(?:\.[a-zA-Z0-9_.-]+)?)(?:$|[\s"'])/i;
 
 export function segmentarComandosShell(comando) {
   if (!comando || typeof comando !== 'string') return [];
@@ -105,7 +105,7 @@ export function detectarComandoSensivelOuDestrutivo(comando) {
   return false;
 }
 
-export function ehLeituraDeEnv(caminho) {
+export function ehArquivoEnvPrivado(caminho) {
   if (!caminho || typeof caminho !== 'string') return false;
   const limpo = caminho.trim().replace(/^["']|["']$/g, '');
   const normalizado = normalizarCaminho(limpo);
@@ -116,16 +116,26 @@ export function ehLeituraDeEnv(caminho) {
   return base === '.env' || base.startsWith('.env.');
 }
 
-export function ehComandoLeituraEnv(comando) {
+export function ehEscritaDeEnv(caminho) {
+  return ehArquivoEnvPrivado(caminho);
+}
+
+export function ehComandoEscritaEnv(comando) {
   if (!comando || typeof comando !== 'string') return false;
   for (const { bruto } of segmentarComandosShell(comando)) {
-    const match = bruto.match(REGEX_LEITOR_ENV);
-    if (!match) continue;
-    const tokens = match[2].match(/"[^"]*"|'[^']*'|\S+/g) || [];
-    for (const token of tokens) {
-      if (ehLeituraDeEnv(token)) return true;
+    const match = bruto.match(REGEX_ESCRITA_SHELL_ENV);
+    if (match && ehArquivoEnvPrivado(match[1])) {
+      return true;
     }
   }
+  return false;
+}
+
+export function ehLeituraDeEnv() {
+  return false;
+}
+
+export function ehComandoLeituraEnv() {
   return false;
 }
 

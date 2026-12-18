@@ -8,6 +8,7 @@ import {
   detectarBypassGit,
   detectarComandoSensivelOuDestrutivo,
   ehComandoLeituraEnv,
+  ehEscritaDeEnv,
   validarMutacaoConteudoArquivo,
 } from '../template/scripts/lib/hook-guards.mjs';
 import { validarCerimoniaNoCommit } from '../template/scripts/lib/classificar-cerimonia.mjs';
@@ -50,33 +51,26 @@ function executarHook(subcomando, payload, cwd = raiz) {
 // Tarefa 1 — hook-guards.mjs (shell, .env*, bypass Git, mutações)
 // =============================================================================
 
-test('Fatia 40 T1: ehComandoLeituraEnv bloqueia aspas, variantes .env.*, flags e less/grep/sed sem bloquear .env.example', () => {
-  const proibidos = [
+test('Fatia 40 T1: leitura de .env é livre e ehEscritaDeEnv exige confirmação apenas em .env reais', () => {
+  const comandosLeitura = [
     'cat ".env"',
     "cat '.env'",
     'cat .env.local',
     'cat .env.production',
     'Get-Content -Path .env',
-    'Get-Content -Path ".env.local"',
     'head -n 20 .env',
-    'tail -n 5 .env.development',
-    'less .env',
-    'grep SECRET .env',
-    'sed -n "1,10p" .env',
-    'npm test; cat .env.local',
-  ];
-  for (const cmd of proibidos) {
-    assert.equal(ehComandoLeituraEnv(cmd), true, `Deve bloquear leitura de segredo em: ${cmd}`);
-  }
-
-  const permitidos = [
     'cat .env.example',
     'Get-Content -Path .env.template',
-    'head -n 10 .env.sample',
-    'grep PORT .env.example',
   ];
-  for (const cmd of permitidos) {
-    assert.equal(ehComandoLeituraEnv(cmd), false, `Não deve bloquear arquivo de exemplo em: ${cmd}`);
+  for (const cmd of comandosLeitura) {
+    assert.equal(ehComandoLeituraEnv(cmd), false, `Leitura deve ser permitida em: ${cmd}`);
+  }
+
+  for (const alvo of ['.env', '/app/.env.local', 'C:\\repo\\.env.production', '.env.development']) {
+    assert.equal(ehEscritaDeEnv(alvo), true, `Escrita deve exigir confirmação em: ${alvo}`);
+  }
+  for (const exemplo of ['.env.example', '.env.template', '.env.sample', 'src/env.ts']) {
+    assert.equal(ehEscritaDeEnv(exemplo), false, `Escrita deve ser livre em: ${exemplo}`);
   }
 });
 

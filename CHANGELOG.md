@@ -14,6 +14,12 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - Dois novos avisos leves não-bloqueantes (`[AVISO MATURIDADE]`) em [sensores-maturidade.mjs](template/scripts/lib/sensores-maturidade.mjs): detecção de placeholders da Seção 6 de `docs/runbook.md` quando há infraestrutura de deploy e aviso quando existir skill externa em `.agents/skills/` sem `skills-lock.json` na raiz.
   - Checagem não-destrutiva pós-`copier update` para novidades em arquivos protegidos por `_skip_if_exists` em [atualizar-governanca/SKILL.md](template/.agents/skills/atualizar-governanca/SKILL.md).
 
+### Alterado
+- **Política de `.env*` e Scanner Cruzado de Segredos (`hook-guards.mjs`, `hook-agente.mjs`, `varrer-segredos-env.mjs`, `painel-projeto.mjs`):**
+  - Liberada a leitura de `.env` e `.env.*` pelo agente (`ehLeituraDeEnv` / `ehComandoLeituraEnv`) para facilitar diagnóstico e preenchimento correto de variáveis locais, mantendo confirmação humana explícita (`force_ask` / `ask`) na escrita/edição de `.env*` privados (`ehEscritaDeEnv` / `ehComandoEscritaEnv`, preservando `.env.example`, `.env.template` e `.env.sample` livres).
+  - Criado o sensor cruzado [varrer-segredos-env.mjs](template/scripts/lib/varrer-segredos-env.mjs) que extrai valores sensíveis de `.env*` locais e bloqueia no `pre-commit` ([verificar-governanca.mjs](template/scripts/verificar-governanca.mjs)) qualquer ocorrência literal no repositório sem nunca imprimir os segredos.
+  - Adicionado o executável CLI [varrer-segredos.mjs](template/scripts/varrer-segredos.mjs) (`npm run varrer-segredos`) e a ação ativa **Varrer Segredos** (`POST /api/varrer-segredos`) no Painel Vivo ([painel-projeto.mjs](template/scripts/painel-projeto.mjs), [painel-html.mjs](template/scripts/lib/painel-html.mjs), [painel-script-segredos.mjs](template/scripts/lib/painel-script-segredos.mjs)).
+
 ### Corrigido
 - Removido `shell: 'cmd.exe'` hardcoded em [tests/blindagem-hooks-e-sensores.test.mjs](tests/blindagem-hooks-e-sensores.test.mjs) (teste da Fatia 40 T3), restaurando execução 100% portátil da suíte no GitHub Actions Linux (`279/279`).
 - Corrigido falso positivo do verbo `"remove"` em PT-BR no [validar-commit-msg.mjs](template/scripts/validar-commit-msg.mjs), coberto por teste unitário em [tests/validar-commit-msg.test.mjs](tests/validar-commit-msg.test.mjs).

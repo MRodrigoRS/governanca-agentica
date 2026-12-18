@@ -39,13 +39,15 @@ O sistema MUST exibir o aviso de atualização disponível no `post-commit` do `
 - **THEN** o aviso de atualização aparece imediatamente após `"Governança Agêntica Ativa."` antes do resumo da mudança ativa, preservando visibilidade integral dentro dos 600 caracteres.
 
 ### Requirement: Guardas determinísticos de shell e `.env*` sem falsos positivos em comandos compostos
-O módulo `template/scripts/lib/hook-guards.mjs` SHALL analisar comandos segmentados por operadores de shell (`;`, `&&`, `||`, `|`) fora de aspas, bloqueando leituras de `.env*` (com aspas, variantes `.env.local`/`.env.production`, flags intermediárias e leitores `less`/`grep`/`sed`/`awk`) e tentativas de bypass Git (`--no-verify`, `-n` no segmento do `git commit`, `git -C/-c`, `git.exe`, `LEFTHOOK=0`), sem gerar falso positivo quando `-n` pertencer a outro comando posterior como `git log -n 5`.
+O módulo `template/scripts/lib/hook-guards.mjs` SHALL analisar comandos segmentados por operadores de shell (`;`, `&&`, `||`, `|`) fora de aspas, permitindo leitura livre de `.env*`, exigindo confirmação humana explícita (`force_ask` / `ask`) na escrita/edição de `.env*` privados (preservando `.env.example`, `.env.template` e `.env.sample` livres), e bloqueando tentativas de bypass Git (`--no-verify`, `-n` no segmento do `git commit`, `git -C/-c`, `git.exe`, `LEFTHOOK=0`), sem gerar falso positivo quando `-n` pertencer a outro comando posterior como `git log -n 5`.
 
-#### Scenario: Bloqueio de leitura `.env*` com aspas, variante ou flag intermediária
-- **GIVEN** um comando de shell interceptado pelo hook `PreToolUse`
-- **WHEN** o comando executa `cat ".env"`, `cat .env.local`, `Get-Content -Path .env`, `head -n 20 .env` ou `grep SECRET .env`
-- **THEN** `ehComandoLeituraEnv` retorna `true` e o hook bloqueia a execução (`deny` / exit 2)
-- **AND** comandos lendo `.env.example`, `.env.template` ou `.env.sample` continuam permitidos.
+#### Scenario: Leitura livre de `.env*` e confirmação explícita apenas na escrita de `.env*` privados
+- **GIVEN** um comando ou mutação interceptado pelo hook `PreToolUse`
+- **WHEN** o agente executa leitura (`cat ".env"`, `read_file`, `view_file`)
+- **THEN** `ehComandoLeituraEnv` retorna `false` e a leitura é permitida
+- **WHEN** o agente tenta escrever/editar `.env` ou `.env.local` (via ferramenta de mutação ou shell)
+- **THEN** `ehEscritaDeEnv` / `ehComandoEscritaEnv` retorna `true` e o hook exige confirmação explícita (`force_ask` / `ask`)
+- **AND** escrita em `.env.example`, `.env.template` ou `.env.sample` continua livre.
 
 #### Scenario: Bloqueio de bypass Git avançado sem falso positivo em `git log -n`
 - **GIVEN** comandos de shell enviados ao `hook-agente.mjs`

@@ -9,7 +9,7 @@ Esta skill substitui edições especulativas ("chute-e-tenta") por investigaçã
 
 > **CONGELAMENTO ESTRITO DE CÓDIGO (REGRA DE OURO):**
 > Durante as **Fases 1, 2 e 3**, é **terminantemente proibido** editar código de produção ou mascarar testes. Permitem-se apenas leitura de código/logs, execução de comandos diagnósticos e um teste mínimo isolado que reproduza a falha.
-> **SIGILO DE AMBIENTE:** Nunca leia `.env` ou `.env.*` diretamente; valide nomes de variáveis exclusivamente contra `.env.example` e nunca registre tokens/PII nos logs.
+> **SIGILO DE AMBIENTE:** A leitura de `.env` e `.env.*` é permitida para diagnóstico, mas nunca exponha valores secretos em logs, código ou respostas (e edições exigem autorização explícita).
 
 ---
 

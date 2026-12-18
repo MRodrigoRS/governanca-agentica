@@ -29,7 +29,7 @@
 
 ## 2. Documentos Vivos, `scripts/` e Skills
 - **Artefatos:** `openspec/config.yaml`, `openspec/radar-oportunidades.md`, `openspec/matriz-requisitos.md`, `docs/guia-skills-e-documentos.md`, `docs/arquitetura.md`, `docs/catalogo-reuso.md`, `docs/particularidades.md`, `docs/runbook.md`, `docs/aprendizados.md`, `docs/preferencias.md`, `docs/entregas/`, `docs/adr/`, `docs/conhecimento/INDICE.md` e `.agents/handoff.md` (efêmero, limpo no Gate 2). Avisos `[AVISO MATURIDADE]` são informativos.
-- **Hooks & `scripts/`:** `.agents/hooks.json` aciona `scripts/hook-agente.mjs`. Scripts nativos isentos: `verificar-governanca.mjs`, `validar-commit-msg.mjs`, `hook-agente.mjs`, `painel-projeto.mjs`, `gerar-prompt-ui.mjs` e `lib/`; scripts próprios em `scripts/` são produção auditada. Delegue buscas amplas a subagentes *read-only*, prefira CLI (`gh`, `@playwright/cli`), mantenha 3–5 MCPs e banco MCP *read-only*.
+- **Hooks & `scripts/`:** `.agents/hooks.json` aciona `scripts/hook-agente.mjs`. Scripts nativos isentos: `verificar-governanca.mjs`, `validar-commit-msg.mjs`, `hook-agente.mjs`, `painel-projeto.mjs`, `gerar-prompt-ui.mjs`, `varrer-segredos.mjs` e `lib/`; scripts próprios em `scripts/` são produção auditada. Delegue buscas amplas a subagentes *read-only*, prefira CLI (`gh`, `@playwright/cli`), mantenha 3–5 MCPs e banco MCP *read-only*.
 - **19 Skills (`.agents/skills/`):** `inicializar-stack`, `mapear-brownfield`, `planejar-proxima-fatia`, `planejar-auditoria`, `ciclo-especificacao`, `depuracao-sistematica`, `refinar-ideia`, `explorar-produto`, `mesa-de-descoberta`, `revisar-conhecimento`, `sintetizar-conhecimento`, `revisar-fatia`, `reuso-e-modularizacao`, `vistoria-ui`, `preparar-prompt-ui`, `auditoria-produto`, `auditoria-ux-analytics`, `auditoria-seguranca`, `atualizar-governanca`.
 
 ### Comandos de Atalho Rápidos (Padrão Universal)
@@ -80,3 +80,4 @@ Execute os comandos da stack instalada conforme necessário:
 - **Build de Produção:** `npm run build`
 - **Migrações de Banco:** `npx prisma migrate dev` (ou comando equivalente da stack)
 - **Painel Git Local (Métricas & Tokens):** `node scripts/painel-projeto.mjs` (ou dois cliques em `abrir-painel.bat` no Windows)
+- **Varrer Vazamentos de `.env` no Repositório:** `node scripts/varrer-segredos.mjs`

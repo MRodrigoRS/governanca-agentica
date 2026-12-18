@@ -197,32 +197,40 @@ test('deve_exigir_arquitetura_md_quando_schema_mudar', () => {
   }
 });
 
-test('deve_bloquear_leitura_de_env_pelo_agente', () => {
+test('deve_permitir_leitura_livre_e_exigir_confirmacao_na_escrita_de_env_pelo_agente', () => {
   const repo = criarRepoTemporario();
   try {
-    // Caso A: tentativa de read_file em .env
+    // Caso A: read_file em .env permitido
     const payloadReadFile = {
       tool_name: 'read_file',
       tool_input: { Path: join(repo.dir, '.env') }
     };
     const resA = repo.executarHook(payloadReadFile);
-    assert.ok(resA.stdout.includes('deny') || resA.stdout.includes('bloqueada'), 'Deve retornar deny para leitura de .env');
+    assert.ok(!resA.stdout.includes('deny'), 'Deve permitir leitura de .env');
 
-    // Caso B: tentativa de comando de terminal inspecionando .env
+    // Caso B: comando de terminal inspecionando .env permitido
     const payloadCat = {
       tool_name: 'run_command',
       tool_input: { CommandLine: 'cat .env' }
     };
     const resB = repo.executarHook(payloadCat);
-    assert.ok(resB.stdout.includes('deny') || resB.stdout.includes('bloqueada'), 'Deve retornar deny para comando lendo .env');
+    assert.ok(!resB.stdout.includes('deny'), 'Deve permitir comando lendo .env');
 
-    // Caso C: leitura permitida de .env.example
-    const payloadExemplo = {
-      tool_name: 'read_file',
-      tool_input: { Path: join(repo.dir, '.env.example') }
+    // Caso C: escrita em .env exige confirmação explícita (force_ask)
+    const payloadEscrita = {
+      tool_name: 'write_to_file',
+      tool_input: { TargetFile: join(repo.dir, '.env'), CodeContent: 'PORT=3000\n' }
     };
-    const resC = repo.executarHook(payloadExemplo);
-    assert.ok(!resC.stdout.includes('deny'), 'Deve permitir leitura de .env.example');
+    const resC = repo.executarHook(payloadEscrita);
+    assert.ok(resC.stdout.includes('force_ask'), 'Escrita em .env deve exigir force_ask');
+
+    // Caso D: escrita e leitura de .env.example livres
+    const payloadExemplo = {
+      tool_name: 'write_to_file',
+      tool_input: { TargetFile: join(repo.dir, '.env.example'), CodeContent: 'PORT=3000\n' }
+    };
+    const resD = repo.executarHook(payloadExemplo);
+    assert.ok(!resD.stdout.includes('deny') && !resD.stdout.includes('force_ask'), 'Deve permitir escrita livre em .env.example');
   } finally {
     repo.limpar();
   }

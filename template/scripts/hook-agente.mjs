@@ -20,13 +20,12 @@ import { formatarTelemetriaMatriz } from './lib/auditar-matriz-requisitos.mjs';
 import { formatarResumoPreferenciasSessao } from './lib/preferencias-mantenedor.mjs';
 import { verificarAtualizacaoGovernanca } from './lib/verificar-atualizacao.mjs';
 import {
-  FERRAMENTAS_LEITURA,
   FERRAMENTAS_MUTACAO,
-  MSG_BLOQUEIO_ENV,
+  MSG_CONFIRMACAO_ESCRITA_ENV,
   detectarBypassGit,
   detectarComandoSensivelOuDestrutivo,
-  ehComandoLeituraEnv,
-  ehLeituraDeEnv,
+  ehComandoEscritaEnv,
+  ehEscritaDeEnv,
   extrairCaminhoMutacao,
   extrairConteudoMutacao,
   persistirHandoffPreCompact,
@@ -83,16 +82,12 @@ function processarPreToolAntigravity() {
   const nomeFerramenta = payload?.toolCall?.name || payload?.tool_name || payload?.tool;
   const args = payload?.toolCall?.args || payload?.tool_input || payload?.args || {};
 
-  if (FERRAMENTAS_LEITURA.has(nomeFerramenta)) {
-    const caminho = args.Path || args.AbsolutePath || args.path || args.file_path || '';
-    if (ehLeituraDeEnv(caminho)) {
-      console.log(JSON.stringify({ decision: 'deny', reason: MSG_BLOQUEIO_ENV }));
-      process.exit(0);
-    }
-  }
-
   if (FERRAMENTAS_MUTACAO.has(nomeFerramenta)) {
     const caminho = extrairCaminhoMutacao(args);
+    if (ehEscritaDeEnv(caminho)) {
+      console.log(JSON.stringify({ decision: 'force_ask', reason: MSG_CONFIRMACAO_ESCRITA_ENV }));
+      process.exit(0);
+    }
     const conteudo = extrairConteudoMutacao(args);
     const erroMutacao = validarMutacaoConteudoArquivo(caminho, conteudo);
     if (erroMutacao) {
@@ -103,13 +98,13 @@ function processarPreToolAntigravity() {
 
   const comando = extrairLinhaComando(payload);
   if (comando) {
-    if (ehComandoLeituraEnv(comando)) {
-      console.log(JSON.stringify({ decision: 'deny', reason: MSG_BLOQUEIO_ENV }));
+    if (detectarBypassGit(comando)) {
+      console.log(JSON.stringify({ decision: 'deny', reason: 'A governança proíbe terminantemente o uso de --no-verify ou -n para burlar os hooks determinísticos locais (Artigo 11 / D15).' }));
       process.exit(0);
     }
 
-    if (detectarBypassGit(comando)) {
-      console.log(JSON.stringify({ decision: 'deny', reason: 'A governança proíbe terminantemente o uso de --no-verify ou -n para burlar os hooks determinísticos locais (Artigo 11 / D15).' }));
+    if (ehComandoEscritaEnv(comando)) {
+      console.log(JSON.stringify({ decision: 'force_ask', reason: MSG_CONFIRMACAO_ESCRITA_ENV }));
       process.exit(0);
     }
 
@@ -127,16 +122,18 @@ function processarPreToolClaude() {
   const nomeFerramenta = payload?.tool_name || payload?.tool;
   const args = payload?.tool_input || {};
 
-  if (FERRAMENTAS_LEITURA.has(nomeFerramenta)) {
-    const caminho = extrairCaminhoMutacao(args);
-    if (ehLeituraDeEnv(caminho)) {
-      console.error(MSG_BLOQUEIO_ENV);
-      process.exit(2);
-    }
-  }
-
   if (FERRAMENTAS_MUTACAO.has(nomeFerramenta)) {
     const caminho = extrairCaminhoMutacao(args);
+    if (ehEscritaDeEnv(caminho)) {
+      console.log(JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: 'PreToolUse',
+          permissionDecision: 'ask',
+          permissionDecisionReason: MSG_CONFIRMACAO_ESCRITA_ENV,
+        },
+      }));
+      process.exit(0);
+    }
     const conteudo = extrairConteudoMutacao(args);
     const erroMutacao = validarMutacaoConteudoArquivo(caminho, conteudo);
     if (erroMutacao) {
@@ -147,14 +144,20 @@ function processarPreToolClaude() {
 
   const comando = extrairLinhaComando(payload);
   if (comando) {
-    if (ehComandoLeituraEnv(comando)) {
-      console.error(MSG_BLOQUEIO_ENV);
-      process.exit(2);
-    }
-
     if (detectarBypassGit(comando)) {
       console.error('A governança proíbe terminantemente o uso de --no-verify ou -n para burlar os hooks determinísticos locais (Artigo 11 / D15).');
       process.exit(2);
+    }
+
+    if (ehComandoEscritaEnv(comando)) {
+      console.log(JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: 'PreToolUse',
+          permissionDecision: 'ask',
+          permissionDecisionReason: MSG_CONFIRMACAO_ESCRITA_ENV,
+        },
+      }));
+      process.exit(0);
     }
 
     if (detectarComandoSensivelOuDestrutivo(comando)) {

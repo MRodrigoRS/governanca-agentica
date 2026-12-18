@@ -49,6 +49,7 @@ import {
   coletarAvisosOperacionaisEHandoff,
 } from './lib/sensores-indices.mjs';
 import { coletarAvisosMaturidade } from './lib/sensores-maturidade.mjs';
+import { verificarVazamentoEnvNoCommit } from './lib/varrer-segredos-env.mjs';
 
 export { contarLinhasUteisCodigo, ehArquivoIsentoDeTetoMonolito };
 
@@ -231,6 +232,7 @@ export function executarAuditoria(cwd = process.cwd()) {
   valvulas.push(...resTestes.valvulas);
 
   erros.push(...verificarVariaveisAmbiente(cwd, listaArquivos, modoCi).erros);
+  erros.push(...verificarVazamentoEnvNoCommit(cwd, listaArquivos, modoCi));
   erros.push(...verificarSupressaoTipagem(cwd, listaArquivos, modoCi).erros);
 
   if (arquivosProducao.length > 0) {

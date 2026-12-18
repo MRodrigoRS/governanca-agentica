@@ -6,19 +6,20 @@ TBD - created by archiving change fatia-19-blindagem-motor-agregador-e-gate2-ato
 
 ## Requirements
 
-### Requirement: Bloqueio Efetivo de Leitura de Arquivos `.env*` via `PreToolUse`
-O manifesto de lifecycle hooks do agente (`template/.agents/hooks.json` e `.agents/hooks.json` na raiz) SHALL incluir as ferramentas de leitura de arquivo (`read_file`, `view_file`, `Read`) no `matcher` de `PreToolUse` para que `hook-agente.mjs` intercepte tentativas diretas de leitura de `.env` e `.env.*` (preservando `.env.example`, `.env.template` e `.env.sample`).
+### Requirement: Leitura Livre de `.env*` e Confirmação Explícita na Escrita via `PreToolUse`
+O manifesto de lifecycle hooks do agente (`template/.agents/hooks.json` e `.agents/hooks.json` na raiz) SHALL acionar `hook-agente.mjs` em `PreToolUse` para permitir leitura livre de `.env` e `.env.*` e exigir confirmação humana explícita (`force_ask` / `ask`) antes de criar ou editar arquivos `.env` privados (preservando `.env.example`, `.env.template` e `.env.sample` livres).
 
-#### Scenario: Agente tenta ler arquivo `.env` com ferramenta `read_file`
-- **GIVEN** um repositório com `.agents/hooks.json` configurado na governança v4.5.0
-- **WHEN** o harness dispara `PreToolUse` para `read_file` com caminho `.env` ou `.env.local`
-- **THEN** o `matcher` aciona `hook-agente.mjs pre-tool`
-- **AND** o script responde `decision: "deny"` indicando `.env.example`.
-
-#### Scenario: Agente lê arquivo `.env.example`
+#### Scenario: Agente lê arquivo `.env` e solicita escrita em `.env`
 - **GIVEN** um repositório com `.agents/hooks.json` configurado
-- **WHEN** `hook-agente.mjs pre-tool` recebe `read_file` para `.env.example`
-- **THEN** a leitura é permitida (`decision: "allow"`).
+- **WHEN** o harness dispara `PreToolUse` para `read_file` ou `view_file` com caminho `.env` ou `.env.local`
+- **THEN** o script responde `decision: "allow"`
+- **WHEN** o harness dispara `PreToolUse` para `write_to_file` com caminho `.env`
+- **THEN** o script responde `decision: "force_ask"` solicitando permissão explícita.
+
+#### Scenario: Agente edita arquivo `.env.example`
+- **GIVEN** um repositório com `.agents/hooks.json` configurado
+- **WHEN** `hook-agente.mjs pre-tool` recebe `write_to_file` para `.env.example`
+- **THEN** a escrita é permitida (`decision: "allow"`).
 
 ### Requirement: Agregação Completa de Violações e Teto Modular no Verificador
 O auditor determinístico `template/scripts/verificar-governanca.mjs` SHALL operar como orquestrador modular com no máximo 350 linhas úteis delegando sensores puros para `template/scripts/lib/`, e SHALL acumular todas as violações encontradas durante a execução para exibi-las de uma única vez antes de sair com código 1.

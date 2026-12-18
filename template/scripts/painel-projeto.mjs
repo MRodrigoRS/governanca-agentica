@@ -16,6 +16,7 @@ import { coletarMetricasGovernanca, lerConteudoEtapaPipeline } from './lib/metri
 import { lerDocumentoSeguro, lerImagemSegura, listarDocumentosEPrints } from './lib/documentos-projeto.mjs';
 import { renderizarHtmlPainel } from './lib/painel-html.mjs';
 import { gerarCertificadoAutoassinado, selecionarIpLan } from './lib/certificado-local.mjs';
+import { varrerVazamentosEnv } from './lib/varrer-segredos-env.mjs';
 
 function parseArgs(argv) {
   const opcoes = { abrir: true, porta: 0, json: false, lan: false, https: null, cwd: process.cwd() };
@@ -154,6 +155,16 @@ export function iniciarServidorPainel({
         responderJson(res, 200, metricas);
       } catch (erro) {
         responderJson(res, 500, { erro: erro.message || 'Falha ao ler repositório Git.' });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && url === '/api/varrer-segredos') {
+      try {
+        const relatorio = varrerVazamentosEnv(cwd);
+        responderJson(res, 200, relatorio);
+      } catch (erro) {
+        responderJson(res, 500, { erro: erro.message || 'Falha ao varrer segredos do repositório.' });
       }
       return;
     }
