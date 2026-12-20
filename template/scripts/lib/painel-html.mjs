@@ -12,6 +12,7 @@ import { obterScriptPainel } from './painel-script.mjs';
 import { obterScriptDocumentosPainel } from './painel-script-docs.mjs';
 import { obterScriptGitPainel } from './painel-script-git.mjs';
 import { obterScriptSegredosPainel } from './painel-script-segredos.mjs';
+import { obterScriptSkillsPainel } from './painel-script-skills.mjs';
 
 export function renderizarHtmlPainel() {
   return `<!DOCTYPE html>
@@ -49,6 +50,7 @@ export function renderizarHtmlPainel() {
   <nav class="tabs-bar" role="tablist" aria-label="Seções do painel">
     <button class="tab-btn" type="button" role="tab" data-aba="governanca" aria-selected="true">Governança &amp; Fatias</button>
     <button class="tab-btn" type="button" role="tab" data-aba="documentos" aria-selected="false">Documentos &amp; Prints</button>
+    <button class="tab-btn" type="button" role="tab" data-aba="skills" aria-selected="false">Skills</button>
     <button class="tab-btn" type="button" role="tab" data-aba="git" aria-selected="false">Métricas Git &amp; Código</button>
   </nav>
 
@@ -82,7 +84,7 @@ export function renderizarHtmlPainel() {
     </div>
   </div>
 
-  <script>${obterScriptPainel()}\n${obterScriptDocumentosPainel()}\n${obterScriptGitPainel()}\n${obterScriptSegredosPainel()}\niniciarPainel();</script>
+  <script>${obterScriptPainel()}\n${obterScriptDocumentosPainel()}\n${obterScriptSkillsPainel()}\n${obterScriptGitPainel()}\n${obterScriptSegredosPainel()}\niniciarPainel();</script>
 </body>
 </html>`;
 }

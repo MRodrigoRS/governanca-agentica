@@ -292,6 +292,10 @@ export function obterEstilosPainel() {
     .doc-item:hover { border-color: var(--accent); background: var(--surface-high); transform: translateY(-1px); }
     .doc-nome { font-size: 0.85rem; font-weight: 600; color: var(--text); }
     .doc-sub { font-size: 0.72rem; color: var(--muted); }
+    .skill-card-topo { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .skill-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .skill-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .skill-meta-lock { font-size: 0.71rem; color: var(--purple); }
     .grid-prints { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
     .card-print {
       display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left;

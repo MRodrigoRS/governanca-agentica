@@ -1,7 +1,18 @@
-# Changelog — Governança Agêntica (v4.34.0)
+# Changelog — Governança Agêntica (v4.35.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.35.0] - 2026-12-20
+
+### Adicionado
+- **Aba `Skills` no Painel Vivo (`fatia-49-aba-skills-painel-vivo`, D77):**
+  - Novo coletor puro ESM zero-dependências [skills-projeto.mjs](template/scripts/lib/skills-projeto.mjs) reaproveitando `SKILLS_NATIVAS_GOVERNANCA` (exportada de [sensores-maturidade.mjs](template/scripts/lib/sensores-maturidade.mjs)): descobre skills em `.agents/skills/` e `template/.agents/skills/` (sem duplicar slugs), parseia frontmatter YAML leve (`name`, `description`, `disable-model-invocation`), classifica em `nativa`, `openspec` e `externa`, cruza com `skills-lock.json` (`source`, `commit`, `computedHash`) e sinaliza externas sem lockfile.
+  - Novas rotas somente-leitura `GET /api/skills` e `GET /api/skill?nome=<slug>` em [painel-projeto.mjs](template/scripts/painel-projeto.mjs) com whitelist exata anti-path-traversal (HTTP 400 fora da whitelist).
+  - Nova 4ª aba **`Skills`** em [painel-script-skills.mjs](template/scripts/lib/painel-script-skills.mjs) integrada a [painel-html.mjs](template/scripts/lib/painel-html.mjs), [painel-script.mjs](template/scripts/lib/painel-script.mjs) e [painel-estilos.mjs](template/scripts/lib/painel-estilos.mjs) com KPIs, alerta de externas sem lockfile, filtro por grupo, busca preservando foco e abertura do `SKILL.md` na modal compartilhada `#modal-etapa` (*Copiar texto* / `Esc`).
+  - Nova suíte Test-First [painel-aba-skills.test.mjs](tests/painel-aba-skills.test.mjs) e atualização de `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ---
 

@@ -140,7 +140,7 @@ function possuiInfraDeploy(cwd) {
   return false;
 }
 
-const SKILLS_NATIVAS_GOVERNANCA = new Set([
+export const SKILLS_NATIVAS_GOVERNANCA = new Set([
   'atualizar-governanca', 'auditar-governanca', 'auditoria-produto', 'auditoria-seguranca', 'auditoria-ux-analytics',
   'ciclo-especificacao', 'depuracao-sistematica', 'explorar-produto', 'inicializar-stack',
   'mapear-brownfield', 'mesa-de-descoberta', 'planejar-auditoria', 'planejar-proxima-fatia',

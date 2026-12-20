@@ -14,6 +14,7 @@ import { networkInterfaces } from 'node:os';
 import { coletarMetricasProjeto } from './lib/metricas-git.mjs';
 import { coletarMetricasGovernanca, lerConteudoEtapaPipeline } from './lib/metricas-governanca.mjs';
 import { lerDocumentoSeguro, lerImagemSegura, listarDocumentosEPrints } from './lib/documentos-projeto.mjs';
+import { lerSkillSegura, listarSkillsProjeto } from './lib/skills-projeto.mjs';
 import { renderizarHtmlPainel } from './lib/painel-html.mjs';
 import { gerarCertificadoAutoassinado, selecionarIpLan } from './lib/certificado-local.mjs';
 import { varrerVazamentosEnv } from './lib/varrer-segredos-env.mjs';
@@ -131,6 +132,26 @@ export function iniciarServidorPainel({
       }
       res.writeHead(200, { 'Content-Type': img.mimeType, 'Cache-Control': 'no-store' });
       res.end(img.buffer);
+      return;
+    }
+
+    if (req.method === 'GET' && url === '/api/skills') {
+      try {
+        responderJson(res, 200, listarSkillsProjeto(cwd));
+      } catch (erro) {
+        responderJson(res, 500, { erro: erro.message || 'Falha ao listar skills.' });
+      }
+      return;
+    }
+
+    if (req.method === 'GET' && url === '/api/skill') {
+      const nome = urlObj.searchParams.get('nome') || '';
+      const skill = lerSkillSegura(cwd, nome);
+      if (!skill) {
+        responderJson(res, 400, { erro: 'Skill inválida ou fora da whitelist.' });
+        return;
+      }
+      responderJson(res, 200, skill);
       return;
     }
 

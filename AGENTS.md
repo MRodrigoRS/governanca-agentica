@@ -1,6 +1,6 @@
 # Instruções Gerais para Agentes de IA — Repositório Matriz (`governanca-agentica`)
 
-> **Papel:** Fonte única da verdade para agentes de IA operando na evolução e manutenção do próprio protocolo da **Governança v4.34.0** (perfil `cli-biblioteca` + `Linear MCP`).
+> **Papel:** Fonte única da verdade para agentes de IA operando na evolução e manutenção do próprio protocolo da **Governança v4.35.0** (perfil `cli-biblioteca` + `Linear MCP`).
 > **Fonte Única Constitucional:** Obedeça integralmente a [template/constitution.md](template/constitution.md) — **não duplicada na raiz** para evitar deriva entre matriz e template. O enforcement determinístico é executado por [.agents/hooks.json](.agents/hooks.json) (`node ../template/scripts/hook-agente.mjs`), `Lefthook`, `verificar-governanca.mjs` e GitHub Actions.
 
 ---

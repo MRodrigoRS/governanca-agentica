@@ -616,7 +616,7 @@
 
 ---
 
-### `[ ] Pendente` — `fatia-49-aba-skills-painel-vivo`
+### `[x] Concluído` — `fatia-49-aba-skills-painel-vivo`
 - **Depende de:** `fatia-48-sensores-anti-skip-ts-ignore-e-maturidade`
 - **Objetivo de Valor:** Adicionar ao Painel Vivo a 4ª aba **`Skills`** (somente-leitura, zero dependências externas, todos os módulos `<= 350` linhas úteis), listando automaticamente todas as skills ativas no projeto agrupadas em **Nativas da Governança**, **OpenSpec (`/openspec-*`)** e **Externas (`skills.sh`)**, cruzando com `skills-lock.json` (fonte, commit, hash e alerta visual se alguma externa estiver sem lockfile), com busca rápida e abertura do `SKILL.md` na modal compartilhada com botão *Copiar texto* (`v4.35.0` / `D77`).
 - **Entidades/Contratos Tocados:** `template/scripts/lib/skills-projeto.mjs` (novo módulo puro ESM zero-deps), `template/scripts/lib/painel-script-skills.mjs` (novo módulo cliente), `template/scripts/painel-projeto.mjs` (`GET /api/skills` e `GET /api/skill?nome=...` com whitelist fechada anti-path-traversal), `template/scripts/lib/painel-html.mjs`, `template/scripts/lib/painel-estilos.mjs`, `template/scripts/lib/painel-script.mjs`, `tests/painel-aba-skills.test.mjs`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `package.json`, `00_INDICE_E_DECISOES.md` (`D77`), `CHANGELOG.md`.
