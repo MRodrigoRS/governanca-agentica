@@ -629,7 +629,7 @@
 
 ---
 
-### `[ ] Pendente` — `fatia-50-aba-grafo-e-diagramas-sistema`
+### `[x] Concluído` — `fatia-50-aba-grafo-e-diagramas-sistema`
 - **Depende de:** `fatia-49-aba-skills-painel-vivo`
 - **Objetivo de Valor:** Adicionar ao Painel Vivo a 5ª aba **`Mapa & Grafo`** com duas visões complementares e 100% determinísticas (zero tokens de IA): (1) **Grafo do Sistema** automático gerado em Node.js puro a partir dos imports reais do código (JS/TS e Python), atualizado automaticamente apenas quando a aba está aberta e há mudança em disco, com visão agrupada por módulos/pastas e visão por arquivos, destaque de hubs, órfãos e dependências circulares; e (2) **Diagramas do Sistema**, extraindo automaticamente os blocos `mermaid` já presentes em `docs/arquitetura.md` (C4 Nível 1/2 e `erDiagram`) e `docs/conhecimento/INDICE.md` para visualização estruturada e cópia/exportação rápida (`v4.36.0` / `D78`).
 - **Entidades/Contratos Tocados:** `template/scripts/lib/grafo-sistema.mjs` (novo módulo puro ESM zero-deps: parser leve de imports JS/TS/Python + detecção de ciclos/órfãos + extração de blocos Mermaid de `docs/arquitetura.md`), `template/scripts/lib/painel-script-grafo.mjs` (novo módulo cliente SVG interativo com pan/zoom/filtro + sub-aba Diagramas), `template/scripts/painel-projeto.mjs` (`GET /api/grafo`), `template/scripts/lib/painel-html.mjs`, `template/scripts/lib/painel-estilos.mjs`, `template/scripts/lib/painel-script.mjs`, `tests/painel-grafo-e-diagramas.test.mjs`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `package.json`, `00_INDICE_E_DECISOES.md` (`D78`), `CHANGELOG.md`.

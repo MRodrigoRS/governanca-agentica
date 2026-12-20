@@ -61,12 +61,16 @@ jobs:
           node --check template/scripts/lib/metricas-git.mjs
           node --check template/scripts/lib/metricas-governanca.mjs
           node --check template/scripts/lib/painel-estilos.mjs
+          node --check template/scripts/lib/painel-estilos-grafo.mjs
           node --check template/scripts/lib/painel-script.mjs
           node --check template/scripts/lib/painel-script-docs.mjs
           node --check template/scripts/lib/painel-script-git.mjs
           node --check template/scripts/lib/painel-script-segredos.mjs
           node --check template/scripts/lib/painel-script-skills.mjs
+          node --check template/scripts/lib/painel-script-grafo.mjs
+          node --check template/scripts/lib/painel-script-diagramas.mjs
           node --check template/scripts/lib/skills-projeto.mjs
+          node --check template/scripts/lib/grafo-sistema.mjs
           node --check template/scripts/lib/painel-html.mjs
           node --check template/scripts/lib/documentos-projeto.mjs
           node --check template/scripts/lib/preferencias-mantenedor.mjs

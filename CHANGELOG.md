@@ -1,7 +1,18 @@
-# Changelog — Governança Agêntica (v4.35.0)
+# Changelog — Governança Agêntica (v4.36.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.36.0] - 2026-12-20
+
+### Adicionado
+- **Aba `Mapa & Grafo` no Painel Vivo (`fatia-50-aba-grafo-e-diagramas-sistema`, D78):**
+  - Novo extrator determinístico ESM zero-dependências [grafo-sistema.mjs](template/scripts/lib/grafo-sistema.mjs): varre código JS/TS e Python ignorando diretórios de build/vendor, resolve imports relativos, agrupa por módulos/pastas, detecta hubs, órfãos e dependências circulares (DFS 3 cores), mantém cache leve por assinatura de `mtime` e extrai blocos `mermaid` de `docs/arquitetura.md` e `docs/conhecimento/INDICE.md` (com fallback para `template/docs/conhecimento/INDICE.md` na matriz), gerando preview estruturado para renderização offline em SVG.
+  - Nova rota somente-leitura `GET /api/grafo` (com `?apenasAssinatura=1`) e `GET /favicon.ico` (`204 No Content`) em [painel-projeto.mjs](template/scripts/painel-projeto.mjs), acionada sob demanda apenas quando a aba está aberta.
+  - Nova aba **`Mapa & Grafo`** (4ª aba) em [painel-script-grafo.mjs](template/scripts/lib/painel-script-grafo.mjs), renderizador topológico offline de diagramas em [painel-script-diagramas.mjs](template/scripts/lib/painel-script-diagramas.mjs) e estilos isolados em [painel-estilos-grafo.mjs](template/scripts/lib/painel-estilos-grafo.mjs) (preservando `painel-estilos.mjs` em 306 linhas úteis), integrada a [painel-html.mjs](template/scripts/lib/painel-html.mjs) e [painel-script.mjs](template/scripts/lib/painel-script.mjs) (+1 linha): KPIs por visão, alternância Módulos vs. Arquivos, busca/filtro por categoria, canvas SVG com pan/zoom, arestas curvas com pesos e pontas ancoradas fora dos nós, painel lateral clicável (*Importa* / *Importado por*), sub-visão Diagramas com layout topológico SVG offline (scroll horizontal no mobile), *Copiar Mermaid* e modal de código bruto.
+  - Nova suíte Test-First [painel-grafo-e-diagramas.test.mjs](tests/painel-grafo-e-diagramas.test.mjs) e atualização de `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ---
 

@@ -260,6 +260,7 @@ export function obterScriptPainel() {
       if (estado.aba === 'governanca') renderizarAbaGovernanca();
       else if (estado.aba === 'documentos') renderizarAbaDocumentos();
       else if (estado.aba === 'skills') renderizarAbaSkills();
+      else if (estado.aba === 'grafo') renderizarAbaGrafo();
       else renderizarAbaGit();
     }
 

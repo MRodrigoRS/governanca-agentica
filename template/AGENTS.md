@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.35.0 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.36.0 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Regra Suprema:** Obedeça integralmente a @[constitution.md](constitution.md) (Faixas 1, 2 e 3, 100% ativas desde o 1º commit). Enforcement determinístico via `.agents/hooks.json`, `Lefthook + Gitleaks + verificar-governanca.mjs` e CI.

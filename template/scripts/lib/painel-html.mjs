@@ -8,11 +8,14 @@
  */
 
 import { obterEstilosPainel } from './painel-estilos.mjs';
+import { obterEstilosGrafoPainel } from './painel-estilos-grafo.mjs';
 import { obterScriptPainel } from './painel-script.mjs';
 import { obterScriptDocumentosPainel } from './painel-script-docs.mjs';
 import { obterScriptGitPainel } from './painel-script-git.mjs';
 import { obterScriptSegredosPainel } from './painel-script-segredos.mjs';
 import { obterScriptSkillsPainel } from './painel-script-skills.mjs';
+import { obterScriptGrafoPainel } from './painel-script-grafo.mjs';
+import { obterScriptDiagramasPainel } from './painel-script-diagramas.mjs';
 
 export function renderizarHtmlPainel() {
   return `<!DOCTYPE html>
@@ -21,7 +24,7 @@ export function renderizarHtmlPainel() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Painel do Projeto — Governança Agêntica</title>
-  <style>${obterEstilosPainel()}</style>
+  <style>${obterEstilosPainel()}\n${obterEstilosGrafoPainel()}</style>
 </head>
 <body>
   <header class="topbar">
@@ -51,6 +54,7 @@ export function renderizarHtmlPainel() {
     <button class="tab-btn" type="button" role="tab" data-aba="governanca" aria-selected="true">Governança &amp; Fatias</button>
     <button class="tab-btn" type="button" role="tab" data-aba="documentos" aria-selected="false">Documentos &amp; Prints</button>
     <button class="tab-btn" type="button" role="tab" data-aba="skills" aria-selected="false">Skills</button>
+    <button class="tab-btn" type="button" role="tab" data-aba="grafo" aria-selected="false">Mapa &amp; Grafo</button>
     <button class="tab-btn" type="button" role="tab" data-aba="git" aria-selected="false">Métricas Git &amp; Código</button>
   </nav>
 
@@ -84,7 +88,7 @@ export function renderizarHtmlPainel() {
     </div>
   </div>
 
-  <script>${obterScriptPainel()}\n${obterScriptDocumentosPainel()}\n${obterScriptSkillsPainel()}\n${obterScriptGitPainel()}\n${obterScriptSegredosPainel()}\niniciarPainel();</script>
+  <script>${obterScriptPainel()}\n${obterScriptDocumentosPainel()}\n${obterScriptSkillsPainel()}\n${obterScriptDiagramasPainel()}\n${obterScriptGrafoPainel()}\n${obterScriptGitPainel()}\n${obterScriptSegredosPainel()}\niniciarPainel();</script>
 </body>
 </html>`;
 }

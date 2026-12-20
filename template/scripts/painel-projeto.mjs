@@ -15,6 +15,7 @@ import { coletarMetricasProjeto } from './lib/metricas-git.mjs';
 import { coletarMetricasGovernanca, lerConteudoEtapaPipeline } from './lib/metricas-governanca.mjs';
 import { lerDocumentoSeguro, lerImagemSegura, listarDocumentosEPrints } from './lib/documentos-projeto.mjs';
 import { lerSkillSegura, listarSkillsProjeto } from './lib/skills-projeto.mjs';
+import { coletarGrafoSistema, obterAssinaturaGrafo } from './lib/grafo-sistema.mjs';
 import { renderizarHtmlPainel } from './lib/painel-html.mjs';
 import { gerarCertificadoAutoassinado, selecionarIpLan } from './lib/certificado-local.mjs';
 import { varrerVazamentosEnv } from './lib/varrer-segredos-env.mjs';
@@ -86,6 +87,12 @@ export function iniciarServidorPainel({
     const urlObj = new URL(req.url || '/', 'http://127.0.0.1');
     const url = urlObj.pathname;
 
+    if (req.method === 'GET' && url === '/favicon.ico') {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+
     if (req.method === 'GET' && url === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(html);
@@ -152,6 +159,17 @@ export function iniciarServidorPainel({
         return;
       }
       responderJson(res, 200, skill);
+      return;
+    }
+
+    if (req.method === 'GET' && url === '/api/grafo') {
+      try {
+        const apenasAssinatura = urlObj.searchParams.get('apenasAssinatura') === '1';
+        const dados = apenasAssinatura ? obterAssinaturaGrafo(cwd) : coletarGrafoSistema(cwd);
+        responderJson(res, 200, dados);
+      } catch (erro) {
+        responderJson(res, 500, { erro: erro.message || 'Falha ao gerar grafo do sistema.' });
+      }
       return;
     }
 
