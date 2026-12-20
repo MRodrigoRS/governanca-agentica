@@ -19,10 +19,12 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - Liberada a leitura de `.env` e `.env.*` pelo agente (`ehLeituraDeEnv` / `ehComandoLeituraEnv`) para facilitar diagnóstico e preenchimento correto de variáveis locais, mantendo confirmação humana explícita (`force_ask` / `ask`) na escrita/edição de `.env*` privados (`ehEscritaDeEnv` / `ehComandoEscritaEnv`, preservando `.env.example`, `.env.template` e `.env.sample` livres).
   - Criado o sensor cruzado [varrer-segredos-env.mjs](template/scripts/lib/varrer-segredos-env.mjs) que extrai valores sensíveis de `.env*` locais e bloqueia no `pre-commit` ([verificar-governanca.mjs](template/scripts/verificar-governanca.mjs)) qualquer ocorrência literal no repositório sem nunca imprimir os segredos.
   - Adicionado o executável CLI [varrer-segredos.mjs](template/scripts/varrer-segredos.mjs) (`npm run varrer-segredos`) e a ação ativa **Varrer Segredos** (`POST /api/varrer-segredos`) no Painel Vivo ([painel-projeto.mjs](template/scripts/painel-projeto.mjs), [painel-html.mjs](template/scripts/lib/painel-html.mjs), [painel-script-segredos.mjs](template/scripts/lib/painel-script-segredos.mjs)).
+  - Refinado [varrer-segredos-env.mjs](template/scripts/lib/varrer-segredos-env.mjs) para ignorar variáveis de prefixo público (`NEXT_PUBLIC_`, `VITE_`, `PUBLIC_`, `NUXT_PUBLIC_`, `EXPO_PUBLIC_`, `ASTRO_PUBLIC_`, `REACT_APP_`) e varrer arquivos *untracked* (não ignorados) no modo manual; adicionado job `seguranca` com `gitleaks/gitleaks-action@v2` em [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ### Corrigido
 - Removido `shell: 'cmd.exe'` hardcoded em [tests/blindagem-hooks-e-sensores.test.mjs](tests/blindagem-hooks-e-sensores.test.mjs) (teste da Fatia 40 T3), restaurando execução 100% portátil da suíte no GitHub Actions Linux (`279/279`).
 - Corrigido falso positivo do verbo `"remove"` em PT-BR no [validar-commit-msg.mjs](template/scripts/validar-commit-msg.mjs), coberto por teste unitário em [tests/validar-commit-msg.test.mjs](tests/validar-commit-msg.test.mjs).
+- Corrigido o campo `globs` do frontmatter YAML em [.agents/rules/matriz-governanca.md](.agents/rules/matriz-governanca.md) de lista (`!!seq`) para string separada por vírgulas, restaurando o carregamento da regra no Antigravity.
 
 ## [4.33.0] - 2026-12-17
 

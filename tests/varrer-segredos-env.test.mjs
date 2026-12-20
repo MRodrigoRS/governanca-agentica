@@ -240,4 +240,50 @@ describe('Scanner Cruzado de Segredos (.env x Repositório) e Hooks de Escrita',
     });
     assert.equal(JSON.parse(resClaudeWrite).hookSpecificOutput.permissionDecision, 'ask');
   });
+
+  test('5_ignora_variaveis_publicas_e_varre_arquivos_untracked_no_modo_manual', async () => {
+    const {
+      coletarSegredosEnv,
+      varrerVazamentosEnv,
+    } = await import('../template/scripts/lib/varrer-segredos-env.mjs');
+
+    const repo = criarRepoComEnv();
+    try {
+      const segredoReal = 'chave_privada_backend_99887766';
+      writeFileSync(
+        join(repo, '.env'),
+        [
+          'NEXT_PUBLIC_APP_URL=https://meusite.exemplo.com',
+          'VITE_API_URL=https://api.exemplo.com',
+          'PUBLIC_SITE_NAME="Meu App Bonito"',
+          'NUXT_PUBLIC_REGION=sa-east-1',
+          'EXPO_PUBLIC_ENV=homologacao',
+          'ASTRO_PUBLIC_THEME=dark-mode',
+          'REACT_APP_TITLE="Portal Cliente"',
+          `SEGREDO_PRIVADO=${segredoReal}`,
+        ].join('\n') + '\n',
+        'utf8'
+      );
+
+      const segredos = coletarSegredosEnv(repo);
+      assert.equal(segredos.length, 1, 'Deve ignorar prefixos públicos de frontend');
+      assert.equal(segredos[0].variavel, 'SEGREDO_PRIVADO');
+
+      // Arquivo novo ainda fora do git add (untracked, não ignorado)
+      writeFileSync(
+        join(repo, 'src', 'rascunho-untracked.ts'),
+        `export const vazou = '${segredoReal}';\n`,
+        'utf8'
+      );
+
+      const rel = varrerVazamentosEnv(repo);
+      assert.equal(rel.limpo, false, 'Varredura manual deve inspecionar arquivos untracked');
+      assert.equal(rel.vazamentos.length, 1);
+      assert.equal(rel.vazamentos[0].arquivo, 'src/rascunho-untracked.ts');
+      assert.equal(rel.vazamentos[0].variavel, 'SEGREDO_PRIVADO');
+      assert.ok(!JSON.stringify(rel).includes(segredoReal));
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
 });

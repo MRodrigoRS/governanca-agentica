@@ -21,6 +21,7 @@ const EXTENSOES_BINARIAS = new Set([
 ]);
 const LOCKFILES = new Set(['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lockb', 'poetry.lock', 'cargo.lock']);
 const VALORES_PLACEHOLDER = /^(changeme|placeholder|example|sample|dummy|test|undefined|null|none|todo|tbd|sua_chave|seu_token|your_api_key|your_secret|x+)$/i;
+const PREFIXOS_VARIAVEIS_PUBLICAS = /^(NEXT_PUBLIC_|VITE_|PUBLIC_|NUXT_PUBLIC_|EXPO_PUBLIC_|ASTRO_PUBLIC_|REACT_APP_)/;
 
 export function ehArquivoEnvMonitorado(caminho) {
   const base = normalizarCaminho(caminho).split('/').pop() || '';
@@ -85,6 +86,7 @@ export function coletarSegredosEnv(cwd = process.cwd()) {
       const idx = semExport.indexOf('=');
       if (idx <= 0) continue;
       const variavel = semExport.slice(0, idx).trim();
+      if (PREFIXOS_VARIAVEIS_PUBLICAS.test(variavel)) continue;
       const valorBruto = semExport.slice(idx + 1);
       const valor = ehValorMonitoravel(valorBruto);
       if (!valor) continue;
@@ -111,8 +113,8 @@ function deveIgnorarArquivoVarredura(caminho) {
 
 function listarArquivosRastreadosOuDisco(cwd) {
   try {
-    const out = execSync('git ls-files', { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    const lista = out.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const out = execSync('git ls-files --cached --others --exclude-standard', { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const lista = [...new Set(out.split(/\r?\n/).map((l) => l.trim()).filter(Boolean))];
     if (lista.length > 0) return lista;
   } catch {}
 

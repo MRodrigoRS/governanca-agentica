@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["template/**", "tests/**", "copier.yml", "lefthook.yml", ".github/**"]
+globs: "template/**, tests/**, copier.yml, lefthook.yml, .github/**"
 description: "Regras específicas do repositório matriz governanca-agentica (Copier, scripts ESM, testes e Padrão Universal)"
 ---
 
