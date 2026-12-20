@@ -27,16 +27,32 @@
 
 ## 2. Prova de Runtime Visual + Interativa Pré-Gate 2 (`web-ui` e `/fix` com UI)
 
-Uma **suíte E2E real** no navegador contra app e banco reais satisfaz a checagem funcional (`pageerror === 0`, HTTP e fluxos), mas **não** dispensa a inspeção visual.
+Uma **suíte E2E real** no navegador contra app e banco reais satisfaz a checagem funcional (`pageerror === 0`, HTTP e fluxos), mas **não** dispensa a inspeção visual. Para manter qualidade sem queimar cota, siga as **3 camadas**:
 
-### Prioridade de Driver (Token-Efficient)
+### Camada 1 — Pré-Voo Determinístico (sempre roda, ~0% cota extra)
+- Antes de abrir navegador (ou oferecer vistoria), valide o que é barato: testes automatizados, sintaxe, HTTP `200`/`204` nas rotas alteradas (ex.: `/favicon.ico`), marcadores essenciais de HTML/DOM/SVG e ausência de erros estáticos.
+
+### Camada 2 — Gatilho por Arquivo de UI e Escolha Explícita
+- **Gatilho independente do perfil:** aplica-se a qualquer mudança (`Via 1a`, `Via 1.5`, `Via 2`) que toque `.html`, `.css`, `.svg`, `.tsx`, `.jsx`, `.vue`, `.svelte` ou `painel-*.mjs` — mesmo em projetos `cli-biblioteca` ou `api-backend`.
+- **Solicitada no prompt** (ex.: *"valida visualmente"*, *"abre no navegador"*, *"checa desktop e mobile"*): execute antes do Gate 2 seguindo a Camada 3.
+- **Não solicitada no prompt:** não abra navegador às cegas; declare no Gate 2 `Inspeção visual real: não executada (não solicitada)` e ofereça rodar **1 passada cirúrgica** antes do fechamento.
+
+### Camada 3 — Drivers, Teto de Passadas e Briefing Compacto
+**Prioridade de Driver (Token-Efficient):**
 1. **Browser CLI token-efficient (`@playwright/cli` ou `agent-browser`) em Chrome/Chromium local:** opção preferencial (~70–75% menos tokens que MCP).
 2. **Playwright MCP:** fallback quando o CLI não estiver disponível ou o fluxo exigir servidor MCP já ativo.
-3. **Driver/subagente nativo de navegador do harness** (quando disponível).
-4. **Honestidade Radical:** se o ambiente impedir execução de navegador, declare explicitamente o bloqueio e peça ao usuário para configurar o acesso ou validar pelo roteiro guiado (proibido fingir execução).
+3. **Driver/subagente nativo de navegador do harness** (ex.: `browser`, quando disponível).
+4. **Honestidade Radical:** somente se **nenhum dos 3** drivers funcionar — **falta de Playwright não é bloqueio de ambiente** — declare explicitamente o bloqueio e peça ao usuário para configurar o acesso ou validar pelo roteiro guiado (proibido fingir execução).
 
-### Escopo Cirúrgico da Fatia
-- Inspecione **apenas as rotas/componentes alterados pela fatia** — abrindo a tela e **cada modal/drawer alterado** — em desktop (`1280px+`) e mobile (`320px`/`375px`).
-- Confira contra a tabela `Legado → Novo` (quando houver legado), corrigindo hierarquia, contraste, alinhamento, *clipping*, overflow e estética *anti-AI-slop* antes do Gate 2.
-- Salve os screenshots localmente em `docs/relatorios/entregas/<fatia>/prints/` (ignorado no Git via `.gitignore`).
-- Exercite botões, formulários (envio vazio/inválido), modais (`Escape`), toasts e os 4 estados assíncronos.
+**Orçamento Cirúrgico (anti-desperdício de cota):**
+- **Teto de 1 passada cirúrgica em lote** apenas nas rotas/componentes/modais alterados (desktop `1280px+` e mobile `320px`/`375px`), conferindo contra a tabela `Legado → Novo` (quando houver) e salvando prints em `docs/relatorios/entregas/<fatia>/prints/` (ignorado via `.gitignore`). Sem cliques exploratórios fora da fatia.
+- Se achar defeitos `Crítico`/`Alto`, corrija **todos em lote único** e faça no máximo **1 rechecagem focalizada** apenas nos elementos corrigidos. Achados `Baixo`/cosméticos vão listados no Gate 2 para decisão humana.
+- *Nota de permissão:* regras explícitas `Ask` em `evaluate_script` (Chrome DevTools MCP) travam *always allow* e geram round-trips extras; prefira CLI ou ajuste a política de JS do browser nas configurações quando quiser rodada contínua.
+
+**Molde de Briefing para Subagente `browser` (obrigatório quando delegar):**
+> Como o subagente inicia com contexto limpo, injete no `Prompt` apenas o essencial:
+> - **Escopo & Segurança:** URL local, rotas/modais **alterados pela fatia** (`1280px+` e `320px`/`375px`); *"abrir sim, confirmar destrutivo não"*.
+> - **Intenção Visual:** resumo do `design.md` (hierarquia + tabela `Legado → Novo`, se houver).
+> - **Padrões do Projeto (≤ 5 bullets):** extraídos de `docs/catalogo-reuso.md`, `web-ui-pwa.md` e `docs/preferencias.md` (ex.: não empilhar botões / recolher secundárias em menu `...`; ícones SVG com `aria-label`/tooltip; alvos ≥ `24×24px` desktop / `28×28px` mobile; densidade e tokens de cor/movimento).
+> - **Checklist Único (1 passada):** contraste, sobreposição/*clipping* (inclusive SVGs/diagramas), overflow horizontal, 4 estados assíncronos/`Escape`/toasts, *anti-AI-slop*, linguagem humana (zero jargão técnico como `null`/`payload`/`SNAKE_CASE`/`Erro 500`), e erros próprios de console/rede (ignorar `chrome-extension://`).
+> - **Retorno:** tabela curta `Sev | Local | Problema | Evidência` (sem redação longa).

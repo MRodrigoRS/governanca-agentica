@@ -33,7 +33,7 @@ Receba o Relatório Factual, leia `openspec/changes/<fatia>/` (`proposal.md`, `s
 | **Spec / Requisitos de UI** | *4 estados (`loading`, `empty`, `error`, `success`), Toasts, Modais* | *Estados e linguagem humana verificados* | ✅ Atendido |
 | **Spec / Regras de Negócio** | *Regras e controles AppSec da fatia* | *Validações server-side comprovadas* | ✅ Atendido |
 | **Tasks / Test-First & Mutação** | *Testes reais sem mock de banco próprio* | *Asserções reais cobrindo mutação mental* | ✅ Atendido |
-| **Prova de Runtime** | *Execução real + inspeção visual/interativa em `web-ui`* | *Saída de runtime e prints validados (ou limitação declarada)* | ✅ Atendido |
+| **Prova de Runtime** | *Execução real + inspeção visual/interativa quando solicitada em UI* | *Saída de runtime e prints validados (ou `não executada (não solicitada)` / limitação declarada)* | ✅ Atendido |
 | **Matriz `REQ-XX` *(pós-aprovação)*** | *`REQ-XX` prontos para `[x] Entregue` com prova real* | *Caminhos de teste/spec prontos para gravar em `openspec/matriz-requisitos.md` no fechamento* | ✅ Atendido |
 | **Entrega `docs/entregas/` *(pós-aprovação)*** | *Resumo prático em linguagem natural (`fatia-XX-<slug>.md`)* | *Conteúdo prático pronto para gravar no fechamento* | ✅ Atendido |
 
