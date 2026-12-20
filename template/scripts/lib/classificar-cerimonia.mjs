@@ -65,12 +65,12 @@ export function verificarLinhasSobAdicionadoChangelog(cwd = process.cwd(), modoC
     if (!diff) return { temLinhaSobAdicionado: false };
 
     const conteudo = lerConteudoAlvo(cwd, 'CHANGELOG.md', modoCi);
-    const matchAdicionado = conteudo.match(/###\s+Adicionado\s*\n([\s\S]*?)(?=\n###|\n##|$)/i);
+    const matchAdicionado = conteudo.match(/###\s+Adicionado\s*\n([\s\S]*?)(?=\n###|\n##|\n-{3,}\s*(?:\n|$)|$)/i);
     if (matchAdicionado && matchAdicionado[1]) {
       const linhasAdicionado = matchAdicionado[1]
         .split('\n')
         .map((l) => l.trim())
-        .filter((l) => l.startsWith('-'));
+        .filter((l) => l.startsWith('-') && !/^-{3,}$/.test(l));
 
       const diffLinhas = diff
         .split('\n')
@@ -78,7 +78,7 @@ export function verificarLinhasSobAdicionadoChangelog(cwd = process.cwd(), modoC
         .map((l) => l.slice(1).trim());
 
       for (const item of diffLinhas) {
-        if (item.startsWith('-') && linhasAdicionado.includes(item)) {
+        if (item.startsWith('-') && !/^-{3,}$/.test(item) && linhasAdicionado.includes(item)) {
           return { temLinhaSobAdicionado: true };
         }
       }

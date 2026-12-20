@@ -10,6 +10,9 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 ### Alterado
 - **Inspeção visual por escolha explícita, modelo em 3 camadas e briefing compacto (Via 1.5):** refinados [constitution.md](template/constitution.md) (Artigo 2.6), [ciclo-especificacao/SKILL.md](template/.agents/skills/ciclo-especificacao/SKILL.md) (§6), [moldes-openspec-e-runtime.md](template/.agents/skills/ciclo-especificacao/references/moldes-openspec-e-runtime.md) (§2), [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) (§8), [revisar-fatia/SKILL.md](template/.agents/skills/revisar-fatia/SKILL.md) e [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md). O gatilho agora acompanha qualquer arquivo de interface renderizável (mesmo em `cli-biblioteca`/`api-backend`), evita gastar cota às cegas quando não solicitado (`Inspeção visual real: não executada (não solicitada)` + oferta no Gate 2), impõe teto de **1 passada cirúrgica + no máximo 1 rechecagem focalizada**, proíbe declarar bloqueio por falta de Playwright antes de testar os 3 drivers, e inclui **Molde de Briefing** compacto para subagentes de navegador cobrindo ergonomia, tokens, SVGs e linguagem humana. Coberto por [inspecao-visual-optin-e-briefing.test.mjs](tests/inspecao-visual-optin-e-briefing.test.mjs).
 
+### Corrigido
+- **Falso positivo de `---` no sensor de `CHANGELOG.md` ([classificar-cerimonia.mjs](template/scripts/lib/classificar-cerimonia.mjs)):** `verificarLinhasSobAdicionadoChangelog` agora encerra o bloco `### Adicionado` em `\n---` e ignora separadores horizontais (`/^-{3,}$/`) para que bumps de versão em Via 1.5 não sejam bloqueados erroneamente no CI. Coberto por teste de regressão em [desburocratizacao-sdd-v4.test.mjs](tests/desburocratizacao-sdd-v4.test.mjs).
+
 ---
 
 ## [4.36.0] - 2026-12-20

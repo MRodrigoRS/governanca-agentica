@@ -358,6 +358,34 @@ test('nao_deve_permitir_contrabando_de_pacote_novo_banco_ou_adicionado', () => {
   }
 });
 
+test('deve_permitir_via_1_5_com_separador_hr_acima_de_adicionado_existente_no_changelog', () => {
+  const repo = criarRepoTemporario();
+  try {
+    writeFileSync(
+      join(repo.dir, 'CHANGELOG.md'),
+      '# Changelog\n\n## [4.36.0] - 2026-12-20\n\n### Adicionado\n- Recurso anterior\n\n---\n',
+      'utf8'
+    );
+    execSync('git add CHANGELOG.md', { cwd: repo.dir, stdio: 'ignore' });
+    execSync('git commit --no-verify -m "feat(base): adiciona recurso anterior"', { cwd: repo.dir, stdio: 'ignore' });
+
+    writeFileSync(
+      join(repo.dir, 'CHANGELOG.md'),
+      '# Changelog\n\n## [4.36.1] - 2026-12-20\n\n### Alterado\n- Ajuste de documentacao\n\n---\n\n## [4.36.0] - 2026-12-20\n\n### Adicionado\n- Recurso anterior\n\n---\n',
+      'utf8'
+    );
+    execSync('git add CHANGELOG.md', { cwd: repo.dir, stdio: 'ignore' });
+    const res = repo.executarValidadorCommit('chore(release): publica v4.36.1 com ajuste documental');
+    assert.equal(
+      res.exitCode,
+      0,
+      `Separador Markdown --- sob ### Alterado nao deve disparar falso positivo em ### Adicionado: ${res.stderr}`
+    );
+  } finally {
+    repo.limpar();
+  }
+});
+
 test('deve_bloquear_fix_sem_teste_e_style_com_logica', () => {
   const repo = criarRepoTemporario();
   try {
