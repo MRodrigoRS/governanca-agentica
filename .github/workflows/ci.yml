@@ -47,6 +47,7 @@ jobs:
           node --check template/scripts/gerar-prompt-ui.mjs
           node --check template/scripts/painel-projeto.mjs
           node --check template/scripts/varrer-segredos.mjs
+          node --check template/scripts/executar-compacto.mjs
           node --check template/scripts/lib/classificar-arquivos.mjs
           node --check template/scripts/lib/classificar-cerimonia.mjs
           node --check template/scripts/lib/lefthook-runner.mjs
@@ -85,7 +86,7 @@ jobs:
 
       - name: Validar OpenSpec
         run: |
-          npx --yes @fission-ai/openspec validate --all --no-interactive
+          npm run validar:openspec
 
       - name: Auditoria determinística da Governança (Dogfooding)
         run: |

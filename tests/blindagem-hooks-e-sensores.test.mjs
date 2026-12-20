@@ -334,5 +334,5 @@ test('Fatia 40 T5: workflows de CI (template e matriz) auditam head.sha em PRs e
   const ciMatriz = readFileSync(join(raiz, '.github', 'workflows', 'ci.yml'), 'utf8');
   assert.match(ciMatriz, /github\.event\.pull_request\.head\.sha/, 'CI da matriz deve fazer checkout do head.sha em PRs');
   assert.match(ciMatriz, /validar-commit-msg\.mjs/, 'CI da matriz deve validar mensagem de commit');
-  assert.match(ciMatriz, /openspec validate/, 'CI da matriz deve rodar openspec validate');
+  assert.match(ciMatriz, /openspec validate|validar:openspec/, 'CI da matriz deve rodar openspec validate');
 });

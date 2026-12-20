@@ -34,14 +34,15 @@ Antes de editar arquivos na matriz, consulte a regra correspondente em `.agents/
 
 Comandos validados no ambiente da matriz (Node.js ESM + Copier + OpenSpec CLI):
 
-- **Executar Toda a Suíte de Testes:** `npm test`
+- **Executar Toda a Suíte de Testes (Compacto — economiza tokens no verde):** `npm test`
+- **Executar Toda a Suíte de Testes (Saída Completa):** `npm run test:detalhado`
 - **Abrir Painel Web Local (Métricas Git & Tokens):** `npm run painel` (ou dois cliques em `abrir-painel.bat` no Windows)
 - **Varrer Vazamentos de `.env` no Repositório:** `npm run varrer-segredos`
 - **Executar Arquivo Único de Teste:** `node --test tests/<arquivo>.test.mjs`
 - **Auditar Governança (Staged Local):** `node template/scripts/verificar-governanca.mjs`
 - **Auditar Governança (Modo CI / Último Commit):** `node template/scripts/verificar-governanca.mjs --ci`
 - **Checar Sintaxe dos Scripts:** `node --check template/scripts/verificar-governanca.mjs; if ($?) { node --check template/scripts/validar-commit-msg.mjs }; if ($?) { node --check template/scripts/hook-agente.mjs }`
-- **Validar Especificações OpenSpec:** `npx --yes @fission-ai/openspec validate --all --no-interactive`
+- **Validar Especificações OpenSpec (Compacto):** `npm run validar:openspec`
 - **Testar Scaffolding Copier Local:** `uvx copier copy --defaults . <diretorio-temporario>`
 
 > *Particularidade Windows PowerShell 5.1:* `&&` não é suportado no PowerShell 5.1; use `; if ($?) { ... }` ou comandos separados. Consulte `docs/particularidades.md`.

@@ -14,6 +14,9 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - Nova 4ª aba **`Skills`** em [painel-script-skills.mjs](template/scripts/lib/painel-script-skills.mjs) integrada a [painel-html.mjs](template/scripts/lib/painel-html.mjs), [painel-script.mjs](template/scripts/lib/painel-script.mjs) e [painel-estilos.mjs](template/scripts/lib/painel-estilos.mjs) com KPIs, alerta de externas sem lockfile, filtro por grupo, busca preservando foco e abertura do `SKILL.md` na modal compartilhada `#modal-etapa` (*Copiar texto* / `Esc`).
   - Nova suíte Test-First [painel-aba-skills.test.mjs](tests/painel-aba-skills.test.mjs) e atualização de `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
+### Alterado
+- **Execução Compacta de Testes e OpenSpec (economia de tokens):** adicionado [executar-compacto.mjs](template/scripts/executar-compacto.mjs) (`npm test` e `npm run validar:openspec`, mantendo `npm run test:detalhado` para saída integral) — reduz saídas bem-sucedidas de ~103 KB / ~35 KB para 1 linha de resumo, preservando 100% dos logs quando houver falha; coberto por [executar-compacto.test.mjs](tests/executar-compacto.test.mjs).
+
 ---
 
 ## [4.34.0] - 2026-12-17

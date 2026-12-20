@@ -4,7 +4,9 @@
   "description": "Protocolo agêntico aberto para desenvolvimento de software com agentes de inteligência artificial.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
+    "test": "node template/scripts/executar-compacto.mjs testes",
+    "test:detalhado": "node --test tests/*.test.mjs",
+    "validar:openspec": "node template/scripts/executar-compacto.mjs openspec",
     "painel": "node template/scripts/painel-projeto.mjs",
     "painel:lan": "node template/scripts/painel-projeto.mjs --lan",
     "varrer-segredos": "node template/scripts/varrer-segredos.mjs"

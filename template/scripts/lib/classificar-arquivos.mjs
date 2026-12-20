@@ -134,6 +134,7 @@ export function ehArquivoDeDocumentacaoOuGovernanca(arquivo) {
     minusculo === 'scripts/painel-projeto.mjs' ||
     minusculo === 'scripts/gerar-prompt-ui.mjs' ||
     minusculo === 'scripts/varrer-segredos.mjs' ||
+    minusculo === 'scripts/executar-compacto.mjs' ||
     minusculo.startsWith('scripts/lib/')
   ) {
     return true;
