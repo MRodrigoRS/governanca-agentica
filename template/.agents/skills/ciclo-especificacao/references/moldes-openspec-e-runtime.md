@@ -14,7 +14,7 @@
    - Cabeçalhos oficiais (`## ADDED Requirements`, `## MODIFIED Requirements`, `## REMOVED Requirements`), `### Requirement:` e cenários `#### Scenario:` contendo `WHEN` e `THEN` (`GIVEN` recomendado).
 3. **`design.md` (mín. 18 linhas úteis):**
    - `## Contratos, Dados e Schemas`
-   - `## Interface e Estados Assíncronos`: cobrir `loading`, `empty`, `error`, `success`, Toasts e Modais, matriz `Reutilizar vs. Extrair Novo` consultando `docs/catalogo-reuso.md` (Artigo 14), e **Intenção Visual** explícita (hierarquia da tela, tokens/componentes, **ações primárias vs. menu recolhível `...`, ícones clássicos com tooltip e ajuda contextual `?`** e diretrizes anti-AI-slop) — ou `Não se aplica: <motivo>`.
+   - `## Interface e Estados Assíncronos`: cobrir `loading`, `empty`, `error`, `success`, Toasts e Modais, matriz `Reutilizar vs. Extrair Novo` consultando `docs/catalogo-reuso.md` (Artigo 14), e **Intenção Visual** explícita alinhada a `docs/identidade-visual.md` (paleta/tipografia/logo imutável, hierarquia da tela, tokens/componentes, **ações primárias vs. menu recolhível `...`, ícones clássicos com tooltip e ajuda contextual `?`** e diretrizes anti-AI-slop) — ou `Não se aplica: <motivo>`.
    - **Tabela obrigatória `Legado → Novo`:** sempre que a fatia substituir ou refatorar tela/modal existente (`Migração de UI` / `Refatoração de UI`), listar blocos, campos, cálculos auxiliares, escalas de cores e posição de controles, com justificativa explícita para itens adiados (auditado deterministicamente por `verificar-governanca.mjs`).
    - `## Regras de Negócio e Segurança`: registrar explicitamente as **fontes consultadas** em docs vivas/segurança (ou declaração de ambiente offline) quando tocar bibliotecas, APIs externas ou autenticação.
 4. **`tasks.md` (mín. 12 linhas úteis):**
@@ -53,6 +53,6 @@ Uma **suíte E2E real** no navegador contra app e banco reais satisfaz a checage
 > Como o subagente inicia com contexto limpo, injete no `Prompt` apenas o essencial:
 > - **Escopo & Segurança:** URL local, rotas/modais **alterados pela fatia** (`1280px+` e `320px`/`375px`); *"abrir sim, confirmar destrutivo não"*.
 > - **Intenção Visual:** resumo do `design.md` (hierarquia + tabela `Legado → Novo`, se houver).
-> - **Padrões do Projeto (≤ 5 bullets):** extraídos de `docs/catalogo-reuso.md`, `web-ui-pwa.md` e `docs/preferencias.md` (ex.: não empilhar botões / recolher secundárias em menu `...`; ícones SVG com `aria-label`/tooltip; alvos ≥ `24×24px` desktop / `28×28px` mobile; densidade e tokens de cor/movimento).
+> - **Padrões do Projeto (≤ 5 bullets):** extraídos de `docs/identidade-visual.md`, `docs/catalogo-reuso.md`, `web-ui-pwa.md` e `docs/preferencias.md` (ex.: paleta/logo da marca sem desvio, não empilhar botões / recolher secundárias em menu `...`; ícones SVG com `aria-label`/tooltip; alvos ≥ `24×24px` desktop / `28×28px` mobile; densidade e tokens de cor/movimento).
 > - **Checklist Único (1 passada):** contraste, sobreposição/*clipping* (inclusive SVGs/diagramas), overflow horizontal, 4 estados assíncronos/`Escape`/toasts, *anti-AI-slop*, linguagem humana (zero jargão técnico como `null`/`payload`/`SNAKE_CASE`/`Erro 500`), e erros próprios de console/rede (ignorar `chrome-extension://`).
 > - **Retorno:** tabela curta `Sev | Local | Problema | Evidência` (sem redação longa).

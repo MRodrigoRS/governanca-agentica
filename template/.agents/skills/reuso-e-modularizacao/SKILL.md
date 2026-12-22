@@ -30,8 +30,8 @@ flowchart TD
 
 ## 2. Modo Preventivo (Resumo do Artigo 14 da Constituição)
 Consulte o **Artigo 14 de `constitution.md`** para as cláusulas completas e aplique nos marcos:
-- **Gate 0 (Fatia 01):** definir Tokens Base (cores, tipografia, durações `150ms`/`250ms` e curvas `cubic-bezier(0.4, 0, 0.2, 1)`) e inicializar `docs/catalogo-reuso.md`.
-- **Gate 1 e `/fix`:** ler `docs/catalogo-reuso.md` e declarar no plano **o que será reutilizado** vs. **o que será extraído e catalogado**.
+- **Gate 0 (Fatia 01):** traduzir os Tokens Base de `docs/identidade-visual.md` (paleta, tipografia, durações `150ms`/`260ms`/`480ms` e curvas canônicas) para a stack do projeto e inicializar `docs/catalogo-reuso.md`.
+- **Gate 1 e `/fix`:** ler `docs/identidade-visual.md` e `docs/catalogo-reuso.md` e declarar no plano **o que será reutilizado** vs. **o que será extraído e catalogado**.
 - **Refatoração:** 1ª ocorrência para primitivos/animações/prefabs, 2ª ocorrência para blocos repetidos de tela, teto de **350 linhas úteis** (catraca para legados).
 
 ---

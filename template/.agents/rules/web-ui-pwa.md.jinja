@@ -51,9 +51,10 @@ Toda rota ou componente que carrega dados de forma assíncrona DEVE implementar 
 
 ---
 
-## 7. Reúso, Tokens de Movimento e Component-as-Asset (Artigo 14)
+## 7. Identidade Visual, Reúso, Tokens de Movimento e Component-as-Asset (Artigo 14)
+- **Identidade Visual Canônica (`docs/identidade-visual.md`):** Toda interface DEVE obedecer à paleta semântica, tipografia, densidade, coreografia de animações e anti-padrões definidos em `docs/identidade-visual.md` (assinatura **RR Vector**). É **proibido** inserir cores hexadecimais ou classes de cor arbitrárias fora dos tokens canônicos e **proibido** redesenhar a logo vetorial SVG oficial (respeitar sempre `assinatura_visivel: rodape-discreto | oculta-white-label` da Seção 8).
 - **Reuse-Before-Create:** Proibido recriar botões, inputs, cards, modais ou transições inline. Consulte `docs/catalogo-reuso.md` antes de codificar.
-- **Tokens de Movimento na Fundação:** As animações e transições DEVEM consumir durações e curvas canônicas de easing do catálogo (`150ms` para microinterações, `250ms` para painéis/modais, curvas `cubic-bezier(0.4, 0, 0.2, 1)`). Proibido inventar durações ou transições arbitrárias por rota.
+- **Tokens de Movimento na Fundação:** As animações e transições DEVEM consumir durações e curvas canônicas de `docs/identidade-visual.md` / `docs/catalogo-reuso.md` (`150ms` microinterações, `260ms` painéis/modais, `480ms` entradas, respeitando `prefers-reduced-motion`). Proibido inventar durações ou transições arbitrárias por rota.
 - **Extração Objetiva:** Primitivos de UI e transições nascem componentizados na 1ª ocorrência; blocos repetidos de tela extraem-se na 2ª ocorrência.
 - **Teto Anti-Monólito:** Arquivos de tela e componentes limitados a 350 linhas úteis de código com catraca para código legado.
 

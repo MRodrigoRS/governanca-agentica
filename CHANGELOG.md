@@ -1,7 +1,16 @@
-# Changelog — Governança Agêntica (v4.36.1)
+# Changelog — Governança Agêntica (v4.37.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.37.0] - 2026-12-22
+
+### Adicionado
+- **Documento Canônico de Identidade Visual `RR Vector` (`fatia-51-identidade-visual-rr-vector`, D79):**
+  - Criado [template/docs/identidade-visual.md](template/docs/identidade-visual.md) (mantido **fora** de `_skip_if_exists` no [copier.yml](copier.yml) para propagação automática via `copier update` preservando a Seção 8 de variação local por produto): consolida a assinatura visual oficial **RR Vector** com logo vetorial SVG Minimalista Futurista imutável (`viewBox="0 0 118 64"` em versão bicolor e monocromática `currentColor`, selo ultra-discreto no rodapé e chave `assinatura_visivel: rodape-discreto | oculta-white-label`), paleta **Preto Obsidiana (`#08080A`) + Amarelo Soberano (`#FACC15`)** com paridade Light Mode, tipografia (`Plus Jakarta Sans`/`Inter`/`JetBrains Mono` `tabular-nums`), coreografia de animações com tabela de tradução anti-brinquedo por camada (Tailwind v4, Radix/shadcn, Motion/Framer Motion, Lucide, Recharts, `cmdk`, Sonner) e lista de anti-padrões proibidos.
+  - Integrado `docs/identidade-visual.md` em [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) (§7), [catalogo-reuso.md](template/docs/catalogo-reuso.md), [inicializar-stack/SKILL.md](template/.agents/skills/inicializar-stack/SKILL.md), [moldes-openspec-e-runtime.md](template/.agents/skills/ciclo-especificacao/references/moldes-openspec-e-runtime.md), [reuso-e-modularizacao/SKILL.md](template/.agents/skills/reuso-e-modularizacao/SKILL.md), [vistoria-ui/SKILL.md](template/.agents/skills/vistoria-ui/SKILL.md), [preparar-prompt-ui/SKILL.md](template/.agents/skills/preparar-prompt-ui/SKILL.md), [template/AGENTS.md](template/AGENTS.md), [template/README.md.jinja](template/README.md.jinja), [template/docs/guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) e [.github/workflows/ci.yml](.github/workflows/ci.yml), com suíte Test-First em [identidade-visual-rr-vector.test.mjs](tests/identidade-visual-rr-vector.test.mjs).
 
 ---
 

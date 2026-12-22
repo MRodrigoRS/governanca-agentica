@@ -62,7 +62,7 @@ Antes de fechar o Gate 0, o agente **DEVE** consolidar em `openspec/roadmap.md` 
 2. **`## 2. Mapa Macro de Capacidades`:** Tabela leve listando os domínios/capacidades aprovados do produto, ligados aos capítulos de `docs/conhecimento/` (ou `openspec/project.md`), suas macrodependências (`Depende de`) e `Status` (`Em fila`), além dos cortes explícitos mantidos em `openspec/project.md` (*Fora de Escopo*).
 3. **`## 3. Fila Executável de Fatias (Rolling Wave Cirúrgico)`:** No Gate 0, grave **apenas `### [ ] fatia-01-fundacao`** com todas as âncoras obrigatórias:
    - `Depende de:` Nenhuma
-   - `Objetivo de Valor:` Base tipada, persistência, chaves invariantes, autenticação inicial e tokens base (em projetos visuais/jogos, incluir Tokens Base de cores, tipografia, durações e curvas de movimento em `docs/catalogo-reuso.md` conforme Artigo 14)
+   - `Objetivo de Valor:` Base tipada, persistência, chaves invariantes, autenticação inicial e tokens base (em projetos visuais/jogos, traduzir os tokens oficiais de `docs/identidade-visual.md` para a stack escolhida e registrar os ponteiros em `docs/catalogo-reuso.md` conforme Artigo 14)
    - `Entidades/Contratos Tocados:`
    - `O que ENTRA:`
    - `O que FICA DE FORA:`
@@ -119,7 +119,7 @@ Imediatamente após a instalação:
 
 ## Passo 6 — Sedimentação da Documentação e Commit de Fundação (Marco 1)
 
-1. Preencha as seções 1 e 2 de `openspec/project.md` (Visão Polida e Stack/MCPs; a Seção 3 permanece como ponteiro para `openspec/roadmap.md`), atualize a seção `## Comandos do Projeto` em `AGENTS.md` com os comandos reais da stack instalada, inicialize os diagramas C4, Glossário e **Seção 5 (`Mapa Físico de Módulos`)** em `docs/arquitetura.md`, os comandos base de operação/deploy em `docs/runbook.md` e os ponteiros iniciais em `docs/catalogo-reuso.md`.
+1. Preencha as seções 1 e 2 de `openspec/project.md` (Visão Polida e Stack/MCPs; a Seção 3 permanece como ponteiro para `openspec/roadmap.md`), atualize a seção `## Comandos do Projeto` em `AGENTS.md` com os comandos reais da stack instalada, inicialize os diagramas C4, Glossário e **Seção 5 (`Mapa Físico de Módulos`)** em `docs/arquitetura.md`, os comandos base de operação/deploy em `docs/runbook.md`, a **Seção 8 (Variação Local / `assinatura_visivel`)** de `docs/identidade-visual.md` (quando projeto visual) e os ponteiros iniciais em `docs/catalogo-reuso.md`.
 2. **Lançador por Dois Cliques (`abrir-sistema.bat`):** Gere `abrir-sistema.bat` na raiz do projeto (e `abrir-sistema.sh` apenas se o projeto também rodar em Linux/macOS) preparando o ambiente de forma **idempotente completa**: copiar `.env.example` para `.env` somente se `.env` não existir, subir serviços/Docker (se aplicável), instalar dependências caso faltem, aplicar migrations + seed idempotente, iniciar backend/frontend e abrir o navegador na URL local (quando web), usando `pause` em caso de erro para o usuário ler a falha antes de fechar a janela.
 3. Atualize `CHANGELOG.md` na seção `### Adicionado` registrando a inicialização da stack e a sedimentação da documentação e fatiação inicial.
 3. **Marco 1 da Rotina de Commits (Sedimentação e Fundação com Aprovação Humana — Artigo 11):**

@@ -1,6 +1,7 @@
 # Catálogo de Reúso, Tokens de Movimento e Component-as-Asset
 
 > Este catálogo é o inventário vivo de primitivos compartilhados, tokens visuais/cinéticos e prefabs do projeto (Artigo 14).
+> **Separação de Marca vs. Código:** A assinatura visual, paleta canônica, logo SVG imutável e coreografia de marca residem em `docs/identidade-visual.md`; este arquivo cataloga apenas os arquivos físicos de tokens, componentes e hooks implementados neste repositório.
 > **Regra de Manutenção:** Registre 1 linha por item com caminhos entre crases (\`caminho/arquivo\`). É proibido colar código de implementação aqui. O auditor determinístico bloqueia remoções sem sincronização e ponteiros quebrados.
 
 ---

@@ -141,6 +141,7 @@ flowchart LR
 | Caminho | Para que serve | Quem atualiza | Quando você lê | Vai pro Git? |
 |---|---|---|---|---|
 | `docs/guia-skills-e-documentos.md` | Este guia de referência humana cobrindo comandos, skills, regras e documentos. | Governança (`copier update` automático) | Sempre que tiver dúvida de qual comando ou arquivo usar. | Sim |
+| `docs/identidade-visual.md` | Assinatura visual oficial **RR Vector** (logo SVG imutável, paleta Preto Obsidiana + Amarelo Soberano, tipografia, coreografia de animações e flag `white-label` na §8). | Governança (`copier update` automático) + projeto na §8 | No Gate 0, Gate 1 de UI, `/vistoria-ui` e `/preparar-prompt-ui`. | Sim |
 | `docs/arquitetura.md` | Diagramas C4, `erDiagram`, Glossário e **§5 Mapa Físico de Módulos**. | Gate 0, `/mapear-projeto` e mudanças estruturais/banco | Ao entender a arquitetura ou revisar módulos. | Sim |
 | `docs/catalogo-reuso.md` | Inventário de tokens visuais/movimento e componentes reutilizáveis (anti-duplicação). | Agente após Fatia 01 / `/auditar-reuso` | Ao revisar uniformidade de UI e utilitários. | Sim |
 | `docs/particularidades.md` | Portas locais, limites de provedores/planos, webhooks e regras de domínio não-óbvias. | Humano + agente ao descobrir restrições reais | Ao configurar ambiente ou revisar integrações externas. | Sim |

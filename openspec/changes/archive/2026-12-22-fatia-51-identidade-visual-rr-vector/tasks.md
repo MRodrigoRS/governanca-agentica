@@ -1,0 +1,17 @@
+# Tarefas — Fatia 51: Identidade Visual Canônica (`RR Vector`)
+
+- [x] **T1 (Vermelho — Test-First):** Criar `tests/identidade-visual-rr-vector.test.mjs` cobrindo existência e 8 seções de `template/docs/identidade-visual.md`, SVG imutável (`viewBox="0 0 118 64"` e `#FACC15`), paleta Preto Obsidiana `#08080A` + Amarelo Soberano `#FACC15` + Light Mode, flag `white-label`, ausência em `_skip_if_exists` no `copier.yml`, referências em regras/skills/índices/CI e sincronia SemVer `4.37.0` (`D79`), confirmando falha legítima (**Red**) via `node --test tests/identidade-visual-rr-vector.test.mjs`.
+- [x] **T2 (Verde — Documento Canônico):** Criar `template/docs/identidade-visual.md` com as 8 seções completas da assinatura oficial **RR Vector** (logo SVG Minimalista Futurista bicolor e monocromática, paleta Dark/Light + CSS vars/Tailwind, tipografia, densidade, coreografia CSS + Motion/Framer Motion, anti-padrões e bloco de variação local com `white-label`), validando que `copier.yml` não o coloca em `_skip_if_exists`.
+- [x] **T3 (Verde — Regra UI e Catálogo de Reúso):** Atualizar `template/.agents/rules/web-ui-pwa.md.jinja` (§7 exigindo aderência a `docs/identidade-visual.md`, vedando cores hex soltas fora da paleta e redesenho da logo SVG) e `template/docs/catalogo-reuso.md` (separando Marca em `docs/identidade-visual.md` de Componentes/Hooks do projeto).
+- [x] **T4 (Verde — Skills de Ciclo e UI):** Integrar leitura/uso de `docs/identidade-visual.md` em `template/.agents/skills/inicializar-stack/SKILL.md`, `template/.agents/skills/ciclo-especificacao/references/moldes-openspec-e-runtime.md`, `template/.agents/skills/reuso-e-modularizacao/SKILL.md`, `template/.agents/skills/vistoria-ui/SKILL.md` e `template/.agents/skills/preparar-prompt-ui/SKILL.md`.
+- [x] **T5 (Verde — Índices, Guia Vivo e CI Copier):** Atualizar `template/AGENTS.md` (mantendo bloco gerenciado `<= 85` linhas), `template/README.md.jinja`, `template/docs/guia-skills-e-documentos.md` (§4.3) e `.github/workflows/ci.yml` (`test -f /tmp/teste-governanca/docs/identidade-visual.md`), garantindo verde em `tests/template-docs.test.mjs` e `tests/guia-skills-e-documentos.test.mjs`.
+- [x] **T6 (Verde — Sincronia SemVer `v4.37.0` / `D79` e Prova de Runtime):** Atualizar `package.json`, `template/constitution.md`, `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `AGENTS.md` (raiz), `README.md`, `00_INDICE_E_DECISOES.md` (`D79`) e `CHANGELOG.md`; executar `npm test`, `npm run validar:openspec`, `node template/scripts/verificar-governanca.mjs` e teste real `uvx copier copy --defaults . <dir-temp>` confirmando `docs/identidade-visual.md` gerado.
+
+## Roteiro de Validação Prática
+1. Executar `npm test` e confirmar 100% dos testes verdes (incluindo `tests/identidade-visual-rr-vector.test.mjs`, `tests/template-docs.test.mjs` e `tests/guia-skills-e-documentos.test.mjs`).
+2. Executar `npm run validar:openspec` e `node template/scripts/verificar-governanca.mjs` confirmando zero erros.
+3. Gerar projeto descartável com `uvx copier copy --defaults . <dir-temp>` e conferir fisicamente `docs/identidade-visual.md` com a logo SVG e paleta `RR Vector` presentes.
+
+## Notas de Sessão
+- Molde visual interativo (`molde-rr-vector.html`) e logo #1 Minimalista Futurista validados e aprovados pelo mantenedor antes do Gate 1.
+- Próximo passo: apresentar relatório de entrega no Gate 2 e aguardar aprovação humana para fechamento atômico (`archive` + commit).

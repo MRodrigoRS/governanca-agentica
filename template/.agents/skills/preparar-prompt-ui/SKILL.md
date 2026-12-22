@@ -9,7 +9,7 @@ Esta skill (`/preparar-prompt-ui` ou `/prompt-stitch`) prepara prompts fiéis e 
 ---
 
 ## Passo 1 — Localizar os Arquivos Reais da Tela (Sem Editar Código)
-1. Identifique todos os arquivos envolvidos na tela solicitada: arquivo da rota/página, componentes filhos específicos e arquivo de tokens/estilos (consultando `docs/catalogo-reuso.md`).
+1. Identifique todos os arquivos envolvidos na tela solicitada: arquivo da rota/página, componentes filhos específicos, `docs/identidade-visual.md` e arquivo de tokens/estilos (consultando `docs/catalogo-reuso.md`).
 2. Leia apenas o suficiente para mapear: objetivo da página, textos visíveis, campos de formulário, botões/ações, modais e estados (`loading`, `empty`, `error`).
 
 ---
@@ -18,7 +18,7 @@ Esta skill (`/preparar-prompt-ui` ou `/prompt-stitch`) prepara prompts fiéis e 
 Escreva uma instrução curta e objetiva sob medida para aquela tela contendo:
 - **Objetivo e público da tela** em linguagem humana;
 - **Elementos obrigatórios que NÃO podem sumir** (lista exata de botões, filtros, colunas, modais e estados);
-- **Diretrizes visuais:** tema coerente, responsivo (`320px` mobile e `1280px+` desktop), hierarquia clara e *anti-AI-slop* (sem cards aninhados gratuitos nem gradientes/glows exagerados).
+- **Diretrizes visuais:** aderência fiel a `docs/identidade-visual.md` (paleta, tipografia, logo SVG imutável e regra de selo discreto/`white-label`), responsivo (`320px` mobile e `1280px+` desktop), hierarquia clara e *anti-AI-slop* (sem cards aninhados gratuitos nem gradientes/glows exagerados).
 
 ---
 
