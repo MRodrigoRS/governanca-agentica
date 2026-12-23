@@ -9,7 +9,7 @@
 
 A distribuição oficial ocorre diretamente via repositório Git consumido por `uvx copier copy gh:MRodrigoRS/governanca-agentica .` e `uvx copier update` usando tags SemVer anotadas (`vX.Y.Z`):
 
-1. Garantir sincronia exata de versão entre `package.json`, `template/AGENTS.md` (`governanca:inicio vX.Y.Z`), `template/constitution.md` (`governanca:inicio vX.Y.Z`), `template/openspec/project.md.jinja` e seção aberta no `CHANGELOG.md`.
+1. Sincronizar os 9 ponteiros de versão da matriz com `npm run versao -- X.Y.Z` (conferir antes com `--dry-run` e validar com `npm run versao -- --check`), além de registrar a nova decisão `DXX` em `00_INDICE_E_DECISOES.md` e a seção `## [X.Y.Z]` no `CHANGELOG.md`.
 2. Após aprovação humana explícita no Gate 2, criar o commit e a tag anotada:
    ```bash
    git tag -a vX.Y.Z -m "release: Governanca vX.Y.Z"

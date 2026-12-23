@@ -652,6 +652,18 @@
   3. **Suíte Test-First (`tests/identidade-visual-rr-vector.test.mjs`) + SemVer `v4.37.0` (`D79`):** Cobertura automatizada do contrato completo, propagação fora de `_skip_if_exists`, integridade referencial bidirecional, teto de linhas de `template/AGENTS.md` e sincronia SemVer.
 - **O que FICA DE FORA:** Criação da tríade genérica `docs/sistema.md`/`docs/seguranca.md`/`docs/frontend.md`, novos sensores regex bloqueantes de cores hex em `template/scripts/verificar-governanca.mjs` (evitando falsos positivos em SVGs/mocks) ou redesign do Painel Vivo local nesta fatia.
 
+---
+
+### `[x] Concluído` — `fatia-52-script-sincronizacao-semver-matriz`
+- **Depende de:** `fatia-51-identidade-visual-rr-vector`
+- **Objetivo de Valor:** Eliminar a edição manual repetitiva de SemVer em 9 arquivos da matriz a cada fatia/release criando o script ESM zero-dependências exclusivo da matriz `scripts/sincronizar-versao.mjs` (`npm run versao -- X.Y.Z`, com suporte a `--dry-run` e `--check`), garantindo sincronia atômica em memória antes de gravar, integrando-o ao `docs/runbook.md`, `docs/arquitetura.md §5`, `AGENTS.md`, `lefthook.yml` e CI (`v4.38.0` / `D80`).
+- **Entidades/Contratos Tocados:** `scripts/sincronizar-versao.mjs` (novo, exclusivo da matriz fora de `template/`), `tests/sincronizar-versao.test.mjs` (novo), `package.json`, `AGENTS.md`, `docs/arquitetura.md` (§5), `docs/runbook.md` (§1), `lefthook.yml`, `.github/workflows/ci.yml`, `template/constitution.md`, `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `README.md`, `00_INDICE_E_DECISOES.md` (`D80`), `CHANGELOG.md`.
+- **O que ENTRA:**
+  1. **Script ESM Zero-Deps `scripts/sincronizar-versao.mjs` (`<= 180` linhas úteis):** Validação estrita de SemVer (`X.Y.Z`), cálculo prévio em memória dos 9 arquivos-alvo (`package.json`, `template/constitution.md`, `template/AGENTS.md`, `template/openspec/project.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `AGENTS.md`, `README.md`, `00_INDICE_E_DECISOES.md`, `CHANGELOG.md`), falha explícita sem escrita parcial caso algum marcador falte, suporte a `--dry-run` e `--check` (comparando os 9 arquivos contra `package.json`), e exportação pura `sincronizarVersaoMatriz`.
+  2. **Integração na Matriz (Fora de `template/`):** Comando `"versao": "node scripts/sincronizar-versao.mjs"` em `package.json`, documentação em `AGENTS.md`, `docs/runbook.md` (§1) e `docs/arquitetura.md` (§5), e `node --check scripts/sincronizar-versao.mjs` em `lefthook.yml` e `.github/workflows/ci.yml`.
+  3. **Suíte Test-First (`tests/sincronizar-versao.test.mjs`) + Dogfooding `v4.38.0` (`D80`):** Testes cobrindo sincronização completa em pasta temporária, `--dry-run` (sem modificar disco), `--check` (verde e vermelho), rejeição de SemVer inválido, falha atômica sem gravação parcial e validação de que o script não vaza para `template/`.
+- **O que FICA DE FORA:** Geração automática de texto editorial no `CHANGELOG.md` ou em `00_INDICE_E_DECISOES.md`, execução automática de `git commit`/`git tag`/`git push` (preservando Artigo 11) ou distribuição do script dentro de `template/`.
+
 
 
 

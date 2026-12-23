@@ -1,7 +1,16 @@
-# Changelog — Governança Agêntica (v4.37.0)
+# Changelog — Governança Agêntica (v4.38.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.38.0] - 2026-12-23
+
+### Adicionado
+- **Script de Sincronização SemVer Exclusivo da Matriz (`fatia-52-script-sincronizacao-semver-matriz`, D80):**
+  - Criado [scripts/sincronizar-versao.mjs](scripts/sincronizar-versao.mjs) (ESM nativo zero-dependências, mantido fora de `template/` para não vazar aos projetos consumidores) e comando `npm run versao -- <X.Y.Z>` em [package.json](package.json), atualizando atomicamente em memória os 9 ponteiros mecânicos de versão da matriz com suporte a `--dry-run` e `--check`.
+  - Documentado em [AGENTS.md](AGENTS.md), [docs/runbook.md](docs/runbook.md) (§1) e [docs/arquitetura.md](docs/arquitetura.md) (§5), com `syntax-check` em [lefthook.yml](lefthook.yml) e [.github/workflows/ci.yml](.github/workflows/ci.yml) e suíte Test-First em [sincronizar-versao.test.mjs](tests/sincronizar-versao.test.mjs).
 
 ---
 

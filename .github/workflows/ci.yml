@@ -41,6 +41,7 @@ jobs:
 
       - name: Verificar sintaxe dos scripts Node
         run: |
+          node --check scripts/sincronizar-versao.mjs
           node --check template/scripts/verificar-governanca.mjs
           node --check template/scripts/validar-commit-msg.mjs
           node --check template/scripts/hook-agente.mjs

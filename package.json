@@ -1,6 +1,6 @@
 {
   "name": "governanca-agentica",
-  "version": "4.37.0",
+  "version": "4.38.0",
   "description": "Protocolo agêntico aberto para desenvolvimento de software com agentes de inteligência artificial.",
   "type": "module",
   "scripts": {
@@ -9,7 +9,8 @@
     "validar:openspec": "node template/scripts/executar-compacto.mjs openspec",
     "painel": "node template/scripts/painel-projeto.mjs",
     "painel:lan": "node template/scripts/painel-projeto.mjs --lan",
-    "varrer-segredos": "node template/scripts/varrer-segredos.mjs"
+    "varrer-segredos": "node template/scripts/varrer-segredos.mjs",
+    "versao": "node scripts/sincronizar-versao.mjs"
   },
   "license": "MIT"
 }

@@ -1,6 +1,6 @@
 # Instruções Gerais para Agentes de IA — Repositório Matriz (`governanca-agentica`)
 
-> **Papel:** Fonte única da verdade para agentes de IA operando na evolução e manutenção do próprio protocolo da **Governança v4.37.0** (perfil `cli-biblioteca` + `Linear MCP`).
+> **Papel:** Fonte única da verdade para agentes de IA operando na evolução e manutenção do próprio protocolo da **Governança v4.38.0** (perfil `cli-biblioteca` + `Linear MCP`).
 > **Fonte Única Constitucional:** Obedeça integralmente a [template/constitution.md](template/constitution.md) — **não duplicada na raiz** para evitar deriva entre matriz e template. O enforcement determinístico é executado por [.agents/hooks.json](.agents/hooks.json) (`node ../template/scripts/hook-agente.mjs`), `Lefthook`, `verificar-governanca.mjs` e GitHub Actions.
 
 ---
@@ -38,6 +38,7 @@ Comandos validados no ambiente da matriz (Node.js ESM + Copier + OpenSpec CLI):
 - **Executar Toda a Suíte de Testes (Saída Completa):** `npm run test:detalhado`
 - **Abrir Painel Web Local (Métricas Git & Tokens):** `npm run painel` (ou dois cliques em `abrir-painel.bat` no Windows)
 - **Varrer Vazamentos de `.env` no Repositório:** `npm run varrer-segredos`
+- **Sincronizar SemVer da Matriz (9 arquivos):** `npm run versao -- <X.Y.Z>` (ou `--dry-run` / `--check`)
 - **Executar Arquivo Único de Teste:** `node --test tests/<arquivo>.test.mjs`
 - **Auditar Governança (Staged Local):** `node template/scripts/verificar-governanca.mjs`
 - **Auditar Governança (Modo CI / Último Commit):** `node template/scripts/verificar-governanca.mjs --ci`
