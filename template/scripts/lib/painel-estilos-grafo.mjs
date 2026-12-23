@@ -14,7 +14,7 @@ export function obterEstilosGrafoPainel() {
     .grafo-canvas-wrap {
       position: relative; background: var(--surface-low); border: 1px solid var(--border);
       border-radius: 12px; overflow: hidden; height: 500px; cursor: grab; user-select: none;
-      background-image: radial-gradient(rgba(147, 164, 183, 0.16) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(161, 161, 170, 0.16) 1px, transparent 1px);
       background-size: 20px 20px;
     }
     .grafo-canvas-wrap:active { cursor: grabbing; }
@@ -25,12 +25,12 @@ export function obterEstilosGrafoPainel() {
     }
     .grafo-controles {
       position: absolute; right: 10px; top: 10px; display: flex; gap: 5px; z-index: 3;
-      background: rgba(8, 16, 24, 0.88); padding: 4px; border-radius: 9px; border: 1px solid var(--border);
+      background: rgba(8, 8, 10, 0.88); padding: 4px; border-radius: 9px; border: 1px solid var(--border);
     }
     .grafo-controles button { min-height: 28px; padding: 0 9px; font-size: 0.78rem; }
     .grafo-legenda {
       position: absolute; left: 10px; bottom: 10px; display: flex; gap: 10px; flex-wrap: wrap; z-index: 2;
-      font-size: 0.72rem; color: var(--muted); background: rgba(8, 16, 24, 0.86);
+      font-size: 0.72rem; color: var(--muted); background: rgba(8, 8, 10, 0.86);
       padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
     }
     .grafo-legenda span { display: inline-flex; align-items: center; gap: 5px; }
@@ -44,16 +44,16 @@ export function obterEstilosGrafoPainel() {
     .grafo-aresta.destaque { stroke: var(--accent); stroke-width: 2.3; opacity: 1; }
     .grafo-aresta.ciclo { stroke: var(--red); stroke-dasharray: 5 3; }
     .grafo-peso { pointer-events: none; transition: opacity 0.16s ease; }
-    .grafo-peso rect { fill: #0e1721; stroke: #243547; stroke-width: 1; }
-    .grafo-peso text { fill: #93a4b7; font-size: 10px; font-family: 'Space Mono', ui-monospace, monospace; }
+    .grafo-peso rect { fill: #101014; stroke: #27272A; stroke-width: 1; }
+    .grafo-peso text { fill: #A1A1AA; font-size: 10px; font-family: 'Space Mono', ui-monospace, monospace; }
     .grafo-lateral {
       background: var(--surface-low); border: 1px solid var(--border); border-radius: 12px;
       padding: 13px; max-height: 500px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-      scrollbar-width: thin; scrollbar-color: #2c4157 #0e1721;
+      scrollbar-width: thin; scrollbar-color: #3F3F46 #101014;
     }
     .grafo-lateral::-webkit-scrollbar { width: 7px; }
-    .grafo-lateral::-webkit-scrollbar-track { background: #0e1721; border-radius: 8px; }
-    .grafo-lateral::-webkit-scrollbar-thumb { background: #2c4157; border-radius: 8px; }
+    .grafo-lateral::-webkit-scrollbar-track { background: #101014; border-radius: 8px; }
+    .grafo-lateral::-webkit-scrollbar-thumb { background: #3F3F46; border-radius: 8px; }
     .grafo-lateral h3 { margin: 0; font-size: 0.86rem; color: var(--accent); overflow-wrap: anywhere; }
     .grafo-rel-lista { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
     .grafo-rel-btn {
@@ -71,7 +71,7 @@ export function obterEstilosGrafoPainel() {
     .diagrama-svg-box {
       background: var(--bg); border: 1px solid var(--border); border-radius: 9px;
       padding: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%;
-      scrollbar-width: thin; scrollbar-color: #2c4157 #081018;
+      scrollbar-width: thin; scrollbar-color: #3F3F46 #08080A;
     }
     .diagrama-svg-box svg { display: block; height: auto; margin: 0 auto; max-width: none; }
     .diagrama-acoes { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }

@@ -1,7 +1,14 @@
-# Changelog — Governança Agêntica (v4.39.0)
+# Changelog — Governança Agêntica (v4.39.1)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.39.1] - 2026-12-23
+
+### Alterado
+- **Paleta oficial `RR Vector` e selo discreto no Painel Vivo (`Via 1.5`):** atualizados [painel-estilos.mjs](template/scripts/lib/painel-estilos.mjs), [painel-estilos-grafo.mjs](template/scripts/lib/painel-estilos-grafo.mjs) e [painel-html.mjs](template/scripts/lib/painel-html.mjs) para a assinatura **Preto Obsidiana (`#08080A`/`#101014`/`#17171D`) + Amarelo Soberano (`#FACC15`)** e menção ultra-discreta `RR Vector` (`viewBox="0 0 118 64"`, opacidade `42%` → `95%`) no rodapé, coberto em [identidade-visual-rr-vector.test.mjs](tests/identidade-visual-rr-vector.test.mjs).
 
 ---
 

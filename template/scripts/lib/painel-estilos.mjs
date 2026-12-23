@@ -9,26 +9,26 @@
 export function obterEstilosPainel() {
   return `
     :root {
-      --bg: #081018;
-      --bg-glow: radial-gradient(circle at 12% 0%, rgba(77, 243, 215, 0.08), transparent 42%),
-                 radial-gradient(circle at 88% 8%, rgba(184, 164, 255, 0.07), transparent 38%);
-      --surface-low: #0e1721;
-      --surface: #131f2c;
-      --surface-high: #1b2a3a;
-      --border: #243547;
-      --border-soft: rgba(77, 243, 215, 0.28);
-      --text: #e2ebf4;
-      --muted: #93a4b7;
-      --accent: #4df3d7;
-      --on-accent: #022b25;
-      --green: #45dfa4;
-      --green-bg: rgba(69, 223, 164, 0.13);
-      --purple: #b8a4ff;
-      --purple-bg: rgba(184, 164, 255, 0.14);
-      --amber: #f9bd22;
-      --amber-bg: rgba(249, 189, 34, 0.14);
-      --red: #ff7d8a;
-      --red-bg: rgba(255, 125, 138, 0.13);
+      --bg: #08080A;
+      --bg-glow: radial-gradient(circle at 82% 0%, rgba(250, 204, 21, 0.09), transparent 44%),
+                 radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.04), transparent 36%);
+      --surface-low: #0D0D11;
+      --surface: #101014;
+      --surface-high: #17171D;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-soft: rgba(250, 204, 21, 0.38);
+      --text: #F8FAFC;
+      --muted: #A1A1AA;
+      --accent: #FACC15;
+      --on-accent: #08080A;
+      --green: #22C55E;
+      --green-bg: rgba(34, 197, 94, 0.13);
+      --purple: #FDE047;
+      --purple-bg: rgba(250, 204, 21, 0.14);
+      --amber: #FACC15;
+      --amber-bg: rgba(250, 204, 21, 0.14);
+      --red: #EF4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
     }
     * { box-sizing: border-box; }
     body {
@@ -43,7 +43,7 @@ export function obterEstilosPainel() {
     }
     .topbar {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(8, 16, 24, 0.86);
+      background: rgba(8, 8, 10, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -81,11 +81,11 @@ export function obterEstilosPainel() {
       100% { box-shadow: 0 0 0 0 rgba(69, 223, 164, 0); }
     }
     @keyframes halo-ativo {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(77, 243, 215, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(77, 243, 215, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); }
     }
     @keyframes flash-mudanca {
-      0% { background: rgba(77, 243, 215, 0.22); border-color: var(--accent); }
+      0% { background: rgba(250, 204, 21, 0.20); border-color: var(--accent); }
       100% { background: transparent; border-color: var(--border); }
     }
     @keyframes entrada-suave {
@@ -117,7 +117,7 @@ export function obterEstilosPainel() {
     .tab-btn[aria-selected="true"] {
       background: var(--surface-high); color: var(--accent);
       border-color: var(--border-soft);
-      box-shadow: 0 0 0 1px rgba(77, 243, 215, 0.16) inset;
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.18) inset;
     }
     .container { max-width: 1240px; margin: 0 auto; padding: 16px 16px 52px; animation: entrada-suave 0.24s ease; }
     .banner-erro {
@@ -128,9 +128,9 @@ export function obterEstilosPainel() {
     }
     .banner-erro.visivel { display: flex; }
     .hero-delta {
-      background: linear-gradient(135deg, rgba(19, 31, 44, 0.96), rgba(14, 23, 33, 0.96));
+      background: linear-gradient(135deg, rgba(23, 23, 29, 0.96), rgba(13, 13, 17, 0.96));
       border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
     }
     .hero-topo {
       display: flex; flex-wrap: wrap; gap: 16px;
@@ -161,7 +161,7 @@ export function obterEstilosPainel() {
     .no-stage.feito { border-color: rgba(69, 223, 164, 0.35); }
     .no-stage.feito .bolinha { background: var(--green); }
     .no-stage.feito .nome-stage { color: var(--text); }
-    .no-stage.ativo { border-color: var(--accent); background: rgba(77, 243, 215, 0.08); }
+    .no-stage.ativo { border-color: var(--accent); background: rgba(250, 204, 21, 0.08); }
     .no-stage.ativo .bolinha { background: var(--accent); animation: halo-ativo 1.8s infinite; }
     .no-stage.ativo .nome-stage { color: var(--accent); }
     .grid-cards {
@@ -207,7 +207,7 @@ export function obterEstilosPainel() {
     .item-task.feita .check-icone { background: var(--green-bg); border-color: var(--green); color: var(--green); }
     .filtros { display: flex; gap: 6px; flex-wrap: wrap; }
     .filtro-btn { min-height: 26px; padding: 0 10px; font-size: 0.74rem; border-radius: 999px; background: var(--surface-low); color: var(--muted); }
-    .filtro-btn.ativo { background: var(--purple-bg); color: var(--purple); border-color: rgba(184, 164, 255, 0.4); }
+    .filtro-btn.ativo { background: var(--amber-bg); color: var(--accent); border-color: var(--border-soft); }
     .barra-wrap { margin-bottom: 12px; }
     .barra-topo { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
     .barra-trilho { height: 8px; background: var(--surface-low); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
@@ -223,7 +223,7 @@ export function obterEstilosPainel() {
       background: var(--surface-high); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
     }
     .badge.ok { background: var(--green-bg); border-color: rgba(69, 223, 164, 0.35); color: var(--green); }
-    .badge.ativo { background: rgba(77, 243, 215, 0.14); border-color: var(--border-soft); color: var(--accent); }
+    .badge.ativo { background: rgba(250, 204, 21, 0.14); border-color: var(--border-soft); color: var(--accent); }
     .badge.alerta { background: var(--amber-bg); border-color: rgba(249, 189, 34, 0.35); color: var(--amber); }
     .badge.critico { background: var(--red-bg); border-color: rgba(255, 125, 138, 0.4); color: var(--red); }
     .pos { color: var(--green); }
@@ -305,6 +305,16 @@ export function obterEstilosPainel() {
     .print-meta { padding: 8px 10px; width: 100%; }
     .print-nome { font-size: 0.78rem; font-weight: 600; color: var(--text); }
     .lightbox-img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); }
+    .rodape-marca {
+      max-width: 1240px; margin: 0 auto 22px; padding: 0 16px;
+      display: flex; justify-content: flex-end;
+    }
+    .selo-rr {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; color: var(--muted); opacity: 0.42;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+    .selo-rr:hover { opacity: 0.95; color: var(--accent); }
     @media (max-width: 720px) {
       .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       button { min-height: 36px; }

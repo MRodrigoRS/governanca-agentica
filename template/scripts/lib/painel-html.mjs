@@ -72,6 +72,15 @@ export function renderizarHtmlPainel() {
     </section>
   </main>
 
+  <footer class="rodape-marca" aria-label="Assinatura do estúdio">
+    <span class="selo-rr" title="RR Vector">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 64" width="22" height="12" fill="currentColor" aria-hidden="true">
+        <path d="M12 10H48L57 22L49 36H42L55 54H43L25 29H41L45 22L42 18H18L12 10ZM8 54L17.3 34.8L23.5 43.4L18.5 54H8ZM19.5 30.5L36.4 54H31.1L17.3 34.8L19.5 30.5ZM64 10H100L109 22L101 36H94L107 54H95L77 29H93L97 22L94 18H70L64 10ZM60 54L71.5 31L88.4 54H73.5L68.5 46.5L65 54H60Z"/>
+      </svg>
+      <span>RR Vector</span>
+    </span>
+  </footer>
+
   <div class="modal-backdrop" id="modal-etapa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
     <div class="modal-caixa">
       <div class="modal-topo">

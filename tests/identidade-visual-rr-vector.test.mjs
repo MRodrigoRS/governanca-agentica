@@ -129,4 +129,13 @@ describe('Fatia 51: Documento Canônico de Identidade Visual RR Vector (v4.37.0 
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
     assert.match(changelog, /## \[4\.37\.0\]/, 'CHANGELOG.md deve conter seção ## [4.37.0]');
   });
+
+  test('6_painel_vivo_usa_paleta_rr_vector_e_selo_discreto_no_rodape', async () => {
+    const { renderizarHtmlPainel } = await import(`file:///${join(dirTemplate, 'scripts', 'lib', 'painel-html.mjs').replace(/\\/g, '/')}`);
+    const html = renderizarHtmlPainel();
+    assert.ok(html.includes('#08080A'), 'Painel Vivo deve usar Preto Obsidiana #08080A');
+    assert.ok(html.includes('#FACC15'), 'Painel Vivo deve usar Amarelo Soberano #FACC15');
+    assert.ok(html.includes('viewBox="0 0 118 64"'), 'Painel Vivo deve renderizar o selo SVG oficial RR Vector');
+    assert.ok(html.includes('RR Vector'), 'Painel Vivo deve conter menção discreta RR Vector no rodapé');
+  });
 });
