@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.38.1 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.39.0 — não edite este bloco; alterações no repositório da governança -->
 # Constituição do Projeto — Governança
 
 > **Papel:** Lei Suprema do repositório (agentes de IA e humanos).
@@ -61,7 +61,7 @@
 3. **Cabeçalhos de Segurança:** CSP, HSTS e CORS restrito em produção.
 4. **Prevenção de Abuso:** Rate Limiting determinístico em endpoints públicos e sensíveis.
 5. **OWASP Top 10 e Agentic Top 10:** proteção contra SQLi/NoSQLi, XSS, CSRF, SSRF, segredos em `NEXT_PUBLIC_`/`VITE_`/`EXPO_PUBLIC_` e injeção de prompt indireta; cookies `HttpOnly`/`Secure`/`SameSite`, `Argon2id`/`bcrypt`, upload validado por *magic bytes* fora da raiz executável e ocultação de stack traces/erros internos.
-6. **Observabilidade Mínima de Produção:** endpoint `/health` (ou `/api/saude`) sem vazar stack traces/credenciais e proibição de logar PII ou segredos desde o início; logs JSON estruturados com `requestId` (*correlation ID*) e `/ready` recomendados em escala/produção (obrigatórios na fatia de deploy/observabilidade).
+6. **Observabilidade Mínima, Trilha de Auditoria e LGPD:** endpoint `/health` (ou `/api/saude`) sem vazar stack traces/credenciais e proibição de logar PII ou segredos desde o início; logs JSON estruturados com `requestId` (*correlation ID*) e `/ready` recomendados em escala/produção (obrigatórios na fatia de deploy/observabilidade); em sistemas com dados pessoais, financeiros ou multi-tenant, manter **trilha de auditoria (*audit log*)** para ações críticas e prever fluxo **LGPD** de exportação/exclusão ou anonimização do titular.
 
 ## Artigo 8 — [Faixa 3 — Processo] Honestidade Radical, Arquiteto Crítico, Pesquisa Viva e Gates Humanos
 1. **Honestidade Radical e Pesquisa Viva:** proibido fingir testes ou decidir stacks/versões/APIs/segurança só de memória de treinamento havendo ferramentas vivas (`context7`, `/llms.txt`, busca web); declarar explicitamente se estiver offline.

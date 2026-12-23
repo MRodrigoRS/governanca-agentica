@@ -1,0 +1,119 @@
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { execSync } from 'node:child_process';
+
+const raiz = process.cwd();
+const dirTemplate = join(raiz, 'template');
+const caminhoSensorSast = join(dirTemplate, 'scripts', 'lib', 'sensor-sast-leve.mjs');
+
+function criarRepoStaged(arquivos) {
+  const dir = mkdtempSync(join(tmpdir(), 'sast-leve-'));
+  execSync('git init', { cwd: dir, stdio: 'ignore' });
+  execSync('git config user.email "t@exemplo.com"', { cwd: dir, stdio: 'ignore' });
+  execSync('git config user.name "Teste"', { cwd: dir, stdio: 'ignore' });
+  for (const [rel, conteudo] of Object.entries(arquivos)) {
+    const abs = join(dir, rel);
+    mkdirSync(dirname(abs), { recursive: true });
+    writeFileSync(abs, conteudo, 'utf8');
+  }
+  execSync('git add .', { cwd: dir, stdio: 'ignore' });
+  return dir;
+}
+
+describe('Fatia 53: Service Worker Opcional, SAST em Duas Camadas e Audit Log/LGPD (v4.39.0 / D81)', () => {
+  test('1_service_worker_opcional_no_pwa_em_web_ui_e_catalogo', () => {
+    const webRule = readFileSync(join(dirTemplate, '.agents', 'rules', 'web-ui-pwa.md.jinja'), 'utf8');
+    assert.ok(webRule.includes('manifest.json'), 'web-ui-pwa deve manter manifest.json obrigatório');
+    assert.match(webRule, /service worker.*(?:opcional|sob demanda)/i, 'web-ui-pwa deve marcar service worker como opcional/sob demanda');
+
+    const catalogo = readFileSync(
+      join(dirTemplate, '.agents', 'skills', 'inicializar-stack', 'references', 'catalogo-stacks.md'),
+      'utf8'
+    );
+    assert.match(catalogo, /service worker.*(?:opcional|sob demanda)/i, 'catalogo-stacks.md deve marcar service worker como opcional/sob demanda');
+  });
+
+  test('2_sensor_sast_leve_bloqueia_padroes_inseguros_aceita_valvula_e_ignora_testes', async () => {
+    assert.ok(existsSync(caminhoSensorSast), 'template/scripts/lib/sensor-sast-leve.mjs deve existir');
+    const mod = await import(`file:///${caminhoSensorSast.replace(/\\/g, '/')}`);
+
+    const dirBloqueio = criarRepoStaged({
+      'src/render.tsx': 'export function Box({ html }) { return <div dangerouslySetInnerHTML={{ __html: html }} />; }\n',
+      'src/calc.ts': 'export const run = (x: string) => eval(x);\n',
+      'tests/seguro.test.ts': 'const fn = new Function("return 1"); eval("1+1");\n',
+      'scripts/helper.mjs': 'eval("1+1");\n',
+      'src/types.d.ts': 'declare const dangerouslySetInnerHTML: any;\n',
+    });
+    try {
+      const res = mod.verificarSastLeve(dirBloqueio, [
+        'src/render.tsx',
+        'src/calc.ts',
+        'tests/seguro.test.ts',
+        'scripts/helper.mjs',
+        'src/types.d.ts',
+      ]);
+      assert.equal(res.erros.length, 2, `Esperado exatamente 2 erros (render.tsx e calc.ts), obtido: ${res.erros.length}`);
+      assert.ok(res.erros.some((e) => e.includes('src/render.tsx') && e.includes('dangerouslySetInnerHTML')));
+      assert.ok(res.erros.some((e) => e.includes('src/calc.ts') && e.includes('eval(')));
+    } finally {
+      rmSync(dirBloqueio, { recursive: true, force: true });
+    }
+
+    const dirValvula = criarRepoStaged({
+      'src/rich.tsx': '// governanca:sast-justificado: HTML sanitizado rigorosamente via DOMPurify antes do render\nexport const Rich = ({ h }) => <div dangerouslySetInnerHTML={{ __html: h }} />;\n',
+    });
+    try {
+      const res = mod.verificarSastLeve(dirValvula, ['src/rich.tsx']);
+      assert.equal(res.erros.length, 0, 'Com válvula formal >= 15 chars não deve bloquear');
+      assert.equal(res.valvulas.length, 1, 'Deve registrar a válvula formal em valvulas');
+      assert.equal(res.valvulas[0].tipo, 'governanca:sast-justificado');
+    } finally {
+      rmSync(dirValvula, { recursive: true, force: true });
+    }
+  });
+
+  test('3_integracao_motor_ci_semgrep_lefthook_e_arquitetura', () => {
+    const verificador = readFileSync(join(dirTemplate, 'scripts', 'verificar-governanca.mjs'), 'utf8');
+    assert.ok(verificador.includes('sensor-sast-leve.mjs'), 'verificar-governanca.mjs deve importar sensor-sast-leve.mjs');
+    assert.ok(verificador.includes('verificarSastLeve'), 'verificar-governanca.mjs deve chamar verificarSastLeve');
+
+    const ciConsumidor = readFileSync(join(dirTemplate, '.github', 'workflows', 'ci.yml'), 'utf8');
+    assert.match(ciConsumidor, /^\s{2}sast:/m, 'template/.github/workflows/ci.yml deve definir job paralelo sast');
+    assert.ok(ciConsumidor.includes('semgrep'), 'job sast deve executar Semgrep');
+    assert.ok(ciConsumidor.includes('p/owasp-top-ten'), 'job sast deve usar ruleset p/owasp-top-ten');
+
+    assert.ok(readFileSync(join(raiz, 'lefthook.yml'), 'utf8').includes('sensor-sast-leve.mjs'), 'lefthook.yml deve checar sintaxe de sensor-sast-leve.mjs');
+    assert.ok(readFileSync(join(raiz, '.github', 'workflows', 'ci.yml'), 'utf8').includes('sensor-sast-leve.mjs'), 'ci.yml da matriz deve checar sintaxe de sensor-sast-leve.mjs');
+    assert.ok(readFileSync(join(raiz, 'docs', 'arquitetura.md'), 'utf8').includes('template/scripts/lib/sensor-sast-leve.mjs'), 'docs/arquitetura.md §5 deve listar sensor-sast-leve.mjs');
+  });
+
+  test('4_audit_log_e_lgpd_presentes_com_constituicao_enxuta', () => {
+    const constituicao = readFileSync(join(dirTemplate, 'constitution.md'), 'utf8');
+    assert.match(constituicao, /audit log|trilha de auditoria/i, 'constitution.md Artigo 7.6 deve contemplar trilha de auditoria');
+    assert.match(constituicao, /LGPD/i, 'constitution.md Artigo 7.6 deve contemplar LGPD');
+    assert.ok(constituicao.split('\n').length <= 145, 'constitution.md deve permanecer <= 145 linhas');
+
+    const backendRule = readFileSync(join(dirTemplate, '.agents', 'rules', 'backend-seguranca-dados.md.jinja'), 'utf8');
+    assert.match(backendRule, /Trilha de Auditoria/i, 'backend-seguranca-dados deve conter seção de Trilha de Auditoria & LGPD');
+    assert.match(backendRule, /LGPD/i, 'backend-seguranca-dados deve detalhar exclusão/anonimização LGPD');
+
+    const initSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'inicializar-stack', 'SKILL.md'), 'utf8');
+    assert.match(initSkill, /Trilha de Auditoria|Audit Log/i, 'inicializar-stack Gate 0 deve incluir Audit Log/LGPD nos Invariantes Globais');
+
+    const secSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'auditoria-seguranca', 'SKILL.md'), 'utf8');
+    assert.ok(secSkill.includes('#28'), 'auditoria-seguranca deve incluir controle #28 de Audit Log e LGPD');
+  });
+
+  test('5_sincronia_semver_4_39_0_e_d81', () => {
+    const pkg = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8'));
+    assert.match(pkg.version, /^4\.(39|[4-9]\d)\.\d+$/, 'package.json deve estar em 4.39.0+');
+
+    const decisoes = readFileSync(join(raiz, '00_INDICE_E_DECISOES.md'), 'utf8');
+    assert.match(decisoes, /\|\s*D81\s*\|/, '00_INDICE_E_DECISOES.md deve registrar D81');
+    const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
+    assert.match(changelog, /## \[4\.39\.0\]/, 'CHANGELOG.md deve conter seção ## [4.39.0]');
+  });
+});

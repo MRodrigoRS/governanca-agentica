@@ -1,7 +1,18 @@
-# Changelog — Governança Agêntica (v4.38.1)
+# Changelog — Governança Agêntica (v4.39.0)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.39.0] - 2026-12-23
+
+### Adicionado
+- **Service Worker Opcional, Defesa SAST em Duas Camadas e Trilha de Auditoria/LGPD (`fatia-53-pwa-opcional-sast-ci-e-audit-log-lgpd`, D81):**
+  - Criado sensor local ESM zero-dependências [sensor-sast-leve.mjs](template/scripts/lib/sensor-sast-leve.mjs) integrado a [verificar-governanca.mjs](template/scripts/verificar-governanca.mjs) bloqueando `eval(`, `new Function(`, `dangerouslySetInnerHTML` e `v-html=` em código de produção (ignorando testes, `.d.ts` e `scripts/`) com válvula formal `governanca:sast-justificado: <motivo >= 15 chars>`.
+  - Adicionado job paralelo `sast` com Semgrep (`p/owasp-top-ten --severity ERROR --error`) no CI dos projetos consumidores ([template/.github/workflows/ci.yml](template/.github/workflows/ci.yml)).
+  - Formalizada a Trilha de Auditoria (*Audit Log*) para ações críticas e o fluxo **LGPD** de exportação/exclusão ou anonimização do titular (condicional para sistemas com dados pessoais, financeiros ou multi-tenant) em [template/constitution.md](template/constitution.md) (Artigo 7.6), [backend-seguranca-dados.md.jinja](template/.agents/rules/backend-seguranca-dados.md.jinja) (§10), [inicializar-stack/SKILL.md](template/.agents/skills/inicializar-stack/SKILL.md) (Passo 2) e [auditoria-seguranca/SKILL.md](template/.agents/skills/auditoria-seguranca/SKILL.md) (`#28`).
+  - Atualizados [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) (§2) e [catalogo-stacks.md](template/.agents/skills/inicializar-stack/references/catalogo-stacks.md) tornando *service worker* explicitamente opcional/sob demanda (preservando `manifest.json`, `viewport` e `theme-color`), com suíte Test-First em [pwa-sast-e-audit-log-lgpd.test.mjs](tests/pwa-sast-e-audit-log-lgpd.test.mjs).
 
 ---
 

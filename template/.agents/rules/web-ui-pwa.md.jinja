@@ -20,6 +20,7 @@ globs: "**/*.tsx, **/*.jsx, **/*.vue, **/*.svelte, **/*.html, **/*.css, **/manif
 ## 2. Portabilidade e Recursos PWA Inatos
 - Aplicações web DEVEM possuir manifesto web válido (`manifest.json` ou `manifest.webmanifest`) com nome, ícones adaptativos, tema de cores e modo de exibição standalone.
 - Configuração correta de meta tag `viewport` e cores de tema (`theme-color`).
+- **Service Worker Opcional (Sob Demanda):** ative *service worker* apenas quando o produto exigir uso offline real ou notificações push, evitando problemas de cache preso em SaaS e painéis internos.
 
 ---
 

@@ -82,4 +82,11 @@ globs: "**/api/**, **/server/**, **/routes/**, **/controllers/**, **/*.prisma, *
 ## 9. Contratos Tipados Ponta-a-Ponta (Fonte Única)
 - **Monorepo ou Fullstack TypeScript:** Compartilhe schemas declarativos (Zod, Valibot) em pacote único ou use tRPC/Server Actions tipados diretamente entre servidor e cliente.
 - **API Dedicada ou Poliglota (FastAPI, NestJS, Go, Rust):** Gere a especificação OpenAPI / JSON Schema a partir da fonte única no servidor e gere automaticamente tipos/clientes no consumidor (ex.: `openapi-typescript`), evitando manutenção manual paralela de interfaces.
+
+---
+
+## 10. Trilha de Auditoria (*Audit Log*) e Direitos do Titular (LGPD)
+- **Aplicabilidade Proporcional:** obrigatório em sistemas que tratam dados pessoais, financeiros, administrativos ou multi-tenant (dispensável em CLIs locais ou jogos sem dados pessoais).
+- **Trilha de Auditoria em Ações Críticas:** registrar de forma imutável mutações sensíveis (login/troca de permissão, alteração/exclusão de registros financeiros, exportações) contendo `atorId`, `acao`, `recurso`, `timestamp` e `requestId` — sem gravar senhas, tokens ou PII sensível em claro.
+- **Direitos do Titular (LGPD):** prever no modelo de dados e nas rotas o fluxo de exportação e de exclusão ou anonimização da conta/dados do titular preservando integridade referencial e obrigações legais de retenção.
 {% endif %}

@@ -664,6 +664,21 @@
   3. **Suíte Test-First (`tests/sincronizar-versao.test.mjs`) + Dogfooding `v4.38.0` (`D80`):** Testes cobrindo sincronização completa em pasta temporária, `--dry-run` (sem modificar disco), `--check` (verde e vermelho), rejeição de SemVer inválido, falha atômica sem gravação parcial e validação de que o script não vaza para `template/`.
 - **O que FICA DE FORA:** Geração automática de texto editorial no `CHANGELOG.md` ou em `00_INDICE_E_DECISOES.md`, execução automática de `git commit`/`git tag`/`git push` (preservando Artigo 11) ou distribuição do script dentro de `template/`.
 
+---
+
+### `[x] Concluído` — `fatia-53-pwa-opcional-sast-ci-e-audit-log-lgpd`
+- **Depende de:** `fatia-52-script-sincronizacao-semver-matriz`
+- **Objetivo de Valor:** Fechar as 3 lacunas reais de maturidade identificadas na auditoria de práticas, diretrizes e segurança da Governança v4: tornar *service worker* explicitamente opcional/sob demanda no PWA, instituir defesa SAST em duas camadas (sensor local zero-deps `sensor-sast-leve.mjs` com válvula formal + job Semgrep OWASP Top 10 no CI consumidor) e exigir Trilha de Auditoria (*Audit Log*) + direitos LGPD do titular (exportação/exclusão ou anonimização) de forma condicional em sistemas com dados pessoais, financeiros ou multi-tenant (`v4.39.0` / `D81`).
+- **Entidades/Contratos Tocados:** `template/scripts/lib/sensor-sast-leve.mjs` (novo módulo puro `<= 120` linhas úteis), `template/scripts/verificar-governanca.mjs`, `template/.github/workflows/ci.yml`, `template/.agents/rules/web-ui-pwa.md.jinja`, `template/.agents/skills/inicializar-stack/references/catalogo-stacks.md`, `template/constitution.md`, `template/.agents/rules/backend-seguranca-dados.md.jinja`, `template/.agents/skills/inicializar-stack/SKILL.md`, `template/.agents/skills/auditoria-seguranca/SKILL.md`, `docs/arquitetura.md` (§5), `lefthook.yml`, `.github/workflows/ci.yml`, `tests/pwa-sast-e-audit-log-lgpd.test.mjs` (novo), `00_INDICE_E_DECISOES.md` (`D81`), `CHANGELOG.md` e sincronia SemVer `v4.39.0` via `npm run versao -- 4.39.0`.
+- **O que ENTRA:**
+  1. **Service Worker Opcional/Sob Demanda (`web-ui-pwa.md.jinja` §2 + `catalogo-stacks.md`):** Preserva `manifest.json`, ícones adaptativos, `viewport`, `theme-color` e mobile-first `320px+` obrigatórios para web, mas torna *service worker* estritamente opcional/sob demanda (somente quando houver requisito real de modo offline ou push, evitando cache preso em SaaS/painéis internos).
+  2. **Defesa SAST em Duas Camadas (`sensor-sast-leve.mjs` + `verificar-governanca.mjs` + `template/.github/workflows/ci.yml`):**
+     - Módulo puro ESM zero-deps `template/scripts/lib/sensor-sast-leve.mjs` (`<= 120` linhas úteis) bloqueando `eval(`, `new Function(`, `dangerouslySetInnerHTML` e `v-html=` em código de produção (ignorando testes, `.d.ts` e `scripts/`), com válvula formal `governanca:sast-justificado: <motivo >= 15 chars>` reportada no Gate 2.
+     - Novo job paralelo `sast` no `template/.github/workflows/ci.yml` rodando Semgrep (`p/owasp-top-ten`, `--severity ERROR --error`) quando houver código-fonte real, compatível com repositórios privados gratuitos.
+  3. **Trilha de Auditoria (*Audit Log*) & LGPD do Titular (`constitution.md` Artigo 7.6 + `backend-seguranca-dados.md.jinja` + `inicializar-stack/SKILL.md` + `auditoria-seguranca/SKILL.md`):** Requisito proporcional para sistemas com dados pessoais, financeiros ou multi-tenant: registro de *audit log* em ações críticas/administrativas (`atorId`, `acao`, `recurso`, `timestamp`, `requestId` sem PII sensível em claro), fluxo de exportação/exclusão ou anonimização de dados do titular (LGPD), previsto nos Invariantes Globais do Gate 0 e verificado como controle `#28` em `/auditar-seguranca`.
+  4. **Suíte Test-First (`tests/pwa-sast-e-audit-log-lgpd.test.mjs`), `syntax-check`, Mapa Físico (`docs/arquitetura.md §5`) e Sincronia SemVer `v4.39.0` (`D81`) via `npm run versao`.**
+- **O que FICA DE FORA:** Bloqueio regex de concatenação SQL genérica no motor local (propenso a falsos positivos; delegado ao Semgrep SAST no CI), exigência de *audit log* em CLIs/jogos sem dados pessoais ou alteração de `template/scripts/lib/sensores-codigo.mjs` (preservando Catraca Anti-Monólito).
+
 
 
 

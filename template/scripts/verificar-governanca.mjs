@@ -50,6 +50,7 @@ import {
 } from './lib/sensores-indices.mjs';
 import { coletarAvisosMaturidade } from './lib/sensores-maturidade.mjs';
 import { verificarVazamentoEnvNoCommit } from './lib/varrer-segredos-env.mjs';
+import { verificarSastLeve } from './lib/sensor-sast-leve.mjs';
 
 export { contarLinhasUteisCodigo, ehArquivoIsentoDeTetoMonolito };
 
@@ -234,6 +235,10 @@ export function executarAuditoria(cwd = process.cwd()) {
   erros.push(...verificarVariaveisAmbiente(cwd, listaArquivos, modoCi).erros);
   erros.push(...verificarVazamentoEnvNoCommit(cwd, listaArquivos, modoCi));
   erros.push(...verificarSupressaoTipagem(cwd, listaArquivos, modoCi).erros);
+
+  const resSast = verificarSastLeve(cwd, listaArquivos, modoCi);
+  erros.push(...resSast.erros);
+  valvulas.push(...resSast.valvulas);
 
   if (arquivosProducao.length > 0) {
     const resMonolito = verificarSensorAntiMonolitoComCatraca(cwd, arquivosProducao, modoCi);

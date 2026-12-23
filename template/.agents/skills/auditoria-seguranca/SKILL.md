@@ -26,6 +26,7 @@ Quando o alvo for o projeto inteiro ou mais de 5 arquivos, o Agente Principal at
    - **CSRF** em mutações via cookie (#16), expiração curta/uso único de tokens de recuperação de senha (15–60 min) (#17) e **Upload Seguro** (MIME real via *magic bytes*, tamanho máximo, fora da raiz executável) (#18).
    - **Pagamentos e Webhooks:** confirmar que preços/descontos são sempre recalculados no servidor e webhooks validam assinatura criptográfica (HMAC) + chave de idempotência (#19).
    - **Anti-SSRF:** confirmar bloqueio de IPs privados/loopback/metadata (`127.0.0.1`, `169.254.169.254`) em `fetch` para URLs externas.
+   - **Trilha de Auditoria (*Audit Log*) e LGPD (#28):** em sistemas com dados pessoais, financeiros ou multi-tenant, confirmar registro de auditoria em ações críticas/administrativas (sem PII sensível em claro) e existência/previsão de fluxo LGPD de exclusão ou anonimização do titular.
 
 2. **Subagente 2 — Frente Frontend, Sessão, Tráfego e Linguagem Humana:**
    - Ocultação de chaves no frontend e proibição estrita de credenciais privadas em prefixos públicos (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, `REACT_APP_`, `PUBLIC_`) (#02, #10).

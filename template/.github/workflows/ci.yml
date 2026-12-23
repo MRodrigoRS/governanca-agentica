@@ -21,6 +21,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  sast:
+    name: Análise Estática de Segurança (Semgrep SAST)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Executar Semgrep OWASP Top 10 (quando houver código-fonte)
+        run: |
+          if find . -maxdepth 4 \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.py" -o -name "*.go" -o -name "*.rs" -o -name "*.cs" \) -not -path "./node_modules/*" -not -path "./scripts/*" -not -path "./.git/*" -print -quit | grep -q .; then
+            pip install uv
+            uvx semgrep scan --config p/owasp-top-ten --severity ERROR --error --quiet --exclude scripts --exclude tests
+          else
+            echo "[CI SAST] Nenhum arquivo de código-fonte de produção encontrado para varredura Semgrep."
+          fi
+
   governanca-e-specs:
     name: Validação de Governança e Specs
     runs-on: ubuntu-latest
