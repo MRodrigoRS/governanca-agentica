@@ -1,7 +1,14 @@
-# Changelog — Governança Agêntica (v4.38.0)
+# Changelog — Governança Agêntica (v4.38.1)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.38.1] - 2026-12-23
+
+### Alterado
+- **Separação explícita entre Selo do Estúdio (`RR Vector`) e Ícone Próprio do Programa (`Via 1.5`):** refinado [template/docs/identidade-visual.md](template/docs/identidade-visual.md) (§2.3 e §8) para deixar inequívoco que a logo `RR Vector` é restrita ao selo ultra-discreto de rodapé (nunca usada como cabeçalho, favicon ou ícone PWA do aplicativo), enquanto cada sistema nasce com nome e ícone próprios desenhados na mesma linguagem visual RR Vector (`#08080A`, `#F8FAFC`, `#FACC15`), coberto em [identidade-visual-rr-vector.test.mjs](tests/identidade-visual-rr-vector.test.mjs).
 
 ---
 

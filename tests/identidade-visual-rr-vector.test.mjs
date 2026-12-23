@@ -29,6 +29,7 @@ describe('Fatia 51: Documento Canônico de Identidade Visual RR Vector (v4.37.0 
     assert.ok(doc.includes('currentColor'), 'Deve incluir versão monocromática currentColor para selo discreto');
     assert.match(doc, /rodape-discreto/i, 'Deve definir modo rodape-discreto');
     assert.match(doc, /oculta-white-label/i, 'Deve definir modo oculta-white-label');
+    assert.match(doc, /Ícone Próprio do Programa/i, 'Deve separar explicitamente o selo RR Vector do ícone próprio de cada programa');
 
     // Paleta Preto Obsidiana + Amarelo Soberano + Light Mode
     assert.ok(doc.includes('#08080A'), 'Deve conter Preto Obsidiana #08080A');

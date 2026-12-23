@@ -38,10 +38,10 @@
 </svg>
 ```
 
-### 2.3. Regras de Posicionamento e *White-Label*
-- **Cabeçalho do App:** exibe sempre o nome/ícone do **aplicativo**, nunca a logo da RR Vector competindo por destaque.
+### 2.3. Separação Absoluta: Selo do Estúdio (`RR Vector`) ≠ Ícone Próprio do Programa
+- **Logo da Marca / Estúdio (`RR Vector`):** é exclusivamente o **selo de autoria** (o monograma `RR` acima). **Nunca** assume o papel de cabeçalho, nome, favicon ou ícone PWA do aplicativo.
 - **Selo Quase Escondido (Padrão `rodape-discreto`):** exibir apenas no rodapé extremo da sidebar ou do footer — símbolo monocromático (`22×12px`) + texto `RR Vector` (`11px`, `Plus Jakarta Sans`), **opacidade `0.42` em repouso** subindo para **`0.95` em `#FACC15` no hover**.
-- **Favicon & PWA:** quando o produto ainda não possuir ícone próprio, aplicar a versão bicolor centralizada em quadrado arredondado `#08080A` com borda `1px rgba(250, 204, 21, 0.35)` (`16px`, `32px`, `64px` e `192px`/`512px`).
+- **Ícone e Nome Próprio do Programa/Sistema (Obrigatório em Cada App):** todo sistema nasce com seu **próprio nome** e seu **próprio ícone/símbolo vetorial** no cabeçalho, tela de login, favicon (`16px`/`32px`) e ícone PWA (`64px`/`192px`/`512px`), representando o propósito daquele programa específico — **porém desenhado na mesma linguagem visual RR Vector** (geometria minimalista futurista, base `#08080A`, traços/acentos em `#F8FAFC` e Amarelo Soberano `#FACC15`, quadrado arredondado com borda `1px rgba(250, 204, 21, 0.35)`). Assim, cada app tem identidade própria e ao mesmo tempo é reconhecível como parte da família RR Vector.
 - **Projetos para Terceiros (`oculta-white-label`):** quando a Seção 8 declarar `assinatura_visivel: oculta-white-label`, omitir integralmente o selo da RR Vector na interface.
 
 ---
@@ -139,7 +139,8 @@
 
 ## 8. Variação Local Deste Produto (Preservada no Merge)
 
-- **Nome do Produto no Cabeçalho:** *(Preencher no Gate 0 — nunca usar "RR Vector" no lugar do nome do app)*
+- **Nome Próprio do Programa/Sistema:** *(Preencher no Gate 0 — exibido no cabeçalho, título da aba e PWA; nunca usar "RR Vector" no lugar do nome do app)*
+- **Ícone Próprio do Programa/Sistema:** *(Preencher na Fatia 01 com o caminho do SVG/ícone próprio do app desenhado na linguagem RR Vector — usado no cabeçalho, favicon e PWA, distinto da logo RR)*
 - **`assinatura_visivel`:** `rodape-discreto` *(opções: `rodape-discreto` | `oculta-white-label`)*
 - **`tema_padrao`:** `dark` *(opções: `dark` | `light`)*
 - **`acento_secundario_opcional`:** *(Opcional — ex.: `#22D3EE` para telemetria; manter `#FACC15` como dominante)*
