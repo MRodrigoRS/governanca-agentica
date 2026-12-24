@@ -128,4 +128,15 @@ describe('Fatia 53: Service Worker Opcional, SAST em Duas Camadas e Audit Log/LG
     const initSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'inicializar-stack', 'SKILL.md'), 'utf8');
     assert.match(initSkill, /hist[óo]rico consult[áa]vel|antes.*depois/i, 'inicializar-stack Gate 0 deve contemplar histórico consultável de alterações');
   });
+
+  test('7_painel_super_adm_separacao_plataforma_tenant_e_bootstrap_seguro', () => {
+    const backendRule = readFileSync(join(dirTemplate, '.agents', 'rules', 'backend-seguranca-dados.md.jinja'), 'utf8');
+    assert.match(backendRule, /## 11\..*Super ADM/i, 'backend-seguranca-dados deve conter seção §11 sobre Painel Geral Super ADM');
+    assert.match(backendRule, /SUPER_ADMIN/i, 'backend-seguranca-dados §11 deve separar explicitamente o papel SUPER_ADMIN do ADMIN de tenant');
+    assert.match(backendRule, /seed|CLI|env/i, 'backend-seguranca-dados §11 deve exigir bootstrap seguro via seed/CLI/env');
+    assert.match(backendRule, /impersonation/i, 'backend-seguranca-dados §11 deve impor banner visível e audit log em impersonation');
+
+    const initSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'inicializar-stack', 'SKILL.md'), 'utf8');
+    assert.match(initSkill, /SUPER_ADMIN|Painel Super ADM/i, 'inicializar-stack Gate 0 deve prever decisão de Painel Super ADM nos Invariantes Globais');
+  });
 });

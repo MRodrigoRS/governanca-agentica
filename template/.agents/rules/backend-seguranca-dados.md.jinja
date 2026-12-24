@@ -92,4 +92,12 @@ globs: "**/api/**, **/server/**, **/routes/**, **/controllers/**, **/*.prisma, *
   - **Redação Automática por Denylist Central:** aplicar uma única **denylist** central de chaves sensíveis (`/senha|password|hash|token|secret|chave|cartao|cvv/i` → `"[REDACTED]"`) no helper, garantindo zero vazamento de credenciais sem exigir sanitização manual por tabela.
   - **Consulta & Exibição Universal:** quando houver consulta na API/UI, exibir os **cabeçalhos gerais** (`Data/Hora`, `Autor`, `Operação`, `Entidade / ID`) e a tabela genérica crua/limpa **`Campo | Antes | Depois`** direto do JSON salvo (formatando valores vazios como `—`), garantindo que qualquer coluna futura apareça automaticamente no histórico.
 - **Direitos do Titular (LGPD):** prever no modelo de dados e nas rotas o fluxo de exportação e de exclusão ou anonimização da conta/dados do titular preservando integridade referencial e obrigações legais de retenção.
+
+---
+
+## 11. Painel Geral Super ADM (Plataforma vs. Tenant)
+- **Aplicabilidade Condicional (Decidida no Gate 0):** obrigatório prever desde a fundação em sistemas **multi-usuário ou SaaS/multi-tenant** (dispensável em utilitários pessoais, CLIs locais ou apps *single-user*).
+- **Separação Estrita de Papéis e Rotas:** manter o papel global `SUPER_ADMIN` (dono da plataforma, escopo cross-tenant) estritamente separado do papel `ADMIN` (administrador de uma organização/tenant), com namespace/rotas isoladas (`/admin` ou equivalente) e validação RBAC exclusiva no servidor.
+- **Bootstrap Seguro:** criar o primeiro `SUPER_ADMIN` exclusivamente via script de seed, CLI local ou variável de ambiente — nunca por formulário público de cadastro ou auto-promoção via API.
+- **Núcleo Mínimo & Suporte Seguro:** concentrar no painel a gestão de organizações/usuários (listar, ativar/suspender), a consulta filtrável à **Trilha de Auditoria global** (`Campo | Antes | Depois` da §10) e configurações/planos. Caso ofereça suporte assistido (*impersonation*), exibir **banner fixo visível** indicando sessão assistida e gravar cada ação no *audit log* preservando o `atorId` real do `SUPER_ADMIN`.
 {% endif %}

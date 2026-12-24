@@ -9,6 +9,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ### Alterado
 - **Trilha Genérica Consultável de Alterações Persistentes (Anti-*Audit-Rot*, `Via 1.5`):** refinada a §10 de [backend-seguranca-dados.md.jinja](template/.agents/rules/backend-seguranca-dados.md.jinja) e o Passo 2 de [inicializar-stack/SKILL.md](template/.agents/skills/inicializar-stack/SKILL.md) para padronizar captura centralizada na mesma transação ACID com diff estruturado `antes`/`depois`, **denylist** central de chaves sensíveis, índice `(entidade, entidadeId, criadoEm)` e exibição universal com cabeçalhos gerais (`Campo | Antes | Depois`) sem frases *hardcoded* por entidade, coberto em [pwa-sast-e-audit-log-lgpd.test.mjs](tests/pwa-sast-e-audit-log-lgpd.test.mjs).
+- **Painel Geral Super ADM (Plataforma vs. Tenant, `Via 1.5`):** adicionada a §11 em [backend-seguranca-dados.md.jinja](template/.agents/rules/backend-seguranca-dados.md.jinja) e o invariante condicional no Gate 0 em [inicializar-stack/SKILL.md](template/.agents/skills/inicializar-stack/SKILL.md) separando `SUPER_ADMIN` de `ADMIN` de tenant, exigindo bootstrap seguro via seed/CLI/env, consulta à trilha global e *impersonation* auditada com banner visível, coberto em [pwa-sast-e-audit-log-lgpd.test.mjs](tests/pwa-sast-e-audit-log-lgpd.test.mjs).
 
 ---
 
