@@ -10,7 +10,7 @@
 
 | Token / Categoria | Arquivo Fonte | Valores / Curvas Canônicas | Regra de Uso |
 |---|---|---|---|
-| *(Preencher na Fatia 01 / Onboarding)* | *(Preencher com caminho real entre crases, ex. tokens de cores/tipografia/easing)* | *(Valores e durações canônicas: 150ms, 250ms, 400ms)* | *(Restrições de uso para evitar valores arbitrários)* |
+| *(Preencher na Fatia 01 / Onboarding)* | *(Preencher com caminho real entre crases, ex. tokens de cores/tipografia/easing)* | *(Valores e durações canônicas: 150ms, 260ms, 480ms)* | *(Restrições de uso para evitar valores arbitrários)* |
 
 ---
 

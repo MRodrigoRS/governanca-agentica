@@ -108,9 +108,9 @@
 
 ---
 
-## 3. Status da Governança: Versão v4.39.4 Estável
+## 3. Status da Governança: Versão v4.39.5 Estável
 
-As decisões arquiteturais, metodológicas e de engenharia (`D1` a `D81`) consolidam a release estável **Governança v4.0.0** (com evoluções v4.1.x–v4.39.4):
+As decisões arquiteturais, metodológicas e de engenharia (`D1` a `D81`) consolidam a release estável **Governança v4.0.0** (com evoluções v4.1.x–v4.39.5):
 - **Distribuição e Atualização (D12 + D13 + D28 + D33 + D36 + D39 + D40):** `copier.yml` configurado com `gh:MRodrigoRS/governanca-agentica`, `_subdirectory: template`, `.copier-answers.yml.jinja`, pergunta `perfis_projeto` e `_skip_if_exists` protegendo arquivos do projeto (`README.md`, `.env.example`, `.gitignore`, `docs/arquitetura.md`, `docs/catalogo-reuso.md`, `openspec/roadmap.md`, `docs/particularidades.md`, `docs/aprendizados.md`).
 - **Padrão Universal Puro e Regras Modulares (D9 + D28 + D33 + D36 + D39 + D40):** `AGENTS.md` + `.agents/rules/` (`trigger: glob`/`model_decision`) + `.agents/skills/` + `.agents/hooks.json` + `.mcp.json.jinja` como fonte única agnóstica, sem proliferação de wrappers proprietários por IDE.
 - **Documentação de Mercado, Blindagem de Segredos e Reúso (D33 + D36):** `docs/arquitetura.md` (C4 Nível 1/2 + `erDiagram` + Glossário), `docs/catalogo-reuso.md` (Tokens e Primitivos de 1 linha), gatilho de atualização de schema, sensor determinístico `.env.example`, sensor anti-apodrecimento de catálogo e sensor anti-monólito com catraca.

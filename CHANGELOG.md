@@ -1,7 +1,15 @@
-# Changelog — Governança Agêntica (v4.39.4)
+# Changelog — Governança Agêntica (v4.39.5)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.39.5] - 2026-12-24
+
+### Alterado
+- **Telemetria leve de uso e custos por tenant no Painel Super ADM (`Via 1.5`):** adicionada orientação opcional na §11 de [backend-seguranca-dados.md.jinja](template/.agents/rules/backend-seguranca-dados.md.jinja) padronizando contagem por `organizacao_id`, soma de `tamanhoBytes` no upload/exclusão e tabela agregada por período (`UPSERT`) para recursos pagos (proibindo gravar 1 linha por requisição HTTP no banco relacional), coberto em [pwa-sast-e-audit-log-lgpd.test.mjs](tests/pwa-sast-e-audit-log-lgpd.test.mjs).
+- **Auditoria de escopo, `globs` e coerência documental (`Via 1.5`):** adicionada ponte de UI na §9 de [web-ui-pwa.md.jinja](template/.agents/rules/web-ui-pwa.md.jinja) para a tabela administrativa `Campo | Antes | Depois` (§10) e o banner fixo de sessão assistida (*impersonation*, §11); ampliados os `globs` de [backend-seguranca-dados.md.jinja](template/.agents/rules/backend-seguranca-dados.md.jinja) (`services/`, `repositories/`, `actions/`, `middlewares/`, `workers/`, `jobs/`); alinhados [constitution.md](template/constitution.md) (Gate 2 sem `/fatiar` automático), [AGENTS.md](template/AGENTS.md) e [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md) (`29 controles`, `/preferencia`, `decisoes-triagem.md`, `varrer-segredos.mjs`), [identidade-visual.md](template/docs/identidade-visual.md) (`Ouro Imperial`) e [catalogo-reuso.md](template/docs/catalogo-reuso.md) (`150ms, 260ms, 480ms`); adicionada §4 (Checklist Anti-Contradição) em [matriz-governanca.md](.agents/rules/matriz-governanca.md) e trava automatizada de paridade (comandos `/`, scripts nativos e contagem de controles) em [guia-skills-e-documentos.test.mjs](tests/guia-skills-e-documentos.test.mjs).
 
 ---
 

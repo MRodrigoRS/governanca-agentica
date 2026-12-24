@@ -8,8 +8,8 @@
 ## 1. Assinatura & Personalidade Visual (RR Vector)
 
 - **Marca de Estúdio / Autor:** **RR Vector**
-- **Direção Estética:** *Minimalista Futurista & Precision Craft* — superfícies escuras em camadas sutis (Preto Obsidiana), bordas *hairline* translúcidas, alta precisão tipográfica e **Amarelo Soberano** como cor dominante de ação, foco e telemetria ao vivo.
-- **Identidade Reconhecível sem Poluição:** Qualquer sistema da família **RR Vector** deve ser imediatamente reconhecível pelo contraste cirúrgico **Preto + Amarelo Soberano**, pela densidade compacta ergonômica e pela fluidez das microinterações — **nunca** por banners promocionais da marca.
+- **Direção Estética:** *Minimalista Futurista & Precision Craft* — superfícies escuras em camadas sutis (Preto Obsidiana), bordas *hairline* translúcidas, alta precisão tipográfica e **Ouro Imperial** como cor dominante de ação, foco e telemetria ao vivo.
+- **Identidade Reconhecível sem Poluição:** Qualquer sistema da família **RR Vector** deve ser imediatamente reconhecível pelo contraste cirúrgico **Preto + Ouro Imperial**, pela densidade compacta ergonômica e pela fluidez das microinterações — **nunca** por banners promocionais da marca.
 
 ---
 

@@ -29,3 +29,11 @@ description: "Regras específicas do repositório matriz governanca-agentica (Co
 - Alterações em cabeçalhos `governanca:inicio` ou templates versionados devem manter sincronia exata com a versão em `package.json`.
 - Sempre que adicionar novo documento em `template/docs/`, skill em `template/.agents/skills/` ou regra em `template/.agents/rules/`, atualize `template/AGENTS.md` e `template/README.md.jinja` para manter verde o teste de integridade referencial bidirecional em `tests/template-docs.test.mjs`.
 - Da mesma forma, toda alteração estrutural de pastas/arquivos principais desta matriz deve atualizar `docs/arquitetura.md` (§5 Mapa Físico de Módulos).
+
+---
+
+## 4. Checklist Anti-Contradição (Ao Criar ou Alterar Regras/Skills)
+- **Par Oposto:** regra de backend com efeito visual exige checar `web-ui-pwa.md.jinja` (e vice-versa); mudança de fluxo ou Gate em skill exige checar `template/constitution.md` e `template/AGENTS.md`.
+- **Revisão de `glob`:** confirme que os `globs` da regra realmente cobrem todas as pastas onde o agente aplicará o novo padrão.
+- **Fonte Única sem Eco:** evite duplicar números, contagens ou tokens mutáveis fora do documento dono; quando inevitável (ex.: comandos `/`, scripts nativos, contagem de controles), trave a paridade por teste em `tests/guia-skills-e-documentos.test.mjs`.
+- **Rede Extra:** após ciclos densos de evolução da matriz, execute `/auditar-governanca` para detectar contradições semânticas sutis.

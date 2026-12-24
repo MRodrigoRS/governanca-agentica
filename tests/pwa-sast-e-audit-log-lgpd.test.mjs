@@ -135,8 +135,38 @@ describe('Fatia 53: Service Worker Opcional, SAST em Duas Camadas e Audit Log/LG
     assert.match(backendRule, /SUPER_ADMIN/i, 'backend-seguranca-dados §11 deve separar explicitamente o papel SUPER_ADMIN do ADMIN de tenant');
     assert.match(backendRule, /seed|CLI|env/i, 'backend-seguranca-dados §11 deve exigir bootstrap seguro via seed/CLI/env');
     assert.match(backendRule, /impersonation/i, 'backend-seguranca-dados §11 deve impor banner visível e audit log em impersonation');
+    assert.match(backendRule, /tamanhoBytes/i, 'backend-seguranca-dados §11 deve orientar soma de tamanhoBytes no storage');
+    assert.match(backendRule, /agregad[ao]|UPSERT/i, 'backend-seguranca-dados §11 deve orientar tabela agregada por período em vez de 1 linha por request HTTP');
 
     const initSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'inicializar-stack', 'SKILL.md'), 'utf8');
     assert.match(initSkill, /SUPER_ADMIN|Painel Super ADM/i, 'inicializar-stack Gate 0 deve prever decisão de Painel Super ADM nos Invariantes Globais');
+  });
+
+  test('8_escopo_globs_ponte_ui_auditoria_e_coerencia_documental', () => {
+    const webRule = readFileSync(join(dirTemplate, '.agents', 'rules', 'web-ui-pwa.md.jinja'), 'utf8');
+    assert.match(webRule, /Campo\s*\|\s*Antes\s*\|\s*Depois/i, 'web-ui-pwa §9 deve prever exceção para tabela técnica Campo | Antes | Depois em telas administrativas de auditoria');
+    assert.match(webRule, /impersonation|sess[ãa]o assistida/i, 'web-ui-pwa §9 deve orientar banner fixo visível para sessão assistida (impersonation)');
+
+    const backendRule = readFileSync(join(dirTemplate, '.agents', 'rules', 'backend-seguranca-dados.md.jinja'), 'utf8');
+    for (const pasta of ['**/services/**', '**/repositories/**', '**/actions/**', '**/middlewares/**', '**/workers/**', '**/jobs/**']) {
+      assert.ok(backendRule.includes(pasta), `backend-seguranca-dados globs deve incluir ${pasta}`);
+    }
+
+    const constituicao = readFileSync(join(dirTemplate, 'constitution.md'), 'utf8');
+    assert.ok(!constituicao.includes('e puxada da próxima fatia'), 'constitution.md Gate 2 não deve mais exigir puxada automática da próxima fatia');
+
+    const templateAgents = readFileSync(join(dirTemplate, 'AGENTS.md'), 'utf8');
+    assert.ok(!templateAgents.includes('27+ controles'), 'template/AGENTS.md deve atualizar 27+ para 29 controles');
+    assert.ok(templateAgents.includes('29 controles'), 'template/AGENTS.md deve citar 29 controles');
+
+    const guia = readFileSync(join(dirTemplate, 'docs', 'guia-skills-e-documentos.md'), 'utf8');
+    assert.ok(!guia.includes('27+ controles'), 'guia-skills-e-documentos.md deve atualizar 27+ para 29 controles');
+    assert.ok(guia.includes('29 controles'), 'guia-skills-e-documentos.md deve citar 29 controles');
+    assert.ok(guia.includes('/preferencia'), 'guia-skills-e-documentos.md deve listar /preferencia na Cola Rápida');
+    assert.ok(guia.includes('decisoes-triagem.md'), 'guia-skills-e-documentos.md deve listar docs/relatorios/decisoes-triagem.md');
+    assert.ok(guia.includes('varrer-segredos.mjs'), 'guia-skills-e-documentos.md deve listar scripts/varrer-segredos.mjs');
+
+    const catalogo = readFileSync(join(dirTemplate, 'docs', 'catalogo-reuso.md'), 'utf8');
+    assert.ok(catalogo.includes('150ms, 260ms, 480ms'), 'catalogo-reuso.md deve alinhar durações canônicas 150ms, 260ms, 480ms');
   });
 });

@@ -187,4 +187,53 @@ describe('Fatia 26: Guia Vivo de Skills & Documentos com Trava Bidirecional (v4.
     assert.match(changelog, /\(v4\.(1[2-9]|[2-9]\d)\.\d+\)/, 'CHANGELOG.md deve ter cabeçalho (v4.12.0+)');
     assert.match(changelog, /## \[4\.12\.0\]/, 'CHANGELOG.md deve conter seção ## [4.12.0]');
   });
+
+  test('5_paridade_comandos_scripts_controles_e_checklist_anti_contradicao', () => {
+    const templateAgents = readFileSync(join(dirTemplate, 'AGENTS.md'), 'utf8');
+    const guia = readFileSync(caminhoGuia, 'utf8');
+    const secaoColaRapida = guia.split('## 1. Cola Rápida')[1]?.split('## 2.')[0] || '';
+
+    // A) Todo comando / na tabela de template/AGENTS.md deve existir na Cola Rápida do guia
+    const blocoTabela = templateAgents.split('### Comandos de Atalho Rápidos')[1]?.split('<!-- governanca:fim -->')[0] || '';
+    const comandosAgents = [...blocoTabela.matchAll(/`(\/[a-z0-9-]+)`/g)].map((m) => m[1]);
+    assert.ok(comandosAgents.length >= 20, `Esperado >= 20 comandos em template/AGENTS.md, obtido ${comandosAgents.length}`);
+    for (const cmd of comandosAgents) {
+      assert.ok(
+        secaoColaRapida.includes(`\`${cmd}\``),
+        `Comando '${cmd}' existe em template/AGENTS.md mas faltou na Cola Rápida de template/docs/guia-skills-e-documentos.md`
+      );
+    }
+
+    // B) Todo script nativo .mjs listado em template/AGENTS.md deve constar no guia
+    const linhaScripts = templateAgents.split('\n').find((l) => l.includes('Scripts nativos isentos:')) || '';
+    const scriptsNativos = [...linhaScripts.matchAll(/`([a-z0-9-]+\.mjs)`/g)].map((m) => m[1]);
+    assert.ok(scriptsNativos.length >= 5, `Esperado >= 5 scripts nativos em template/AGENTS.md, obtido ${scriptsNativos.length}`);
+    for (const script of scriptsNativos) {
+      assert.ok(
+        guia.includes(`scripts/${script}`),
+        `Script nativo 'scripts/${script}' listado em template/AGENTS.md mas ausente em template/docs/guia-skills-e-documentos.md`
+      );
+    }
+
+    // C) Contagem de controles AppSec sincronizada entre auditoria-seguranca/SKILL.md, AGENTS.md e guia
+    const secSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'auditoria-seguranca', 'SKILL.md'), 'utf8');
+    const numerosControles = [...secSkill.matchAll(/#\s*(\d+)\b/g)].map((m) => Number(m[1]));
+    const maiorControle = Math.max(...numerosControles);
+    assert.ok(maiorControle >= 29, `Esperado >= 29 controles em auditoria-seguranca/SKILL.md, obtido ${maiorControle}`);
+    assert.ok(
+      templateAgents.includes(`${maiorControle} controles`),
+      `template/AGENTS.md deve refletir exatamente '${maiorControle} controles' (fonte: auditoria-seguranca/SKILL.md)`
+    );
+    assert.ok(
+      guia.includes(`${maiorControle} controles`),
+      `template/docs/guia-skills-e-documentos.md deve refletir exatamente '${maiorControle} controles' (fonte: auditoria-seguranca/SKILL.md)`
+    );
+
+    // D) Checklist Anti-Contradição ativo na regra da matriz (.agents/rules/matriz-governanca.md)
+    const regraMatriz = readFileSync(join(raiz, '.agents', 'rules', 'matriz-governanca.md'), 'utf8');
+    assert.match(regraMatriz, /## 4\..*Anti-Contradi[çc][ãa]o/i, 'matriz-governanca.md deve conter §4 Checklist Anti-Contradição');
+    assert.match(regraMatriz, /par oposto/i, 'matriz-governanca.md §4 deve exigir checagem do par oposto (ex.: Backend ↔ UI, Skill ↔ Constituição)');
+    assert.match(regraMatriz, /glob/i, 'matriz-governanca.md §4 deve exigir revisão de globs ao alterar regras');
+    assert.match(regraMatriz, /Fonte Única sem Eco/i, 'matriz-governanca.md §4 deve proibir duplicar números/tokens mutáveis sem trava');
+  });
 });

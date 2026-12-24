@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.39.4 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.39.5 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Regra Suprema:** Obedeça integralmente a @[constitution.md](constitution.md) (Faixas 1, 2 e 3, 100% ativas desde o 1º commit). Enforcement determinístico via `.agents/hooks.json`, `Lefthook + Gitleaks + verificar-governanca.mjs` e CI.
@@ -14,7 +14,7 @@
 | Arquivos / Intenção | Módulo de Regras | Foco Principal |
 |---|---|---|
 | **UI, Rotas, CSS, PWA** (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.html`, `.css`, `manifest.json`) | `.agents/rules/web-ui-pwa.md` | Mobile-first 320px+, 4 estados, Toasts, Modais `Escape`, zero `location.reload`, linguagem humana, fonte única de contratos. |
-| **APIs, Banco, Filas** (`api/`, `server/`, `routes/`, `.prisma`, `.sql`, `seed*`, `.py`, `.go`, `.gs`) | `.agents/rules/backend-seguranca-dados.md` | Anti-F12/IDOR, borda, ACID, *expand-and-contract*, seeds idempotentes, `/health` sem PII, CSP/HSTS, rate limit. |
+| **APIs, Serviços, Banco, Filas** (`api/`, `server/`, `services/`, `actions/`, `.prisma`, `.sql`, `seed*`, `.py`, `.go`, `.gs`) | `.agents/rules/backend-seguranca-dados.md` | Anti-F12/IDOR, borda, ACID, *expand-and-contract*, seeds, `/health`, Audit Log/LGPD, Super ADM, CSP/HSTS, rate limit. |
 | **Jogos, Cenas, Shaders** (`.gd`, `.tscn`, `project.godot`, `.wgsl`, `.glsl`) | `.agents/rules/jogos-engines.md` | Lógica pura desacoplada, testes headless < 50ms, viewport fluido. |
 | **Linear MCP** (issues, status, diário) | `.agents/rules/linear-mcp.md` | Handshake `whoami`, Tríade de Âncora, zero fallback, consentimento humano. |
 
@@ -48,7 +48,7 @@
 | `/preparar-prompt-ui` / `/prompt-stitch` | `preparar-prompt-ui` | Gera `.agents/prompts-ui/<slug>.txt` para redesign |
 | `/auditar-produto` | `auditoria-produto` | Diagnóstico de produto, mercado e fluxos |
 | `/auditar-ux` | `auditoria-ux-analytics` | Analytics LGPD/CSP e auditoria UX real |
-| `/auditar-seguranca` | `auditoria-seguranca` | Auditoria AppSec (27+ controles) e copy UI |
+| `/auditar-seguranca` | `auditoria-seguranca` | Auditoria AppSec (29 controles) e copy UI |
 | `/grill-me` | `grill-me` / `grilling` | Interrogatório estruturado em rodadas |
 | `/refinar` | `refinar-ideia` | Nova ideia: congela código, poda e encaixa |
 | `/explorar` / `/evoluir` | `explorar-produto` | Conselho Evolutivo de 3 Subagentes (*read-only*) |

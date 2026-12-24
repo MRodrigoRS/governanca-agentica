@@ -1,6 +1,6 @@
 {% if 'api-backend' in perfis_projeto or 'web-ui' in perfis_projeto %}---
 trigger: glob
-globs: "**/api/**, **/server/**, **/routes/**, **/controllers/**, **/*.prisma, **/schema*.ts, **/migrations/**, **/*.sql, **/seed*, **/seeds/**, **/schemas/**, **/*.py, **/*.go, **/*.gs"
+globs: "**/api/**, **/server/**, **/routes/**, **/controllers/**, **/services/**, **/repositories/**, **/actions/**, **/middlewares/**, **/workers/**, **/jobs/**, **/*.prisma, **/schema*.ts, **/migrations/**, **/*.sql, **/seed*, **/seeds/**, **/schemas/**, **/*.py, **/*.go, **/*.gs"
 ---
 
 # Regras de Backend, Segurança e Persistência de Dados
@@ -100,4 +100,5 @@ globs: "**/api/**, **/server/**, **/routes/**, **/controllers/**, **/*.prisma, *
 - **Separação Estrita de Papéis e Rotas:** manter o papel global `SUPER_ADMIN` (dono da plataforma, escopo cross-tenant) estritamente separado do papel `ADMIN` (administrador de uma organização/tenant), com namespace/rotas isoladas (`/admin` ou equivalente) e validação RBAC exclusiva no servidor.
 - **Bootstrap Seguro:** criar o primeiro `SUPER_ADMIN` exclusivamente via script de seed, CLI local ou variável de ambiente — nunca por formulário público de cadastro ou auto-promoção via API.
 - **Núcleo Mínimo & Suporte Seguro:** concentrar no painel a gestão de organizações/usuários (listar, ativar/suspender), a consulta filtrável à **Trilha de Auditoria global** (`Campo | Antes | Depois` da §10) e configurações/planos. Caso ofereça suporte assistido (*impersonation*), exibir **banner fixo visível** indicando sessão assistida e gravar cada ação no *audit log* preservando o `atorId` real do `SUPER_ADMIN`.
+- **Telemetria de Uso & Custos por Tenant (Opcional para SaaS com Planos/Cotas):** medir apenas o que importa sem onerar o banco — contagem de registros de negócio por `organizacao_id`, soma de `tamanhoBytes` gravada no upload/exclusão de arquivos e tabela agregada por período (`consumo_mensal_tenant` via `UPSERT`) para recursos pagos (tokens de IA, e-mails, APIs externas); **nunca** gravar 1 linha por requisição HTTP no banco relacional nem executar cálculos pesados de tamanho de linha em tempo real na tela (usar Redis/proxy para requests ou job agendado para rankings).
 {% endif %}

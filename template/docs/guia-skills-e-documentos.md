@@ -28,6 +28,7 @@
 | Auditar segurança AppSec e linguagem humana da interface | `/auditar-seguranca` | `auditoria-seguranca` |
 | Fazer auditoria forense cega de uma entrega antes do Gate 2 | `/revisar` | `revisar-fatia` |
 | Registrar bug difícil superado para a IA não repetir o erro | `/aprendizado` | `docs/aprendizados.md` |
+| Registrar ou entrevistar preferências do mantenedor (≤ 50 linhas) | `/preferencia` | `docs/preferencias.md` |
 | Trazer melhorias da Governança matriz para este projeto | `/atualizar-governanca` | `atualizar-governanca` |
 
 ---
@@ -92,7 +93,7 @@ flowchart LR
 | `preparar-prompt-ui` (`/preparar-prompt-ui`, `/prompt-stitch`) | Localiza arquivos da tela, redige orientações precisas e empacota o código literal em `.agents/prompts-ui/` com 0 tokens no chat. | Ao querer redesenhar uma tela no Google Stitch e propagar o estilo pelo sistema em branch isolada. | Quando a tela ainda não existe em código. | Arquivos da rota, componentes e `docs/catalogo-reuso.md`. | Pacote pronto em `.agents/prompts-ui/<slug>.txt` (via `scripts/gerar-prompt-ui.mjs`). |
 | `auditoria-produto` (`/auditar-produto`) | Painel de 4 papéis *read-only* cruza telas, schemas e concorrentes (Tier 1/2, navegação, fluxos, 3 eixos de dados ociosos). | Para descobrir o que falta no produto, menus mal posicionados e métricas desperdiçadas. | Para consertar botão quebrado ou CSS (use `/vistoria-ui`). | Dossiê de `docs/relatorios/vistoria-ui/`, schemas/models e pesquisa web viva. | 6 relatórios em `docs/relatorios/auditoria-produto/<AAAA-MM-DD>/` roteados para radar/roadmap. |
 | `auditoria-ux-analytics` (`/auditar-ux`) | Configura PostHog ou Clarity sob demanda (LGPD/CSP) e analisa funis/heatmaps reais com código congelado. | Quando precisar medir comportamento real ou instrumentar o plano de eventos. | No Gate 0 sem pedido explícito (evita bloat e rastreamento prematuro). | Plano de eventos, código de tracking, métricas PostHog/Clarity. | Relatório em `docs/relatorios/auditoria-ux/<AAAA-MM-DD>/00-resumo-executivo.md` e integração LGPD/CSP. |
-| `auditoria-seguranca` (`/auditar-seguranca`) | Audita 27+ controles AppSec (Auth, IDOR, XSS, CSRF, segredos, logs, CVEs) e linguagem humana na UI. | Antes de deploy/produção ou após mexer em auth, pagamentos, uploads e APIs. | Para ajustes visuais puros sem lógica ou dados. | Rotas, middlewares, `.env.example`, schemas, configs e textos de UI. | Relatório em `docs/relatorios/auditoria-seguranca/<AAAA-MM-DD>/00-resumo-executivo.md` e correções roteadas por severidade. |
+| `auditoria-seguranca` (`/auditar-seguranca`) | Audita 29 controles AppSec (Auth, IDOR, XSS, CSRF, segredos, logs, CVEs, resiliência) e linguagem humana na UI. | Antes de deploy/produção ou após mexer em auth, pagamentos, uploads e APIs. | Para ajustes visuais puros sem lógica ou dados. | Rotas, middlewares, `.env.example`, schemas, configs e textos de UI. | Relatório em `docs/relatorios/auditoria-seguranca/<AAAA-MM-DD>/00-resumo-executivo.md` e correções roteadas por severidade. |
 
 ### Fase E — Manutenção do Protocolo
 
@@ -141,7 +142,7 @@ flowchart LR
 | Caminho | Para que serve | Quem atualiza | Quando você lê | Vai pro Git? |
 |---|---|---|---|---|
 | `docs/guia-skills-e-documentos.md` | Este guia de referência humana cobrindo comandos, skills, regras e documentos. | Governança (`copier update` automático) | Sempre que tiver dúvida de qual comando ou arquivo usar. | Sim |
-| `docs/identidade-visual.md` | Assinatura visual oficial **RR Vector** (logo SVG imutável, paleta Preto Obsidiana + Amarelo Soberano, tipografia, coreografia de animações e flag `white-label` na §8). | Governança (`copier update` automático) + projeto na §8 | No Gate 0, Gate 1 de UI, `/vistoria-ui` e `/preparar-prompt-ui`. | Sim |
+| `docs/identidade-visual.md` | Assinatura visual oficial **RR Vector** (logo SVG imutável, paleta Preto Obsidiana + Ouro Imperial, tipografia, coreografia de animações e flag `white-label` na §8). | Governança (`copier update` automático) + projeto na §8 | No Gate 0, Gate 1 de UI, `/vistoria-ui` e `/preparar-prompt-ui`. | Sim |
 | `docs/arquitetura.md` | Diagramas C4, `erDiagram`, Glossário e **§5 Mapa Físico de Módulos**. | Gate 0, `/mapear-projeto` e mudanças estruturais/banco | Ao entender a arquitetura ou revisar módulos. | Sim |
 | `docs/catalogo-reuso.md` | Inventário de tokens visuais/movimento e componentes reutilizáveis (anti-duplicação). | Agente após Fatia 01 / `/auditar-reuso` | Ao revisar uniformidade de UI e utilitários. | Sim |
 | `docs/particularidades.md` | Portas locais, limites de provedores/planos, webhooks e regras de domínio não-óbvias. | Humano + agente ao descobrir restrições reais | Ao configurar ambiente ou revisar integrações externas. | Sim |
@@ -164,6 +165,7 @@ flowchart LR
 | `docs/relatorios/auditoria-produto/` | Diagnóstico de mercado, navegação `De → Para → Por quê`, fluxos e dados ociosos. | `/auditar-produto` | Para decidir próximas fatias (pasta `prints/` fica no `.gitignore`). | Opcional (prints não) |
 | `docs/relatorios/auditoria-seguranca/` | Parecer consolidado (`00-resumo-executivo.md`) com vulnerabilidades AppSec e linguagem humana. | `/auditar-seguranca` | Para priorizar correções ou ingerir via `/planejar-auditoria`. | Opcional |
 | `docs/relatorios/auditoria-ux/` | Diagnóstico quantitativo de fricção UX/analytics (`00-resumo-executivo.md`) sob LGPD/CSP. | `/auditar-ux` | Para priorizar melhorias de UX ou ingerir via `/planejar-auditoria`. | Opcional |
+| `docs/relatorios/decisoes-triagem.md` | Memória persistente de achados aceitos/descartados ou falsos positivos já julgados nas auditorias. | `/planejar-auditoria` (lido pelas 4 skills de auditoria) | Ao revisar por que um achado foi descartado em auditorias anteriores. | Opcional |
 | `docs/relatorios/entregas/<fatia>/prints/` | Screenshots locais da tela e de cada modal/drawer alterado em `1280px+` e `320px`. | Agente no Gate 2 (`web-ui`) | Como prova visual local da entrega (pasta `prints/` fica no `.gitignore`). | Não |
 | `.agents/handoff.md` | Continuidade efêmera de sessão quando não há delta ativo em `openspec/changes/`. | Agente / `PreCompact` / `/debug` (limpo no Gate 2) | Raramente; lido automaticamente via `/retomar`. | Não (`.gitignore`) |
 | `.agents/prompts-ui/` | Pacotes prontos (`<slug>.txt` ou `NN-slug.txt`) com orientação + código literal para Google Stitch. | `/preparar-prompt-ui` e `/vistoria-ui` (via `scripts/gerar-prompt-ui.mjs`) | Para abrir, copiar (`Ctrl+A` → `Ctrl+C`) e colar no Stitch sem gastar tokens no chat. | Não (`.gitignore`) |
@@ -171,6 +173,6 @@ flowchart LR
 | `entrega-fatia-XX.md` | Artefato da conversa apresentado no **Gate 2** com evidências, roteiro humano e válvulas. | Agente no Gate 2 | Para testar na prática e autorizar o commit final. | Não (artefato de chat) |
 | `exploracao-produto-AAAA-MM-DD.md` | Síntese em 4 quadrantes gerada ao final de uma sessão divergente. | `/explorar` (`/evoluir`) | Para escolher ideias que vão ao radar ou ao `/fatiar`. | Não (artefato de chat) |
 | `scripts/verificar-governanca.mjs` / `scripts/validar-commit-msg.mjs` / `scripts/hook-agente.mjs` | Motor determinístico central (auditoria de código/OpenSpec/cerimônia, `commit-msg` PT-BR e hooks do agente). | Governança (`copier update`) | Acionados automaticamente pelo Lefthook, CI e hooks do agente. | Sim |
-| `scripts/painel-projeto.mjs` / `abrir-painel.bat` / `scripts/gerar-prompt-ui.mjs` | Painel web local de métricas Git/tokens e gerador zero-tokens de prompts UI. | Governança (`copier update`) | Sob demanda via CLI ou dois cliques em `abrir-painel.bat`. | Sim |
+| `scripts/painel-projeto.mjs` / `abrir-painel.bat` / `scripts/gerar-prompt-ui.mjs` / `scripts/varrer-segredos.mjs` | Painel web local de métricas Git/tokens, gerador zero-tokens de prompts UI e varredura preventiva de vazamentos de `.env`. | Governança (`copier update`) | Sob demanda via CLI ou dois cliques em `abrir-painel.bat`. | Sim |
 | `abrir-sistema.bat` (e `.sh` se multi-OS) | Lançador idempotente por 2 cliques do próprio aplicativo (`.env`, Docker/banco, deps, migrations + seed, app e navegador). | Agente na fundação/Brownfield e mantido no Gate 2 | Sempre que for testar o sistema localmente com dois cliques. | Sim |
 

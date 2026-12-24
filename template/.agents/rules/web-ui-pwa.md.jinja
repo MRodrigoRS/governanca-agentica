@@ -79,6 +79,7 @@ Toda rota ou componente que carrega dados de forma assíncrona DEVE implementar 
   - Conceitos ou nomes de banco de dados (`registro`, `entidade`, `tabela`, `coluna`, `constraint`, `foreign key`, `UUID`, `usuario_id`);
   - Enums crus em `SNAKE_CASE` (ex.: exibir `"Aguardando pagamento"` em vez de `"AGUARDANDO_PAGAMENTO"`);
   - Códigos HTTP ou exceções brutas (`Erro 500`, `422`, `PrismaClientKnownRequestError`, `error.message`).
+- **Exceção Administrativa (Trilha de Auditoria & Sessão Assistida):** Em telas administrativas/Super ADM de **Trilha de Auditoria** (`.agents/rules/backend-seguranca-dados.md` §10), é **permitido e recomendado** exibir os cabeçalhos gerais (`Data/Hora`, `Autor`, `Operação`, `Entidade / ID`) e a tabela técnica genérica **`Campo | Antes | Depois`** (formatando vazios como `—`) direto do diff salvo — evitando frases *hardcoded* que envelhecem. Quando houver suporte assistido (*impersonation*, §11), exibir **banner fixo visível** no topo indicando a sessão assistida com botão claro para encerrar.
 - **Defesa contra XSS e Segredos no Bundle:** Proibido usar `dangerouslySetInnerHTML`, `v-html` ou `innerHTML` sem sanitização rigorosa; proibido referenciar segredos privados em variáveis com prefixos públicos (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`).
 
 ---

@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.39.4 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.39.5 — não edite este bloco; alterações no repositório da governança -->
 # Constituição do Projeto — Governança
 
 > **Papel:** Lei Suprema do repositório (agentes de IA e humanos).
@@ -72,7 +72,7 @@
 6. **Gates Humanos Obrigatórios:**
    - **Gate 0:** aprovação de escopo, stack/VPS/MCPs (pesquisa viva) e `openspec/roadmap.md`.
    - **Gate 1:** aprovação do plano (`plano-fatia-XX.md` com `RequestFeedback: true` e chat ≤ 20 linhas, ou resumo ≤ 20 linhas em CLI) antes de codificar.
-   - **Gate 2:** aprovação da entrega (`entrega-fatia-XX.md`, chat ≤ 20 linhas) com Roteiro Prático, evidências vermelho/verde, **Prova de Runtime Pré-Gate 2**, destaque explícito de válvulas de escape ativas (`governanca:mock-banco-justificado`, `governanca:arquivo-extenso-justificado`), registro em `docs/relatorios/feedback-governanca/` apenas se a governança causou atrito, diff limpo e `CHANGELOG.md`; após aprovação, fechamento atômico (`matriz-requisitos.md` → `docs/entregas/fatia-XX-<slug>.md` → `openspec/roadmap.md` → `openspec archive` → `git commit`) e puxada da próxima fatia. Auditoria cega (`inspetor-forense`) é opcional via `/revisar`.
+   - **Gate 2:** aprovação da entrega (`entrega-fatia-XX.md`, chat ≤ 20 linhas) com Roteiro Prático, evidências vermelho/verde, **Prova de Runtime Pré-Gate 2**, destaque explícito de válvulas de escape ativas (`governanca:mock-banco-justificado`, `governanca:arquivo-extenso-justificado`), registro em `docs/relatorios/feedback-governanca/` apenas se a governança causou atrito, diff limpo e `CHANGELOG.md`; após aprovação, fechamento atômico (`matriz-requisitos.md` → `docs/entregas/fatia-XX-<slug>.md` → `openspec/roadmap.md` → `openspec archive` → `git commit`) e oferta opcional de `/fatiar` (sem disparo automático). Auditoria cega (`inspetor-forense`) é opcional via `/revisar`.
 
 ## Artigo 9 — [Faixa 3 — Processo] Circuit Breaker de 3 Tentativas e Depuração Sistemática (`/debug`)
 1. **Na 2ª falha consecutiva:** congelar edições especulativas e acionar `.agents/skills/depuracao-sistematica/SKILL.md` (`/debug`) para provar a causa raiz antes da 3ª tentativa.
