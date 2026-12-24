@@ -48,7 +48,7 @@ docs/relatorios/vistoria-ui/AAAA-MM-DD/
 ## 4. Fluxo em 3 Fases (Coleta Única + Painel de 3 Papéis)
 
 ### Fase 1 — Inventário de Rotas (`01-mapa-de-rotas.md`)
-- Um subagente `research` (*read-only*, ou leitura direta em CLIs) mapeia rotas no código-fonte, abas internas, modais globais e perfis de acesso, cruzando com os menus visíveis no navegador.
+- Um subagente `research` (*read-only*, ou leitura direta em CLIs) mapeia rotas no código-fonte, abas internas, modais globais, perfis de acesso e consulta `docs/relatorios/decisoes-triagem.md` (se existir, para não repetir falsos positivos já julgados), cruzando com os menus visíveis no navegador.
 - Gera `01-mapa-de-rotas.md` com checklist `[ ]` numerado (`01-login`, `02-dashboard`, etc.) e aguarda confirmação rápida de URL base e perfil inicial caso não tenham sido informados.
 
 ### Fase 2 — Vistoria Página a Página (Coleta Única → Painel Paralelo → Checkpoint)

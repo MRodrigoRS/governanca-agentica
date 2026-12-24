@@ -44,7 +44,7 @@ Antes de ativar qualquer script em `<head>` ou SDK no front-end:
 
 ## 4. Fluxo de Auditoria de UX (Dados Reais × Código-Fonte)
 
-1. **Coletar sinais de fricção:** consulte via MCP/API do PostHog ou peça ao humano os dados/exportações do Clarity focando em:
+1. **Coletar sinais de fricção:** consulte `docs/relatorios/decisoes-triagem.md` (se existir, para não repetir descartes já julgados) e colete via MCP/API do PostHog ou exportações do Clarity focando em:
    - *Rage clicks* (cliques repetidos sem resposta);
    - *Dead clicks* (cliques em elementos não interativos que parecem clicáveis);
    - Queda acentuada (*drop-off*) em etapas de formulário ou checkout;

@@ -14,6 +14,7 @@
 3. **Regras de Negócio, Segurança (AppSec) e Classificação (`style`/`refactor`):**
    - Validações reais implementadas no código.
    - Conformidade AppSec (`.agents/rules/backend-seguranca-dados.md`): filtro `usuarioId`/`tenantId` (**IDOR / BOLA**), RBAC server-side, **Anti-Mass Assignment** com *allowlist* (sem repassar `req.body` cru ao ORM), recálculo de preços/assinatura HMAC + idempotência em webhooks, `Argon2id`/`bcrypt`, cookies `HttpOnly`/`Secure`/`SameSite`, *magic bytes* em uploads, zero SQL raw interpolado, XSS (`dangerouslySetInnerHTML`/`v-html`/`innerHTML`), SSRF (`127.0.0.1`/`169.254.169.254`) ou segredo em `NEXT_PUBLIC_`/`VITE_`/`EXPO_PUBLIC_`.
+   - **Resiliência & Performance de Borda:** ausência de queries **N+1** em loops, paginação/limite obrigatório em endpoints de listagem, `timeout` explícito em chamadas `fetch`/HTTP externas e índices em FKs/filtros críticos.
    - Se `style`: zero alteração em handlers, branches condicionais ou lógica funcional. Se `refactor`: preserva contratos públicos e comportamento observável.
 4. **Tratamento de Erros, Exceções e Observabilidade:**
    - Códigos HTTP/mensagens retornados; ausência de `catch` vazio, stack traces ou erros brutos do ORM (`Unique constraint`) vazando ao cliente.

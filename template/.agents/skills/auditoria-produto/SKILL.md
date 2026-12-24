@@ -26,14 +26,14 @@ Leia `openspec/project.md` e `docs/conhecimento/` (se existir) e pergunte ao hum
 
 ### Fase 1 — Coleta Única de Dossiê
 1. **Telas e Menus:** reaproveite o dossiê mais recente em `docs/relatorios/vistoria-ui/` (mapa de rotas e prints). Se não houver vistoria prévia, execute apenas uma **navegação leve** para mapear rotas, menus e fluxos, salvando eventuais capturas em `prints/` (ignorado no `.gitignore`).
-2. **Modelo de Dados e Contexto:** leia schemas/models físicos (`prisma/schema.prisma`, migrações, `schemas/`, models ORM, rotas/queries principais) e `openspec/radar-oportunidades.md`.
+2. **Modelo de Dados e Contexto:** leia schemas/models físicos (`prisma/schema.prisma`, migrações, `schemas/`, models ORM, rotas/queries principais), `openspec/radar-oportunidades.md` e `docs/relatorios/decisoes-triagem.md` (se existir, para não repetir falsos positivos ou descartes já julgados).
 
 ### Fase 2 — Painel Paralelo de 4 Papéis Especialistas (`read-only`)
 Submeta o mesmo dossiê em paralelo aos 4 papéis abaixo (em CLIs sem subagentes, execute em **fallback sequencial** com as 4 lentes):
 
 | Papel (`read-only`) | Foco Exclusivo & Regras | Saída em Disco |
 |---|---|---|
-| **1. Estrategista de Mercado & Benchmark** | Pesquisa web viva dos 2–5 concorrentes separados em **Tier 1 (diretos)** vs. **Tier 2 (adjacentes)**; matriz de lacunas, **espaços vazios de mercado (*white space*)**, diferenciais defensáveis e monetização/retenção calibrados à maturidade da Fase 0 (URLs obrigatórias). | `02-benchmark-mercado.md` |
+| **1. Estrategista de Mercado & Benchmark** | Pesquisa web viva dos 2–5 concorrentes separados em **Tier 1 (diretos)** vs. **Tier 2 (adjacentes)** (se o subagente read-only rodar sem acesso à rede, o agente principal realiza as buscas na Fase 1 e injeta as URLs no dossiê); matriz de lacunas, **espaços vazios de mercado (*white space*)**, diferenciais defensáveis e monetização/retenção calibrados à maturidade da Fase 0 (URLs obrigatórias). | `02-benchmark-mercado.md` |
 | **2. Arquiteto de Informação & Navegação** | Árvore atual vs. proposta em **Mermaid**; tabela obrigatória **`De → Para → Por quê`**; separação **Operacional vs. Configuracional vs. Analítico**; cliques redundantes; **clareza de Dia 1** (*Aha! Moment*) e adequação **mobile**. | `01-mapa-de-navegacao.md` |
 | **3. Analista de Fluxos & Relatórios** | Jornadas incompletas (criar sem acompanhar/histórico/exportar), telas sem próximo passo claro, relatórios operacionais/gerenciais ausentes e automações de fechamento de ciclo. | `03-fluxos-e-relatorios.md` |
 | **4. Analista de Dados & Instrumentação** | **Inventário de Dados em 3 Eixos** (abaixo) + **Plano de Eventos** sob a regra **"Medir para Decidir, não por Vaidade"** (cada evento declara qual decisão de negócio destrava, cortando métricas de vaidade), respeitando LGPD e pronto para `/auditar-ux`. | `04-inventario-de-dados.md` e `05-plano-de-eventos.md` |

@@ -1,12 +1,12 @@
 ---
 name: auditoria-seguranca
-description: Use quando o humano invocar /auditar-seguranca para auditoria AppSec (27+ controles) e linguagem humana na UI com 3 subagentes read-only e relatório persistente em docs/relatorios/auditoria-seguranca/. Não use para editar código diretamente durante a auditoria, vistoria visual no navegador (/vistoria-ui) nem depuração de bug específico (/debug).
+description: Use quando o humano invocar /auditar-seguranca para auditoria AppSec (29 controles, incluindo resiliência de borda) e linguagem humana na UI com 3 subagentes read-only e relatório persistente em docs/relatorios/auditoria-seguranca/. Não use para editar código diretamente durante a auditoria, vistoria visual no navegador (/vistoria-ui) nem depuração de bug específico (/debug).
 disable-model-invocation: true
 ---
 
 # Skill: Auditoria de Segurança de Aplicações (`auditoria-seguranca`)
 
-Esta skill conduz auditorias **completas** (projetos maduros, legados/Brownfield ou pré-deploy) ou **sob medida** (módulo ou rota específica) acionáveis via `/auditar-seguranca`, somando os 27+ controles de AppSec e a regra de **Linguagem Humana na UI** ao fluxo oficial da Governança v4.
+Esta skill conduz auditorias **completas** (projetos maduros, legados/Brownfield ou pré-deploy) ou **sob medida** (módulo ou rota específica) acionáveis via `/auditar-seguranca`, somando os 29 controles de AppSec & Resiliência e a regra de **Linguagem Humana na UI** ao fluxo oficial da Governança v4. Antes de abrir a varredura, consulte `docs/relatorios/decisoes-triagem.md` (se existir) para não repetir falsos positivos já julgados.
 
 > **CONGELAMENTO DURANTE A VARREDURA:** Nunca edite código de produção durante a auditoria. Primeiro produza o parecer estruturado com evidências e depois roteie as correções pela via de cerimônia proporcional.
 
@@ -27,6 +27,7 @@ Quando o alvo for o projeto inteiro ou mais de 5 arquivos, o Agente Principal at
    - **Pagamentos e Webhooks:** confirmar que preços/descontos são sempre recalculados no servidor e webhooks validam assinatura criptográfica (HMAC) + chave de idempotência (#19).
    - **Anti-SSRF:** confirmar bloqueio de IPs privados/loopback/metadata (`127.0.0.1`, `169.254.169.254`) em `fetch` para URLs externas.
    - **Trilha de Auditoria (*Audit Log*) e LGPD (#28):** em sistemas com dados pessoais, financeiros ou multi-tenant, confirmar registro de auditoria em ações críticas/administrativas (sem PII sensível em claro) e existência/previsão de fluxo LGPD de exclusão ou anonimização do titular.
+   - **Resiliência & Performance de Borda (#29):** caçar endpoints de listagem sem paginação/limite máximo (vetor de DoS), chamadas `fetch`/HTTP externas sem `timeout` explícito, queries **N+1** dentro de loops e colunas de filtro/FK pesadas sem índice no schema.
 
 2. **Subagente 2 — Frente Frontend, Sessão, Tráfego e Linguagem Humana:**
    - Ocultação de chaves no frontend e proibição estrita de credenciais privadas em prefixos públicos (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, `REACT_APP_`, `PUBLIC_`) (#02, #10).
@@ -54,7 +55,7 @@ Consolide os achados dos subagentes sem alterar código de produção ainda:
 - **Em harnesses CLI:** apresente resumo conciso com os achados críticos, o caminho salvo em disco e o roteamento sugerido.
 
 Estrutura do Relatório:
-1. **Resumo Executivo:** Nível de risco (`Crítico` / `Alto` / `Médio` / `Baixo`), controles verificados (`27+/27+`) e contagem de vulnerabilidades por severidade.
+1. **Resumo Executivo:** Nível de risco (`Crítico` / `Alto` / `Médio` / `Baixo`), controles verificados (`29/29`) e contagem de vulnerabilidades por severidade.
 2. **Vulnerabilidades Encontradas:** `[Controle #XX - Nome] | Severidade | Arquivo:Linha | Risco | Mitigação Recomendada`.
 3. **Controles Conformes (Já Seguros).**
 4. **Ações Manuais de Infraestrutura e Chaves:** rotação/revogação de segredos, limpeza de histórico Git, regras no provedor/DNS.

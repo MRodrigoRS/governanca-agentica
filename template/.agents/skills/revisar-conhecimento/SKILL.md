@@ -42,7 +42,7 @@ Esta skill atua sobre a base de conhecimento do projeto (`docs/conhecimento/` e 
 Quando o harness suportar subagentes, lance **3 subagentes *read-only* em paralelo** (preferencialmente `Model: "pro"`). Em CLIs sem suporte a subagentes paralelos, execute os mesmos **3 papéis em modo sequencial**:
 
 1. **Estrategista de Mercado & Concorrência (Honestidade Radical):**
-   - Execute **pesquisa web viva** sobre concorrentes diretos e indiretos do produto descrito no livro.
+   - Execute **pesquisa web viva** sobre concorrentes diretos e indiretos do produto descrito no livro. *(Se o subagente read-only rodar sem acesso à rede no harness atual, o agente principal executa as buscas web antes e repassa links/trechos no dossiê.)*
    - Responda com honestidade radical: **a proposta tem futuro real?**, onde ela é apenas *commodity* facilmente copiável, qual o diferencial defensável, quais riscos de monetização/adoção existem e o que concorrentes consolidados fazem melhor.
 2. **Arquiteto Crítico de Domínio & Engenharia (Anti-Vícios Leigos):**
    - Cace **vícios leigos**, soluções amadoras, regras tecnicamente inviáveis, fluxos sem tratamento de erro/borda, lacunas de modelagem de dados, segurança/LGPD e dependências subestimadas.

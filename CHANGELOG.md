@@ -1,7 +1,18 @@
-# Changelog — Governança Agêntica (v4.39.2)
+# Changelog — Governança Agêntica (v4.39.3)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.39.3] - 2026-12-24
+
+### Alterado
+- **Fechamento de brechas nas skills de auditoria e evolução (`Via 1.5`):**
+  - Adicionado fallback explícito de pesquisa web pelo agente principal (quando o subagente *read-only* rodar sem rede) em [auditar-governanca](.agents/skills/auditar-governanca/SKILL.md), [explorar-produto](template/.agents/skills/explorar-produto/SKILL.md), [auditoria-produto](template/.agents/skills/auditoria-produto/SKILL.md) e [revisar-conhecimento](template/.agents/skills/revisar-conhecimento/SKILL.md).
+  - Adicionada memória de triagem (`docs/relatorios/decisoes-triagem.md`) gravada em [planejar-auditoria](template/.agents/skills/planejar-auditoria/SKILL.md) e consultada em [auditoria-produto](template/.agents/skills/auditoria-produto/SKILL.md), [auditoria-seguranca](template/.agents/skills/auditoria-seguranca/SKILL.md), [auditoria-ux-analytics](template/.agents/skills/auditoria-ux-analytics/SKILL.md) e [vistoria-ui](template/.agents/skills/vistoria-ui/SKILL.md) para não ressuscitar falsos positivos já julgados.
+  - Adicionado controle `#29` de **Resiliência & Performance de Borda** (N+1, paginação/limite, `timeout` em `fetch` externo e índices) em [auditoria-seguranca](template/.agents/skills/auditoria-seguranca/SKILL.md) (atualizando `27+` → `29` controles) e em [roteiro-inspetor-forense.md](template/.agents/skills/revisar-fatia/references/roteiro-inspetor-forense.md).
+  - Incluída telemetria empírica de atrito (frequência de válvulas `governanca:*-justificado`, arquivos próximos do teto de 350 linhas e tempo de `npm test`) no Subagente 3 de [auditar-governanca](.agents/skills/auditar-governanca/SKILL.md), coberto em [contratos-auditorias-e-coerencia.test.mjs](tests/contratos-auditorias-e-coerencia.test.mjs).
 
 ---
 

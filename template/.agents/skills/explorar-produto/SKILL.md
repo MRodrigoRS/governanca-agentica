@@ -20,7 +20,7 @@ Esta skill coloca o agente em **Modo Divergente Sob Demanda** (`/explorar` ou `/
 Leia brevemente `openspec/project.md`, `openspec/roadmap.md`, `openspec/matriz-requisitos.md`, `docs/conhecimento/INDICE.md` e `openspec/radar-oportunidades.md`. Em seguida, convoque **3 subagentes *read-only* em paralelo** (ou execute as 3 lentes sequencialmente em passagens separadas em CLIs sem subagentes):
 
 1. **Especialista 1 — Produto & Mercado (`[Produto & Mercado]`):**
-   - Lê `openspec/project.md`, `docs/conhecimento/INDICE.md` e `openspec/radar-oportunidades.md`, realizando **pesquisa web viva obrigatória** sobre concorrentes diretos, tendências do nicho e dores recorrentes.
+   - Lê `openspec/project.md`, `docs/conhecimento/INDICE.md` e `openspec/radar-oportunidades.md`, realizando **pesquisa web viva obrigatória** sobre concorrentes diretos, tendências do nicho e dores recorrentes. *(Se o subagente read-only rodar sem acesso à rede no harness atual, o agente principal faz as buscas web antes e injeta as URLs/trechos no dossiê.)*
    - Propõe diferenciais "efeito uau", monetização e automações além do escopo inicial.
 2. **Especialista 2 — Arquiteto Evolutivo & Refatoração (`[Arquitetura & Código Real]`):**
    - Lê código real em `src/` e `tests/`, `docs/arquitetura.md`, `docs/catalogo-reuso.md`, `docs/aprendizados.md`, `openspec/specs/` e `openspec/matriz-requisitos.md`.

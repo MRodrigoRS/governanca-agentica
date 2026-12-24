@@ -26,7 +26,7 @@ Esta skill é **exclusiva do repositório matriz `governanca-agentica`** (não �
 Convoque **3 subagentes *read-only* em paralelo** (em CLIs sem subagentes, execute as 3 lentes em **fallback sequencial**):
 
 1. **Subagente 1 — Pesquisador de Padrões & Ecossistema:**
-   - Executa **pesquisa web viva obrigatória** sobre padrões atuais de *Agent Skills*, *OpenSpec*, *harness engineering* e repositórios de referência famosos.
+   - Executa **pesquisa web viva obrigatória** sobre padrões atuais de *Agent Skills*, *OpenSpec*, *harness engineering* e repositórios de referência famosos. *(Se o subagente read-only rodar sem acesso à rede no harness atual, o agente principal executa as buscas web antes e injeta as URLs/trechos no dossiê — proibido simular pesquisa de memória.)*
    - Mede objetivamente o **orçamento de tokens na abertura** (`template/AGENTS.md`, `template/constitution.md`, `SessionStart` e skills mais extensas) frente às práticas anti-diluição atuais.
    - Aponta o que o protocolo ainda não cobre, práticas que ficaram obsoletas e simplificações adotadas pela comunidade (`[fonte: URL]`).
 2. **Subagente 2 — Auditor de Coerência, Qualidade de Skills & Redundância:**
@@ -39,7 +39,7 @@ Convoque **3 subagentes *read-only* em paralelo** (em CLIs sem subagentes, execu
 3. **Subagente 3 — Auditor Motor × Regra:**
    - Cruza `template/scripts/*.mjs`, `template/scripts/lib/*.mjs`, `tests/*.test.mjs`, `copier.yml` e `.github/workflows/ci.yml`.
    - Identifica regras prometidas no Markdown sem enforcement real, sensores propensos a falsos positivos/negativos e status da Catraca Anti-Monólito (350 linhas úteis).
-   - Audita a **qualidade dos próprios testes da matriz** (testes frágeis, falsos verdes ou acoplamento excessivo a strings literais) e a **experiência empírica de consumidores** (`copier copy`/`copier update`, `_skip_if_exists` e conflitos de atualização).
+   - Audita a **qualidade dos próprios testes da matriz** (testes frágeis, falsos verdes ou acoplamento excessivo a strings literais), a **experiência empírica de consumidores** (`copier copy`/`copier update`, `_skip_if_exists` e conflitos de atualização) e **sinais empíricos de atrito** (frequência de válvulas `governanca:*-justificado`, arquivos próximos do teto de 350 linhas úteis e tempo de execução de `npm test`).
 
 ---
 

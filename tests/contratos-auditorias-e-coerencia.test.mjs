@@ -123,4 +123,59 @@ describe('Fatia 41: Contratos de Auditorias e Coerência Documental (v4.27.0 / D
     assert.match(pkg.version, /^4\.(2[7-9]|[3-9]\d)\.\d+$/, 'package.json deve estar em 4.27.0+');
     assert.ok(existsSync(join(dirSkills, 'inicializar-stack', 'references', 'catalogo-stacks.md')));
   });
+
+  test('5_fechamento_brechas_auditorias_web_triagem_resiliencia_e_telemetria', () => {
+    const skillsComPesquisaWeb = [
+      join(raiz, '.agents', 'skills', 'auditar-governanca', 'SKILL.md'),
+      join(dirSkills, 'explorar-produto', 'SKILL.md'),
+      join(dirSkills, 'auditoria-produto', 'SKILL.md'),
+      join(dirSkills, 'revisar-conhecimento', 'SKILL.md'),
+    ];
+    for (const arq of skillsComPesquisaWeb) {
+      const texto = readFileSync(arq, 'utf8');
+      assert.match(
+        texto,
+        /sem acesso.*(?:rede|web|internet)/i,
+        `${arq} deve instruir fallback de pesquisa web pelo agente principal quando o subagente read-only não tiver rede`
+      );
+    }
+
+    const planejar = readFileSync(join(dirSkills, 'planejar-auditoria', 'SKILL.md'), 'utf8');
+    assert.ok(
+      planejar.includes('docs/relatorios/decisoes-triagem.md'),
+      'planejar-auditoria deve ler e atualizar docs/relatorios/decisoes-triagem.md'
+    );
+
+    const auditoriasConsumidoras = [
+      join(dirSkills, 'auditoria-produto', 'SKILL.md'),
+      join(dirSkills, 'auditoria-seguranca', 'SKILL.md'),
+      join(dirSkills, 'auditoria-ux-analytics', 'SKILL.md'),
+      join(dirSkills, 'vistoria-ui', 'SKILL.md'),
+    ];
+    for (const arq of auditoriasConsumidoras) {
+      const texto = readFileSync(arq, 'utf8');
+      assert.ok(
+        texto.includes('decisoes-triagem.md'),
+        `${arq} deve consultar docs/relatorios/decisoes-triagem.md para não ressuscitar falsos positivos já julgados`
+      );
+    }
+
+    const seguranca = readFileSync(join(dirSkills, 'auditoria-seguranca', 'SKILL.md'), 'utf8');
+    assert.ok(seguranca.includes('#29'), 'auditoria-seguranca deve incluir controle #29 de Resiliência & Performance de Borda');
+    assert.match(seguranca, /N\+1/i, 'auditoria-seguranca deve cobrir queries N+1');
+    assert.match(seguranca, /timeout/i, 'auditoria-seguranca deve cobrir timeout em chamadas externas');
+    assert.doesNotMatch(seguranca, /27\+/, 'auditoria-seguranca deve atualizar a contagem obsoleta 27+ para 29 controles');
+
+    const roteiroForense = readFileSync(
+      join(dirSkills, 'revisar-fatia', 'references', 'roteiro-inspetor-forense.md'),
+      'utf8'
+    );
+    assert.match(roteiroForense, /N\+1/i, 'roteiro-inspetor-forense.md deve verificar N+1');
+    assert.match(roteiroForense, /pagina[çc][ãa]o/i, 'roteiro-inspetor-forense.md deve verificar paginação/limite');
+    assert.match(roteiroForense, /timeout/i, 'roteiro-inspetor-forense.md deve verificar timeout em integrações externas');
+
+    const auditarGov = readFileSync(join(raiz, '.agents', 'skills', 'auditar-governanca', 'SKILL.md'), 'utf8');
+    assert.match(auditarGov, /v[áa]lvulas.*justificado/i, 'auditar-governanca deve medir frequência de válvulas de escape');
+    assert.match(auditarGov, /npm test/i, 'auditar-governanca deve observar tempo/saúde da suíte npm test');
+  });
 });

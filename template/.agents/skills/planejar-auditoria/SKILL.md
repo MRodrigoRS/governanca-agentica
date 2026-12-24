@@ -15,7 +15,7 @@ Esta skill atua como ponte oficial entre os **diagnósticos em `docs/relatorios/
 ## Passo 1 — Descoberta & Leitura em 2 Camadas (Anti-Context-Rot)
 
 1. Liste as pastas existentes em `docs/relatorios/vistoria-ui/` (e `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/`), selecionando a rodada mais recente de cada tipo (ou a pasta indicada pelo humano).
-2. **Camada 1 (Entrada Enxuta):** Leia primeiro apenas os arquivos de síntese (`00-resumo-executivo.md` nas 4 pastas de auditoria e `01-mapa-de-rotas.md` quando houver; leia `00-parecer-consolidado.md` apenas se o humano apontar explicitamente `docs/relatorios/revisao-conhecimento/`). **Não carregue** todos os arquivos de página ou anexos no contexto principal de uma vez.
+2. **Camada 1 (Entrada Enxuta):** Leia primeiro apenas os arquivos de síntese (`00-resumo-executivo.md` nas 4 pastas de auditoria, `01-mapa-de-rotas.md` quando houver e `docs/relatorios/decisoes-triagem.md` se existir para filtrar falsos positivos/descartes já julgados; leia `00-parecer-consolidado.md` apenas se o humano apontar explicitamente `docs/relatorios/revisao-conhecimento/`). **Não carregue** todos os arquivos de página ou anexos no contexto principal de uma vez.
 3. **Camada 2 (Sob Demanda):** Caso haja dúvidas sobre um achado específico, carregue apenas o arquivo de detalhe correspondente (`paginas/NN-slug.md`, `01-mapa-de-navegacao.md`, `03-fluxos-e-relatorios.md`, `04-inventario-de-dados.md`, etc.).
 
 ---
@@ -56,4 +56,5 @@ Após confirmação explícita do humano:
 1. **Para o Trilho Rápido:** registre o lote aprovado em `.agents/handoff.md` (ou inicie a execução item a item pela via proporcional combinada, respeitando Test-First em `/fix`).
 2. **Para o Trilho Evolutivo (`Via 2`):** atualize `openspec/roadmap.md` (§2 Mapa Macro + no máximo 1 bloco imediato em §3 ou subfatia `fatia-XXa`) e `openspec/matriz-requisitos.md` (se existir).
 3. **Para Apostas `V2`:** registre em `openspec/radar-oportunidades.md`.
-4. **Validação:** se alterou `openspec/roadmap.md` ou `openspec/matriz-requisitos.md`, execute `node scripts/verificar-governanca.mjs` antes de seguir para `/proxima-fatia` ou `/fatiar`.
+4. **Memória de Triagem (`docs/relatorios/decisoes-triagem.md`):** grave ou atualize o histórico enxuto da rodada marcando cada achado como **Absorvido** (com destino), **Descartado** ou **Falso Positivo** (com motivo técnico), evitando ressuscitar itens já julgados nas próximas auditorias.
+5. **Validação:** se alterou `openspec/roadmap.md` ou `openspec/matriz-requisitos.md`, execute `node scripts/verificar-governanca.mjs` antes de seguir para `/proxima-fatia` ou `/fatiar`.
