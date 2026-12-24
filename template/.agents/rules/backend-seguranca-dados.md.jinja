@@ -85,8 +85,11 @@ globs: "**/api/**, **/server/**, **/routes/**, **/controllers/**, **/*.prisma, *
 
 ---
 
-## 10. Trilha de Auditoria (*Audit Log*) e Direitos do Titular (LGPD)
+## 10. Trilha de Auditoria (*Audit Log*), Histórico Consultável e LGPD
 - **Aplicabilidade Proporcional:** obrigatório em sistemas que tratam dados pessoais, financeiros, administrativos ou multi-tenant (dispensável em CLIs locais ou jogos sem dados pessoais).
-- **Trilha de Auditoria em Ações Críticas:** registrar de forma imutável mutações sensíveis (login/troca de permissão, alteração/exclusão de registros financeiros, exportações) contendo `atorId`, `acao`, `recurso`, `timestamp` e `requestId` — sem gravar senhas, tokens ou PII sensível em claro.
+- **Trilha Genérica de Alterações Persistentes (Anti-*Audit-Rot*):** em vez de escrever frases customizadas *hardcoded* por tela/entidade (que envelhecem e param de cobrir colunas novas), centralize a auditoria em **1 único helper/camada de persistência** executado na **mesma transação ACID** de toda mutação real de domínio (`CREATE`/`UPDATE`/`DELETE`, excluindo tabelas efêmeras como cache/sessões/heartbeats):
+  - **Contrato Imutável & Diff Estruturado:** gravar `atorId`, `operacao`, `entidade`, `entidadeId`, `criadoEm`, `requestId` e o diff genérico `antes` / `depois` (ou `camposAlterados: { campo: { antes, depois } }`) em tabela *append-only* (sem `UPDATE`/`DELETE`), indexada por `(entidade, entidadeId, criadoEm)`.
+  - **Redação Automática por Denylist Central:** aplicar uma única **denylist** central de chaves sensíveis (`/senha|password|hash|token|secret|chave|cartao|cvv/i` → `"[REDACTED]"`) no helper, garantindo zero vazamento de credenciais sem exigir sanitização manual por tabela.
+  - **Consulta & Exibição Universal:** quando houver consulta na API/UI, exibir os **cabeçalhos gerais** (`Data/Hora`, `Autor`, `Operação`, `Entidade / ID`) e a tabela genérica crua/limpa **`Campo | Antes | Depois`** direto do JSON salvo (formatando valores vazios como `—`), garantindo que qualquer coluna futura apareça automaticamente no histórico.
 - **Direitos do Titular (LGPD):** prever no modelo de dados e nas rotas o fluxo de exportação e de exclusão ou anonimização da conta/dados do titular preservando integridade referencial e obrigações legais de retenção.
 {% endif %}

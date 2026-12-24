@@ -116,4 +116,16 @@ describe('Fatia 53: Service Worker Opcional, SAST em Duas Camadas e Audit Log/LG
     const changelog = readFileSync(join(raiz, 'CHANGELOG.md'), 'utf8');
     assert.match(changelog, /## \[4\.39\.0\]/, 'CHANGELOG.md deve conter seção ## [4.39.0]');
   });
+
+  test('6_trilha_generica_consultavel_antes_depois_anti_audit_rot', () => {
+    const backendRule = readFileSync(join(dirTemplate, '.agents', 'rules', 'backend-seguranca-dados.md.jinja'), 'utf8');
+    assert.match(backendRule, /antes.*depois/i, 'backend-seguranca-dados §10 deve definir diff estruturado antes/depois');
+    assert.match(backendRule, /mesma transa[çc][ãa]o ACID/i, 'backend-seguranca-dados §10 deve gravar na mesma transação ACID');
+    assert.match(backendRule, /denylist/i, 'backend-seguranca-dados §10 deve exigir denylist central de chaves sensíveis em vez de sanitização hardcoded por entidade');
+    assert.match(backendRule, /entidade.*entidadeId.*criadoEm/i, 'backend-seguranca-dados §10 deve exigir índice consultável (entidade, entidadeId, criadoEm)');
+    assert.match(backendRule, /cabe[çc]alhos gerais/i, 'backend-seguranca-dados §10 deve padronizar exibição genérica com cabeçalhos gerais sem frases hardcoded');
+
+    const initSkill = readFileSync(join(dirTemplate, '.agents', 'skills', 'inicializar-stack', 'SKILL.md'), 'utf8');
+    assert.match(initSkill, /hist[óo]rico consult[áa]vel|antes.*depois/i, 'inicializar-stack Gate 0 deve contemplar histórico consultável de alterações');
+  });
 });

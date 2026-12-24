@@ -59,7 +59,7 @@ Antes de fechar o Gate 0, o agente **DEVE** consolidar em `openspec/roadmap.md` 
    - Filas, Tempo Real e Eventos Assíncronos (ex.: Redis + BullMQ)
    - Entidades Estruturantes do Domínio (nomes em PT-BR)
    - Convenção de Identificadores (ex.: UUID v4)
-   - Trilha de Auditoria (*Audit Log*) e LGPD (quando houver dados pessoais, financeiros ou multi-tenant: eventos críticos auditados e fluxo de exclusão/anonimização do titular)
+   - Trilha de Auditoria (*Audit Log*), Histórico Consultável (`antes`/`depois` genérico na mesma transação ACID para entidades de domínio) e LGPD (quando houver dados pessoais, financeiros, administrativos ou multi-tenant)
 2. **`## 2. Mapa Macro de Capacidades`:** Tabela leve listando os domínios/capacidades aprovados do produto, ligados aos capítulos de `docs/conhecimento/` (ou `openspec/project.md`), suas macrodependências (`Depende de`) e `Status` (`Em fila`), além dos cortes explícitos mantidos em `openspec/project.md` (*Fora de Escopo*).
 3. **`## 3. Fila Executável de Fatias (Rolling Wave Cirúrgico)`:** No Gate 0, grave **apenas `### [ ] fatia-01-fundacao`** com todas as âncoras obrigatórias:
    - `Depende de:` Nenhuma

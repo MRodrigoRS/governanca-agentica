@@ -1,7 +1,14 @@
-# Changelog — Governança Agêntica (v4.39.3)
+# Changelog — Governança Agêntica (v4.39.4)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.39.4] - 2026-12-24
+
+### Alterado
+- **Trilha Genérica Consultável de Alterações Persistentes (Anti-*Audit-Rot*, `Via 1.5`):** refinada a §10 de [backend-seguranca-dados.md.jinja](template/.agents/rules/backend-seguranca-dados.md.jinja) e o Passo 2 de [inicializar-stack/SKILL.md](template/.agents/skills/inicializar-stack/SKILL.md) para padronizar captura centralizada na mesma transação ACID com diff estruturado `antes`/`depois`, **denylist** central de chaves sensíveis, índice `(entidade, entidadeId, criadoEm)` e exibição universal com cabeçalhos gerais (`Campo | Antes | Depois`) sem frases *hardcoded* por entidade, coberto em [pwa-sast-e-audit-log-lgpd.test.mjs](tests/pwa-sast-e-audit-log-lgpd.test.mjs).
 
 ---
 
