@@ -52,4 +52,4 @@ Para cada tarefa de `tasks.md`:
    2. Grave `docs/entregas/fatia-XX-<slug>.md` em **linguagem natural e prática** (`## O que mudou na prática`, `## Onde encontrar e como usar`, `## Como testar na prática`, mín. 8 linhas úteis);
    3. Marque `[x] Concluído` em `openspec/roadmap.md` + `Entregue` no Mapa Macro;
    4. Execute `npx --yes @fission-ai/openspec archive fatia-XX-<slug> -y`, `git add .` e `git commit -m "feat(<escopo>): implementa fatia XX - <descrição em PT-BR>"` (em `branch-por-fatia`, abra PR via `gh pr create --fill --template .github/pull_request_template.md`).
-6. Limpe/finalize `.agents/handoff.md`, recomende `/compact` ou nova conversa limpa e acione `/fatiar` (`planejar-proxima-fatia`) para propor a próxima fatia.
+6. Limpe/finalize `.agents/handoff.md`, recomende `/compact` ou nova conversa limpa e informe em 1 linha que, quando o humano quiser continuar, basta acionar `/proxima-fatia` ou `/fatiar` (sem disparar `planejar-proxima-fatia` automaticamente no fim do Gate 2).

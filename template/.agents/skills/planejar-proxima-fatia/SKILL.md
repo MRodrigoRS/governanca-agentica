@@ -20,7 +20,7 @@ Esta skill substitui o fatiamento antecipado no escuro pelo modelo híbrido **Ma
 
 1. **Manual (`/fatiar` ou `/planejar-fatia`):** Acionado explicitamente pelo humano para analisar o estado atual do repositório e propor a próxima fatia cirúrgica.
 2. **Automático na Fila Vazia (`/proxima-fatia`):** Acionado automaticamente pelo §2 de `.agents/skills/ciclo-especificacao/SKILL.md` sempre que não existir nenhuma fatia `[ ] Pendente` na Seção 3 de `openspec/roadmap.md`.
-3. **Encerramento do Gate 2:** Ao finalizar uma fatia no Gate 2 (após marcar `[x] Concluído`, arquivar no OpenSpec e recomendar `/compact` ou nova sessão limpa), acionar esta skill para inspecionar o código recém-entregue e propor a próxima fatia.
+3. **Encerramento do Gate 2 (Apenas Oferta — Sem Disparo Automático):** Ao finalizar uma fatia no Gate 2 (após marcar `[x] Concluído`, arquivar no OpenSpec e recomendar `/compact` ou nova sessão limpa), **não** dispare o subagente automaticamente; apenas informe em 1 linha que `/proxima-fatia` ou `/fatiar` pode ser acionado quando o humano decidir seguir.
 
 ---
 
