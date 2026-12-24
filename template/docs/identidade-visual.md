@@ -18,14 +18,14 @@
 > **REGRA DE IMUTABILIDADE:** É terminantemente **PROIBIDO** redesenhar, reinventar, arredondar, alterar a inclinação/proporção ou substituir o monograma `RR` abaixo por outra versão gerada por IA. Reutilize exatamente estes caminhos vetoriais (`viewBox="0 0 118 64"`).
 
 ### 2.1. Versão Bicolor Oficial (Dark Mode, Light Mode, Login e Favicon/PWA)
-- Em Dark Mode: `--logo-main: #F8FAFC` + filete diagonal `#FACC15`.
-- Em Light Mode: `--logo-main: #09090B` + filete diagonal `#FACC15` (ou `#CA8A04` no wordmark `Vector` para contraste AAA).
+- Em Dark Mode: `--logo-main: #F8FAFC` + filete diagonal `#FFB300`.
+- Em Light Mode: `--logo-main: #09090B` + filete diagonal `#FFB300` (ou `#C27803` no wordmark `Vector` para contraste AAA).
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 64" fill="none" role="img" aria-label="RR Vector">
   <path d="M12 10H48L57 22L49 36H42L55 54H43L25 29H41L45 22L42 18H18L12 10Z" fill="var(--logo-main, #F8FAFC)"/>
   <path d="M8 54L17.3 34.8L23.5 43.4L18.5 54H8Z" fill="var(--logo-main, #F8FAFC)"/>
-  <path d="M19.5 30.5L36.4 54H31.1L17.3 34.8L19.5 30.5Z" fill="#FACC15"/>
+  <path d="M19.5 30.5L36.4 54H31.1L17.3 34.8L19.5 30.5Z" fill="#FFB300"/>
   <path d="M64 10H100L109 22L101 36H94L107 54H95L77 29H93L97 22L94 18H70L64 10Z" fill="var(--logo-main, #F8FAFC)"/>
   <path d="M60 54L71.5 31L88.4 54H73.5L68.5 46.5L65 54H60Z" fill="var(--logo-main, #F8FAFC)"/>
 </svg>
@@ -40,8 +40,8 @@
 
 ### 2.3. Separação Absoluta: Selo do Estúdio (`RR Vector`) ≠ Ícone Próprio do Programa
 - **Logo da Marca / Estúdio (`RR Vector`):** é exclusivamente o **selo de autoria** (o monograma `RR` acima). **Nunca** assume o papel de cabeçalho, nome, favicon ou ícone PWA do aplicativo.
-- **Selo Quase Escondido (Padrão `rodape-discreto`):** exibir apenas no rodapé extremo da sidebar ou do footer — símbolo monocromático (`22×12px`) + texto `RR Vector` (`11px`, `Plus Jakarta Sans`), **opacidade `0.42` em repouso** subindo para **`0.95` em `#FACC15` no hover**.
-- **Ícone e Nome Próprio do Programa/Sistema (Obrigatório em Cada App):** todo sistema nasce com seu **próprio nome** e seu **próprio ícone/símbolo vetorial** no cabeçalho, tela de login, favicon (`16px`/`32px`) e ícone PWA (`64px`/`192px`/`512px`), representando o propósito daquele programa específico — **porém desenhado na mesma linguagem visual RR Vector** (geometria minimalista futurista, base `#08080A`, traços/acentos em `#F8FAFC` e Amarelo Soberano `#FACC15`, quadrado arredondado com borda `1px rgba(250, 204, 21, 0.35)`). Assim, cada app tem identidade própria e ao mesmo tempo é reconhecível como parte da família RR Vector.
+- **Selo Quase Escondido (Padrão `rodape-discreto`):** exibir apenas no rodapé extremo da sidebar ou do footer — símbolo monocromático (`22×12px`) + texto `RR Vector` (`11px`, `Plus Jakarta Sans`), **opacidade `0.42` em repouso** subindo para **`0.95` em `#FFB300` no hover**.
+- **Ícone e Nome Próprio do Programa/Sistema (Obrigatório em Cada App):** todo sistema nasce com seu **próprio nome** e seu **próprio ícone/símbolo vetorial** no cabeçalho, tela de login, favicon (`16px`/`32px`) e ícone PWA (`64px`/`192px`/`512px`), representando o propósito daquele programa específico — **porém desenhado na mesma linguagem visual RR Vector** (geometria minimalista futurista, base `#08080A`, traços/acentos em `#F8FAFC` e Ouro Imperial `#FFB300`, quadrado arredondado com borda `1px rgba(255, 179, 0, 0.40)`). Assim, cada app tem identidade própria e ao mesmo tempo é reconhecível como parte da família RR Vector.
 - **Projetos para Terceiros (`oculta-white-label`):** quando a Seção 8 declarar `assinatura_visivel: oculta-white-label`, omitir integralmente o selo da RR Vector na interface.
 
 ---
@@ -56,16 +56,16 @@
 | **Superfície Elevada** | `--bg-elevated` | `#17171D` | `#FAF9F5` | Inputs, segmented controls, popovers e dropdowns. |
 | **Hover de Superfície** | `--bg-hover` | `#1E1E26` | `#EFECE3` | Estado hover de linhas de tabela e itens de menu. |
 | **Borda Hairline** | `--border-hairline` | `rgba(255,255,255,0.08)` | `rgba(9,9,11,0.10)` | Separadores e contornos padrão (`1px`). |
-| **Borda Ativa / Marca** | `--border-brand` | `rgba(250,204,21,0.38)` | `rgba(202,138,4,0.45)` | Foco, card em hover, modal e toast. |
-| **Amarelo Soberano (Dominante)** | `--brand` | `#FACC15` | `#EAB308` | CTA primário, indicador ativo, foco, progresso, gráficos e pulso ao vivo. |
-| **Ouro Hover** | `--brand-hover` | `#FDE047` | `#CA8A04` | Estado hover do CTA primário. |
-| **Ouro Profundo** | `--brand-deep` | `#CA8A04` | `#A16207` | Gradientes sutis e texto/ícone de alto contraste no Light Mode. |
+| **Borda Ativa / Marca** | `--border-brand` | `rgba(255,179,0,0.40)` | `rgba(184,116,0,0.45)` | Foco, card em hover, modal e toast. |
+| **Ouro Imperial (Dominante)** | `--brand` | `#FFB300` | `#D98E00` | CTA primário, indicador ativo, foco, progresso, gráficos e pulso ao vivo. |
+| **Ouro Hover** | `--brand-hover` | `#FFC933` | `#B87400` | Estado hover do CTA primário. |
+| **Ouro Profundo** | `--brand-deep` | `#C27803` | `#8F5700` | Gradientes sutis e texto/ícone de alto contraste no Light Mode. |
 | **Tinta sobre Marca** | `--brand-ink` | `#08080A` | `#09090B` | Texto/ícone sobre fundo `--brand` (contraste AAA > 13:1). |
 | **Texto Primário** | `--text-primary` | `#F8FAFC` | `#09090B` | Títulos, valores e rótulos principais. |
 | **Texto Secundário** | `--text-secondary` | `#A1A1AA` | `#52525B` | Subtítulos, descrições e colunas auxiliares. |
 | **Texto Suave / Muted** | `--text-muted` | `#71717A` | `#71717A` | Metadados, timestamps e placeholders. |
 | **Sucesso / Online** | `--ok` | `#22C55E` | `#15803D` | Estados concluídos, deltas positivos e saúde OK. |
-| **Atenção / Aviso** | `--warn` | `#FACC15` | `#A16207` | Alertas não destrutivos e revisões pendentes. |
+| **Atenção / Aviso** | `--warn` | `#FFB300` | `#8F5700` | Alertas não destrutivos e revisões pendentes. |
 | **Crítico / Destrutivo** | `--danger` | `#EF4444` | `#DC2626` | Erros bloqueantes e ações destrutivas. |
 | **Informativo** | `--info` | `#38BDF8` | `#0284C7` | Badges neutros/informativos secundários. |
 
@@ -100,7 +100,7 @@
 ## 5. Coreografia de Animações, Microinterações e Tradução Anti-Brinquedo
 
 ### 5.1. Coreografia Canônica
-- **Spotlight Dourado Sutil:** cards interativos destacam a borda superior e um brilho radial suave (`rgba(250, 204, 21, 0.13)`) acompanhando o cursor.
+- **Spotlight Dourado Sutil:** cards interativos destacam a borda superior e um brilho radial suave (`rgba(255, 179, 0, 0.13)`) acompanhando o cursor.
 - **Indicadores Deslizantes com Física:** filtros segmentados e item ativo da sidebar usam *pill*/indicador deslizante com física *spring* (`layoutId` em Motion/Framer Motion ou thumb medido em CSS/JS).
 - **Entrada Escalonada (*Stagger*) & *Rolling Numbers*:** cards de KPI entram com atraso de `45ms`–`55ms` e métricas animam suavemente com `tabular-nums`.
 - **Feedback em Tempo Real:** indicador "Ao vivo" com pulso dourado discreto e toasts empilháveis com barra de progresso fina em `--brand`.
@@ -143,5 +143,5 @@
 - **Ícone Próprio do Programa/Sistema:** *(Preencher na Fatia 01 com o caminho do SVG/ícone próprio do app desenhado na linguagem RR Vector — usado no cabeçalho, favicon e PWA, distinto da logo RR)*
 - **`assinatura_visivel`:** `rodape-discreto` *(opções: `rodape-discreto` | `oculta-white-label`)*
 - **`tema_padrao`:** `dark` *(opções: `dark` | `light`)*
-- **`acento_secundario_opcional`:** *(Opcional — ex.: `#22D3EE` para telemetria; manter `#FACC15` como dominante)*
+- **`acento_secundario_opcional`:** *(Opcional — ex.: `#22D3EE` para telemetria; manter `#FFB300` como dominante)*
 - **Observações Locais:** *(Exceções justificadas deste produto, se houver)*

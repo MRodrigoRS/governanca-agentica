@@ -10,23 +10,23 @@ export function obterEstilosPainel() {
   return `
     :root {
       --bg: #08080A;
-      --bg-glow: radial-gradient(circle at 82% 0%, rgba(250, 204, 21, 0.09), transparent 44%),
-                 radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.04), transparent 36%);
+      --bg-glow: radial-gradient(circle at 82% 0%, rgba(255, 179, 0, 0.09), transparent 44%),
+                 radial-gradient(circle at 12% 10%, rgba(255, 179, 0, 0.04), transparent 36%);
       --surface-low: #0D0D11;
       --surface: #101014;
       --surface-high: #17171D;
       --border: rgba(255, 255, 255, 0.09);
-      --border-soft: rgba(250, 204, 21, 0.38);
+      --border-soft: rgba(255, 179, 0, 0.40);
       --text: #F8FAFC;
       --muted: #A1A1AA;
-      --accent: #FACC15;
+      --accent: #FFB300;
       --on-accent: #08080A;
       --green: #22C55E;
       --green-bg: rgba(34, 197, 94, 0.13);
-      --purple: #FDE047;
-      --purple-bg: rgba(250, 204, 21, 0.14);
-      --amber: #FACC15;
-      --amber-bg: rgba(250, 204, 21, 0.14);
+      --purple: #FFC933;
+      --purple-bg: rgba(255, 179, 0, 0.14);
+      --amber: #FFB300;
+      --amber-bg: rgba(255, 179, 0, 0.14);
       --red: #EF4444;
       --red-bg: rgba(239, 68, 68, 0.14);
     }
@@ -81,11 +81,11 @@ export function obterEstilosPainel() {
       100% { box-shadow: 0 0 0 0 rgba(69, 223, 164, 0); }
     }
     @keyframes halo-ativo {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 179, 0, 0); }
     }
     @keyframes flash-mudanca {
-      0% { background: rgba(250, 204, 21, 0.20); border-color: var(--accent); }
+      0% { background: rgba(255, 179, 0, 0.20); border-color: var(--accent); }
       100% { background: transparent; border-color: var(--border); }
     }
     @keyframes entrada-suave {
@@ -117,7 +117,7 @@ export function obterEstilosPainel() {
     .tab-btn[aria-selected="true"] {
       background: var(--surface-high); color: var(--accent);
       border-color: var(--border-soft);
-      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.18) inset;
+      box-shadow: 0 0 0 1px rgba(255, 179, 0, 0.18) inset;
     }
     .container { max-width: 1240px; margin: 0 auto; padding: 16px 16px 52px; animation: entrada-suave 0.24s ease; }
     .banner-erro {
@@ -161,7 +161,7 @@ export function obterEstilosPainel() {
     .no-stage.feito { border-color: rgba(69, 223, 164, 0.35); }
     .no-stage.feito .bolinha { background: var(--green); }
     .no-stage.feito .nome-stage { color: var(--text); }
-    .no-stage.ativo { border-color: var(--accent); background: rgba(250, 204, 21, 0.08); }
+    .no-stage.ativo { border-color: var(--accent); background: rgba(255, 179, 0, 0.08); }
     .no-stage.ativo .bolinha { background: var(--accent); animation: halo-ativo 1.8s infinite; }
     .no-stage.ativo .nome-stage { color: var(--accent); }
     .grid-cards {
@@ -223,7 +223,7 @@ export function obterEstilosPainel() {
       background: var(--surface-high); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
     }
     .badge.ok { background: var(--green-bg); border-color: rgba(69, 223, 164, 0.35); color: var(--green); }
-    .badge.ativo { background: rgba(250, 204, 21, 0.14); border-color: var(--border-soft); color: var(--accent); }
+    .badge.ativo { background: rgba(255, 179, 0, 0.14); border-color: var(--border-soft); color: var(--accent); }
     .badge.alerta { background: var(--amber-bg); border-color: rgba(249, 189, 34, 0.35); color: var(--amber); }
     .badge.critico { background: var(--red-bg); border-color: rgba(255, 125, 138, 0.4); color: var(--red); }
     .pos { color: var(--green); }

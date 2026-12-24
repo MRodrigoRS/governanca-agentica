@@ -1,7 +1,14 @@
-# Changelog — Governança Agêntica (v4.39.1)
+# Changelog — Governança Agêntica (v4.39.2)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.39.2] - 2026-12-24
+
+### Alterado
+- **Aquecimento do amarelo canônico `RR Vector` para Ouro Imperial (`#FFB300`) (`Via 1.5`):** atualizados os tokens de marca em [identidade-visual.md](template/docs/identidade-visual.md) (Dark `#FFB300`/`#FFC933`/`#C27803`, Light `#D98E00`/`#B87400`/`#8F5700`), [painel-estilos.mjs](template/scripts/lib/painel-estilos.mjs) e [identidade-visual/spec.md](openspec/specs/identidade-visual/spec.md), coberto em [identidade-visual-rr-vector.test.mjs](tests/identidade-visual-rr-vector.test.mjs).
 
 ---
 

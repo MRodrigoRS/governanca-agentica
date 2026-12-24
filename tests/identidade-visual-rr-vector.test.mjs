@@ -35,8 +35,8 @@ describe('Fatia 51: Documento Canônico de Identidade Visual RR Vector (v4.37.0 
     assert.ok(doc.includes('#08080A'), 'Deve conter Preto Obsidiana #08080A');
     assert.ok(doc.includes('#101014'), 'Deve conter Grafite Superfície #101014');
     assert.ok(doc.includes('#17171D'), 'Deve conter Grafite Elevado #17171D');
-    assert.ok(doc.includes('#FACC15'), 'Deve conter Amarelo Soberano #FACC15');
-    assert.ok(doc.includes('#CA8A04'), 'Deve conter Ouro Profundo #CA8A04');
+    assert.ok(doc.includes('#FFB300'), 'Deve conter Ouro Imperial #FFB300');
+    assert.ok(doc.includes('#C27803'), 'Deve conter Ouro Profundo #C27803');
     assert.ok(doc.includes('#F4F4F0'), 'Deve conter paridade Light Mode #F4F4F0');
 
     // Tipografia, movimento e tradução anti-brinquedo
@@ -134,7 +134,7 @@ describe('Fatia 51: Documento Canônico de Identidade Visual RR Vector (v4.37.0 
     const { renderizarHtmlPainel } = await import(`file:///${join(dirTemplate, 'scripts', 'lib', 'painel-html.mjs').replace(/\\/g, '/')}`);
     const html = renderizarHtmlPainel();
     assert.ok(html.includes('#08080A'), 'Painel Vivo deve usar Preto Obsidiana #08080A');
-    assert.ok(html.includes('#FACC15'), 'Painel Vivo deve usar Amarelo Soberano #FACC15');
+    assert.ok(html.includes('#FFB300'), 'Painel Vivo deve usar Ouro Imperial #FFB300');
     assert.ok(html.includes('viewBox="0 0 118 64"'), 'Painel Vivo deve renderizar o selo SVG oficial RR Vector');
     assert.ok(html.includes('RR Vector'), 'Painel Vivo deve conter menção discreta RR Vector no rodapé');
   });

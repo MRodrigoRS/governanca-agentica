@@ -12,11 +12,11 @@ O template Copier DEVE fornecer `template/docs/identidade-visual.md` contendo a 
 #### Scenario: Novo projeto ou atualização herda o DNA visual RR Vector
 - **GIVEN** um projeto criado via `copier copy` ou atualizado via `copier update` a partir do template v4.37.0
 - **WHEN** os arquivos do template são materializados no repositório consumidor
-- **THEN** `docs/identidade-visual.md` existe no projeto contendo a assinatura **RR Vector**, a paleta Preto Obsidiana (`#08080A`) + Amarelo Soberano (`#FACC15`) com paridade Light Mode, tipografia (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`), coreografia de animações (CSS e Motion/Framer Motion), anti-padrões proibidos e bloco de variação local com flag `assinatura_visivel: rodape-discreto | oculta-white-label`
+- **THEN** `docs/identidade-visual.md` existe no projeto contendo a assinatura **RR Vector**, a paleta Preto Obsidiana (`#08080A`) + Ouro Imperial (`#FFB300`) com paridade Light Mode, tipografia (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`), coreografia de animações (CSS e Motion/Framer Motion), anti-padrões proibidos e bloco de variação local com flag `assinatura_visivel: rodape-discreto | oculta-white-label`
 - **AND** `docs/identidade-visual.md` não aparece em `_skip_if_exists` no `copier.yml`.
 
 ### Requirement: Logo Vetorial SVG Imutável e Menção Ultra-Discreta
-O documento `template/docs/identidade-visual.md` DEVE registrar o código SVG literal da logo **RR Vector** (estilo Minimalista Futurista: dois `R`s facetados + filete diagonal `#FACC15` no 1º `R`) em versão bicolor oficial e versão monocromática `currentColor`, proibindo explicitamente o redesenho ou reinvenção da logo entre projetos e restringindo sua exibição nos apps a uma menção ultra-discreta no rodapé (desligável em modo *white-label*).
+O documento `template/docs/identidade-visual.md` DEVE registrar o código SVG literal da logo **RR Vector** (estilo Minimalista Futurista: dois `R`s facetados + filete diagonal `#FFB300` no 1º `R`) em versão bicolor oficial e versão monocromática `currentColor`, proibindo explicitamente o redesenho ou reinvenção da logo entre projetos e restringindo sua exibição nos apps a uma menção ultra-discreta no rodapé (desligável em modo *white-label*).
 
 #### Scenario: Agente reutiliza a logo oficial sem redesenhar
 - **GIVEN** um projeto com `docs/identidade-visual.md` presente
