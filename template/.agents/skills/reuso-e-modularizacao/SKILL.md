@@ -38,22 +38,28 @@ Consulte o **Artigo 14 de `constitution.md`** para as cláusulas completas e apl
 
 ## 3. Modo Corretivo: O Comando `/auditar-reuso`
 
-O comando `/auditar-reuso` pode ser acionado a qualquer momento pelo usuário ou pelo agente para diagnosticar dívida técnica e deriva visual:
+O comando `/auditar-reuso` aciona uma **auditoria estrutural direto no código-fonte** (sem navegador) para reduzir código, uniformizar padrões e convergir implementações dispersas.
 
-### 3.1. Roteiro de Varredura
-1. **Auditoria de Deriva Estética e Cinética:**
-   - Varre arquivos em busca de cores hexadecimais arbitrariamente inseridas fora dos tokens.
-   - Identifica animações inline com durações discrepantes (ex.: 300ms, 500ms aleatórios) em vez dos tokens padronizados.
-2. **Auditoria de Monólitos e Cenas Gigantes:**
-   - Execute `node scripts/painel-projeto.mjs --json` (ou varra `.tsx`, `.ts`, `.vue`, `.svelte`, `.gd`, `.rs`, `.cs` pelo algoritmo determinístico) para listar arquivos que excedem 350 linhas úteis ou estejam no limiar de risco.
-3. **Auditoria por Engine / Stack:**
-   - **Web / Apps:** detecta botões, dialogs ou skeletons clonados entre rotas sem consumo do catálogo.
-   - **Godot 4:** detecta scripts `.gd` de cenas principais contendo mecânicas de inimigos ou física que deveriam ser Cenas atômicas compostas por nós e `Resource` customizados.
-   - **Phaser 3 / Three.js / R3F / Bevy:** detecta malhas, geometrias ou sistemas sem reaproveitamento e shaders não modulados.
+> **CONGELAMENTO ESTRITO DE CÓDIGO (REGRA DE OURO):**
+> Durante o `/auditar-reuso`, é **proibido** refatorar ou editar arquivos de produção. Delegue a varredura pesada a um **subagente *read-only*** (em CLIs sem subagentes, execute em fallback sequencial) consultando `docs/relatorios/decisoes-triagem.md` (se existir) para não ressuscitar falsos positivos já julgados.
 
-### 3.2. Saída do `/auditar-reuso`
-O agente DEVE apresentar o relatório diagnóstico contendo:
-- Tabela de arquivos com risco de monólito (> 350 linhas úteis);
-- Lista de primitivos duplicados com sugestão de unificação;
-- Proposta de fatias de refatoração estrutural no Nível 1.5 (Via 1.5: `refactor` sem quebra de contratos).
-- **Regra de Ouro:** O agente NUNCA deve sair refatorando arquivos diretamente após o `/auditar-reuso`. Ele apresenta o relatório e aguarda o direcionamento humano.
+### 3.1. Roteiro de Varredura (5 Frentes)
+1. **Deriva Estética, Estilos Desalinhados e Tokens Cinéticos:**
+   - Varre arquivos em busca de cores hexadecimais, classes de cor, espaçamentos/bordas ou durações de animação arbitrárias (ex.: `300ms`, `500ms`) fora de `docs/identidade-visual.md` e `docs/catalogo-reuso.md`.
+2. **Convergência para o Componente Mais Robusto (Reúso Perdido):**
+   - Compara componentes e blocos semelhantes entre rotas (botões, modais, tabelas, filtros, formulários, cards, skeletons), elege o **componente mais completo e robusto** já existente no projeto e lista quais telas artesanais ou antigas devem migrar para ele.
+3. **Duplicação de Lógica, Hooks, Serviços e Helpers (Frontend + Backend):**
+   - Detecta validações, formatadores, cálculos de domínio, chamadas HTTP/queries, hooks e middlewares repetidos em pastas distintas que podem ser consolidados em 1 módulo compartilhado.
+4. **Código Morto, Órfão e Redução Líquida de Linhas:**
+   - Identifica arquivos, componentes, funções, tipos ou estilos não importados/sem uso e wrappers redundantes, estimando a redução líquida de linhas ao consolidar/remover.
+5. **Monólitos (> 350 linhas úteis) e Particularidades por Engine:**
+   - Executa `node scripts/painel-projeto.mjs --json` (ou varre `.tsx`, `.ts`, `.vue`, `.svelte`, `.gd`, `.rs`, `.cs`) listando arquivos acima ou próximos do teto de 350 linhas úteis.
+   - **Jogos (Godot 4 / Phaser / Three.js / Bevy):** detecta lógica de cena principal que deveria ser Prefab/Cena atômica (`.tscn`), `Resource` customizado ou shader/geometria compartilhada.
+
+### 3.2. Persistência do Relatório e Roteamento
+- Salve o diagnóstico consolidado em **`docs/relatorios/auditoria-reuso/<AAAA-MM-DD>/00-resumo-executivo.md`** contendo:
+  - Tabela de arquivos com risco de monólito (`> 350` linhas úteis);
+  - Mapa de convergência (`Implementação artesanal/duplicada → Componente/Helper mais robusto alvo`);
+  - Lista de estilos desalinhados, lógica duplicada e **código morto/órfão** com estimativa de redução de linhas;
+  - Proposta de lotes em `Via 1.5` (`refactor` sem quebra de contratos) e atualização prevista de `docs/catalogo-reuso.md`.
+- Apresente um resumo curto no chat (≤ 20 linhas) e ofereça **`/planejar-auditoria`** (para absorver o lote junto a outras auditorias) ou execução direta após aprovação explícita humana.

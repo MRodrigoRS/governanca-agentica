@@ -1,11 +1,11 @@
 ---
 name: planejar-auditoria
-description: Use quando o humano invocar /planejar-auditoria ou /absorver-auditoria para ingerir relatórios de vistoria-ui, auditoria-produto, auditoria-seguranca e auditoria-ux e transformá-los em lote ordenado e próximas fatias no roadmap. Não use para executar uma auditoria do zero nem para editar código de produção diretamente.
+description: Use quando o humano invocar /planejar-auditoria ou /absorver-auditoria para ingerir relatórios de vistoria-ui, auditoria-produto, auditoria-seguranca, auditoria-ux e auditoria-reuso e transformá-los em lote ordenado e próximas fatias no roadmap. Não use para executar uma auditoria do zero nem para editar código de produção diretamente.
 disable-model-invocation: true
 ---
 # Skill: Planejamento Pós-Auditoria (`planejar-auditoria`)
 
-Esta skill atua como ponte oficial entre os **diagnósticos em `docs/relatorios/vistoria-ui/` (e `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/`)** e a **fila de implementação** (`/planejar-auditoria` ou `/absorver-auditoria`).
+Esta skill atua como ponte oficial entre os **diagnósticos em `docs/relatorios/vistoria-ui/` (e `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/`, `auditoria-reuso/`)** e a **fila de implementação** (`/planejar-auditoria` ou `/absorver-auditoria`).
 
 > **CONGELAMENTO ESTRITO DE CÓDIGO (REGRA DE OURO):**
 > Durante a leitura, triagem e alinhamento, é **proibido** editar arquivos de produção, schemas ou abrir delta em `openspec/changes/`. Nenhuma alteração ou gravação em `openspec/roadmap.md` ocorre antes da aprovação explícita humana.
@@ -14,8 +14,8 @@ Esta skill atua como ponte oficial entre os **diagnósticos em `docs/relatorios/
 
 ## Passo 1 — Descoberta & Leitura em 2 Camadas (Anti-Context-Rot)
 
-1. Liste as pastas existentes em `docs/relatorios/vistoria-ui/` (e `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/`), selecionando a rodada mais recente de cada tipo (ou a pasta indicada pelo humano).
-2. **Camada 1 (Entrada Enxuta):** Leia primeiro apenas os arquivos de síntese (`00-resumo-executivo.md` nas 4 pastas de auditoria, `01-mapa-de-rotas.md` quando houver e `docs/relatorios/decisoes-triagem.md` se existir para filtrar falsos positivos/descartes já julgados; leia `00-parecer-consolidado.md` apenas se o humano apontar explicitamente `docs/relatorios/revisao-conhecimento/`). **Não carregue** todos os arquivos de página ou anexos no contexto principal de uma vez.
+1. Liste as pastas existentes em `docs/relatorios/vistoria-ui/` (e `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/`, `auditoria-reuso/`), selecionando a rodada mais recente de cada tipo (ou a pasta indicada pelo humano).
+2. **Camada 1 (Entrada Enxuta):** Leia primeiro apenas os arquivos de síntese (`00-resumo-executivo.md` nas 5 pastas de auditoria, `01-mapa-de-rotas.md` quando houver e `docs/relatorios/decisoes-triagem.md` se existir para filtrar falsos positivos/descartes já julgados; leia `00-parecer-consolidado.md` apenas se o humano apontar explicitamente `docs/relatorios/revisao-conhecimento/`). **Não carregue** todos os arquivos de página ou anexos no contexto principal de uma vez.
 3. **Camada 2 (Sob Demanda):** Caso haja dúvidas sobre um achado específico, carregue apenas o arquivo de detalhe correspondente (`paginas/NN-slug.md`, `01-mapa-de-navegacao.md`, `03-fluxos-e-relatorios.md`, `04-inventario-de-dados.md`, etc.).
 
 ---
@@ -25,7 +25,7 @@ Esta skill atua como ponte oficial entre os **diagnósticos em `docs/relatorios/
 Delegue o cruzamento a um subagente *read-only* especializado (**`Planejador Pós-Auditoria`**; em CLIs sem subagentes, execute em **fallback sequencial** com as mesmas leituras):
 
 1. **Leituras Obrigatórias do Subagente:**
-   - Os resumos executivos selecionados de `docs/relatorios/vistoria-ui/` (e `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/`);
+   - Os resumos executivos selecionados de `docs/relatorios/vistoria-ui/` (e `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/`, `auditoria-reuso/`);
    - `openspec/roadmap.md` (§1 Invariantes Globais, §2 Mapa Macro de Capacidades e §3 Fila Executável);
    - `openspec/matriz-requisitos.md` (se existir) e `openspec/radar-oportunidades.md`;
    - Os arquivos reais de código, rotas, schemas e componentes citados nos achados (para confirmar o que ainda está pendente vs. o que já foi corrigido).

@@ -1,4 +1,4 @@
-<!-- governanca:inicio v4.39.5 — não edite este bloco; alterações no repositório da governança -->
+<!-- governanca:inicio v4.39.6 — não edite este bloco; alterações no repositório da governança -->
 # Instruções Gerais para Agentes de IA — Governança
 
 > **Regra Suprema:** Obedeça integralmente a @[constitution.md](constitution.md) (Faixas 1, 2 e 3, 100% ativas desde o 1º commit). Enforcement determinístico via `.agents/hooks.json`, `Lefthook + Gitleaks + verificar-governanca.mjs` e CI.
@@ -39,11 +39,11 @@
 | `/debug` | `depuracao-sistematica` | Causa raiz científica (manual ou 2ª falha) |
 | `/mapear-projeto` | `mapear-brownfield` | Onboarding obrigatório de projeto existente |
 | `/fatiar` / `/planejar-fatia` | `planejar-proxima-fatia` | Próxima fatia cirúrgica Just-in-Time |
-| `/planejar-auditoria` / `/absorver-auditoria` | `planejar-auditoria` | Converte relatórios de `vistoria-ui/`, `auditoria-produto/`, `auditoria-seguranca/` e `auditoria-ux/` em lote/fatias |
+| `/planejar-auditoria` / `/absorver-auditoria` | `planejar-auditoria` | Converte relatórios de `vistoria-ui/`, `auditoria-produto/`, `auditoria-seguranca/`, `auditoria-ux/` e `auditoria-reuso/` em lote/fatias |
 | `/proxima-fatia` | `ciclo-especificacao` §2 (Via 2) | Abre delta OpenSpec e prepara Gate 1 |
 | `/retomar` | `tasks.md` ou `.agents/handoff.md` | Retoma trabalho após `/compact` ou nova sessão |
 | `/revisar` | `revisar-fatia` | Inspetor Forense cego sob demanda |
-| `/auditar-reuso` | `reuso-e-modularizacao` | Auditoria de reúso, tokens e monólitos |
+| `/auditar-reuso` | `reuso-e-modularizacao` | Auditoria de reúso, convergência, lógica duplicada, código morto e monólitos |
 | `/vistoria-ui` / `/auditar-ui` | `vistoria-ui` | Vistoria visual, interativa, copy e anti-AI-slop |
 | `/preparar-prompt-ui` / `/prompt-stitch` | `preparar-prompt-ui` | Gera `.agents/prompts-ui/<slug>.txt` para redesign |
 | `/auditar-produto` | `auditoria-produto` | Diagnóstico de produto, mercado e fluxos |

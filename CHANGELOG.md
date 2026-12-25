@@ -1,7 +1,14 @@
-# Changelog — Governança Agêntica (v4.39.5)
+# Changelog — Governança Agêntica (v4.39.6)
 
 Todas as alterações notáveis neste protocolo de governança são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [4.39.6] - 2026-12-25
+
+### Alterado
+- **Fortalecimento de `/auditar-reuso` para consolidação e enxugamento de código (`Via 1.5`):** ampliada [reuso-e-modularizacao/SKILL.md](template/.agents/skills/reuso-e-modularizacao/SKILL.md) com 5 frentes de varredura (estilos desalinhados fora dos tokens, convergência de telas artesanais para o componente mais robusto, duplicação de lógica/hooks/serviços/helpers, código morto/órfão com redução líquida de linhas e monólitos `> 350` linhas), delegação a subagente *read-only*, leitura de `docs/relatorios/decisoes-triagem.md` e persistência em `docs/relatorios/auditoria-reuso/<AAAA-MM-DD>/00-resumo-executivo.md`; integrada na esteira de [planejar-auditoria/SKILL.md](template/.agents/skills/planejar-auditoria/SKILL.md), [template/AGENTS.md](template/AGENTS.md) e [guia-skills-e-documentos.md](template/docs/guia-skills-e-documentos.md), coberto em [contratos-auditorias-e-coerencia.test.mjs](tests/contratos-auditorias-e-coerencia.test.mjs).
 
 ---
 

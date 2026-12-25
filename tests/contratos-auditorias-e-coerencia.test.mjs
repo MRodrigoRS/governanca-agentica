@@ -178,4 +178,28 @@ describe('Fatia 41: Contratos de Auditorias e Coerência Documental (v4.27.0 / D
     assert.match(auditarGov, /v[áa]lvulas.*justificado/i, 'auditar-governanca deve medir frequência de válvulas de escape');
     assert.match(auditarGov, /npm test/i, 'auditar-governanca deve observar tempo/saúde da suíte npm test');
   });
+
+  test('6_auditar_reuso_consolidacao_logica_codigo_morto_e_esteira_relatorios', () => {
+    const reuso = readFileSync(join(dirSkills, 'reuso-e-modularizacao', 'SKILL.md'), 'utf8');
+    assert.match(reuso, /componente mais (?:completo|robusto|maduro)/i, 'reuso-e-modularizacao deve orientar convergência para o componente mais robusto');
+    assert.match(reuso, /l[óo]gica.*(?:hooks|servi[çc]os|helpers)/i, 'reuso-e-modularizacao deve auditar duplicação de lógica, hooks, serviços e helpers');
+    assert.match(reuso, /c[óo]digo morto|[óo]rf[ãa]o/i, 'reuso-e-modularizacao deve identificar código morto/órfão para redução líquida de linhas');
+    assert.match(reuso, /subagente.*read-only/i, 'reuso-e-modularizacao deve delegar varredura pesada a subagente read-only');
+    assert.ok(reuso.includes('decisoes-triagem.md'), 'reuso-e-modularizacao deve consultar docs/relatorios/decisoes-triagem.md');
+    assert.match(
+      reuso,
+      /docs\/relatorios\/auditoria-reuso\/<AAAA-MM-DD>\/00-resumo-executivo\.md/,
+      'reuso-e-modularizacao deve persistir relatório em docs/relatorios/auditoria-reuso/<AAAA-MM-DD>/00-resumo-executivo.md'
+    );
+    assert.ok(reuso.includes('/planejar-auditoria'), 'reuso-e-modularizacao deve apontar para /planejar-auditoria');
+
+    const planejar = readFileSync(join(dirSkills, 'planejar-auditoria', 'SKILL.md'), 'utf8');
+    assert.ok(planejar.includes('auditoria-reuso/'), 'planejar-auditoria deve ingerir docs/relatorios/auditoria-reuso/');
+
+    const agents = readFileSync(join(dirTemplate, 'AGENTS.md'), 'utf8');
+    assert.ok(agents.includes('auditoria-reuso/'), 'template/AGENTS.md deve incluir auditoria-reuso/ na linha de /planejar-auditoria');
+
+    const guia = readFileSync(join(dirTemplate, 'docs', 'guia-skills-e-documentos.md'), 'utf8');
+    assert.ok(guia.includes('docs/relatorios/auditoria-reuso/'), 'guia-skills-e-documentos.md deve documentar docs/relatorios/auditoria-reuso/');
+  });
 });

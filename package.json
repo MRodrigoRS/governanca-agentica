@@ -1,6 +1,6 @@
 {
   "name": "governanca-agentica",
-  "version": "4.39.5",
+  "version": "4.39.6",
   "description": "Protocolo agêntico aberto para desenvolvimento de software com agentes de inteligência artificial.",
   "type": "module",
   "scripts": {
